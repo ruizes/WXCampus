@@ -1,0 +1,7 @@
+# 数据库连接配置
+jdbcUrl = jdbc:mysql://localhost:3306/weixino2o?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+user = root
+password = root
+
+# 开发模式
+devMode = true

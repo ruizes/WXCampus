@@ -371,7 +371,7 @@ public class ShopController extends Controller{
 		  trades.set("price", itemList.get(i).getBigDecimal("price"));
 		  trades.set("orderNum", itemList.get(i).getInt("orderNum"));
 		  trades.set("room", room);
-		  trades.set("state", 2);  //0:正在派送  1:交易完成  2: 等待支付
+		  trades.set("state", Trades.STATE_WAIT_PAY);  //等待支付
 		  trades.save();
 		  itemInfo+=itemList.get(i).getStr("iname")+" x"+itemList.get(i).getInt("orderNum")+"\n";
 		}
@@ -489,7 +489,7 @@ public class ShopController extends Controller{
 		 String month=Util.getMonth();
 		 for(int i=0;i<trades.size();i++)
          {
-			 trades.get(i).set("state", 0).set("wxtradeNo", root.elementText("transaction_id")).set("finishedTimeStamp", root.elementText("time_end")).update();  //支付成功
+			 trades.get(i).set("state", Trades.STATE_WAIT_ACCEPT).set("wxtradeNo", root.elementText("transaction_id")).set("finishedTimeStamp", root.elementText("time_end")).update();  //支付成功，等待接单
 			 
 			 Areasales as=Areasales.dao.findFirst("select * from areasales where item=? and location=? and month=?",trades.get(i).getInt("item"),areaID,month);
 			  if(as==null)
@@ -562,6 +562,42 @@ public class ShopController extends Controller{
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+		}
+	}
+
+	// 更新订单状态（用于配送功能）
+	public void updateOrderState() {
+		int rid = getParaToInt("rid");
+		int newState = getParaToInt("newState");
+		
+		// 验证参数
+		if (rid <= 0 || newState < 0 || newState > 4) {
+			renderHtml(Util.getJsonText("参数错误"));
+			return;
+		}
+		
+		// 验证订单是否存在
+		List<Trades> trades = Trades.dao.find("select * from trades where rid = ?", rid);
+		if (trades == null || trades.isEmpty()) {
+			renderHtml(Util.getJsonText("订单不存在"));
+			return;
+		}
+		
+		// 更新订单状态
+		boolean success = true;
+		for (Trades trade : trades) {
+			trade.set("state", newState);
+			if (!trade.update()) {
+				success = false;
+				break;
+			}
+		}
+		
+		// 返回结果
+		if (success) {
+			renderHtml(Util.getJsonText("OK"));
+		} else {
+			renderHtml(Util.getJsonText("更新失败"));
 		}
 	}
 

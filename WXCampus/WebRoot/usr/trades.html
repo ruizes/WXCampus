@@ -40,8 +40,14 @@
             <div class="food_info_right" style="text-align: right">
                 <#if x.state==0>
             	 <p style="margin-top: 1em"><img src="/usr/image_mysave/newPay.png" style="width:6em;height: 3em;margin-right: 3em;margin-top: 5em "></p>
-            	<#else>
+            	<#elseif x.state==1>
             	<p style="margin-top: 3em"><span style="width:9em;height: 3em;margin-right: 2em;margin-top:5em;font-size:25px;color:#818586">已完成</span></p>
+            	<#elseif x.state==2>
+            	<p style="margin-top: 3em"><span style="width:9em;height: 3em;margin-right: 2em;margin-top:5em;font-size:25px;color:#ff6b6b">等待支付</span></p>
+            	<#elseif x.state==3>
+            	<p style="margin-top: 3em"><span style="width:9em;height: 3em;margin-right: 2em;margin-top:5em;font-size:25px;color:#ffc107">配送中</span></p>
+            	<#elseif x.state==4>
+            	<p style="margin-top: 3em"><span style="width:9em;height: 3em;margin-right: 2em;margin-top:5em;font-size:25px;color:#dc3545">已取消</span></p>
            		</#if>
             </div>
         </div>
