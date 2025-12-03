@@ -101,9 +101,9 @@ public class Ring2Service {
 				return;
 			}
 			for(int i=0;i<trades.size();i++)
-			{
-				trades.get(i).set("state", 1).set("finishedTimeStamp", new Timestamp(System.currentTimeMillis())).update();
-			}
+				{
+					trades.get(i).set("state", 2).set("finishedTimeStamp", new Timestamp(System.currentTimeMillis())).update();
+				}
 		}else {
 			c.redirect("/404/error");
 			return;

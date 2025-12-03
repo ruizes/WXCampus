@@ -41,13 +41,34 @@ import com.wxcampus.util.Util;
 public class UserController extends Controller{
 	
 	private Logger logger=Util.getLogger();
+	private UserService userService = new UserService();
 	@Before(NoUrlPara.class)
 	public void index() {
-		
+
 		User user=getSessionAttr(GlobalVar.WXUSER);
 		setAttr("headicon", user.getStr("headicon"));
 		setAttr("usertel", user.getStr("tel"));
 		render("index.html");
+	}
+	
+	/**
+	 * 生成用户消费报告
+	 */
+	public void consumptionReport() {
+		User user=getSessionAttr(GlobalVar.WXUSER);
+		Record report = userService.generateConsumptionReport(user.getInt("uid"));
+		setAttr("report", report);
+		render("consumption_report.html");
+	}
+	
+	/**
+	 * 生成商品推荐
+	 */
+	public void productRecommendations() {
+		User user=getSessionAttr(GlobalVar.WXUSER);
+		List<Items> recommendations = userService.generateProductRecommendations(user.getInt("uid"));
+		setAttr("recommendations", recommendations);
+		render("product_recommendations.html");
 	}
 	
 //	public void login()
@@ -60,7 +81,7 @@ public class UserController extends Controller{
 		int page=getParaToInt(0);
 		List<Trades> ridList;
 		if(getPara("state")==null)
-			ridList=Trades.dao.paginate(page, 10, "select distinct rid,state,addedDate,addedTime","from trades where state!=2 and customer=? order by addedDate desc,addedTime desc",user.getInt("uid")).getList();
+				ridList=Trades.dao.paginate(page, 10, "select distinct rid,state,addedDate,addedTime","from trades where state!=3 and customer=? order by addedDate desc,addedTime desc",user.getInt("uid")).getList();
 		else{
 			int state=getParaToInt("state");
 			ridList=Trades.dao.paginate(page, 10, "select distinct rid,state,addedDate,addedTime","from trades where customer=? and state=? order by addedDate desc,addedTime desc",user.getInt("uid"),state).getList();
@@ -96,7 +117,7 @@ public class UserController extends Controller{
 		String time=Util.getTime();
 		if(!time.startsWith("23") && !time.startsWith("00"))
 		{
-		List<Trades> delTrades=Trades.dao.find("select * from trades where state=2 and customer=?",user.getInt("uid"));
+		List<Trades> delTrades=Trades.dao.find("select * from trades where state=3 and customer=?",user.getInt("uid"));
 		String date=Util.getDate();
 		for(int i=0;i<delTrades.size();i++)
 		{

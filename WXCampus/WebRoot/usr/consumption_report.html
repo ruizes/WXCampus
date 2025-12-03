@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>用户消费报告</title>
+<link rel="stylesheet" type="text/css" href="css/style.css">
+</head>
+<body>
+	<div class="container">
+		<h1>用户消费报告</h1>
+		
+		<div class="report-summary">
+			<h2>消费概览</h2>
+			<p>总消费金额：¥${report.totalConsumption}</p>
+			<p>总订单数量：${report.totalOrders}</p>
+			<p>平均订单金额：¥${report.averageOrderAmount}</p>
+		</div>
+		
+		<div class="consumption-time-distribution">
+			<h2>消费时间分布</h2>
+			<ul>
+				#{foreach key, value in report.consumptionTimeDistribution}
+				<li>${key}：${value} 次</li>
+				#{/foreach}
+			</ul>
+		</div>
+		
+		<div class="consumption-category-distribution">
+			<h2>消费商品类别分布</h2>
+			<ul>
+				#{foreach key, value in report.consumptionCategoryDistribution}
+				<li>${key}：¥${value}</li>
+				#{/foreach}
+			</ul>
+		</div>
+		
+		<a href="/usr/index" class="back-btn">返回首页</a>
+	</div>
+</body>
+</html>
