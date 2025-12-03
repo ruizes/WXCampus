@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>商品推荐</title>
+<link rel="stylesheet" type="text/css" href="css/style.css">
+</head>
+<body>
+	<div class="container">
+		<h1>商品推荐</h1>
+		
+		<div class="product-list">
+			#{foreach recommendation in recommendations}
+			<div class="product-item">
+				<img src="${recommendation.icon}" alt="${recommendation.iname}">
+				<h3>${recommendation.iname}</h3>
+				<p>价格：¥${recommendation.realPrice}</p>
+				<p>销量：${recommendation.totalSales}</p>
+				<button class="add-to-cart-btn" data-item-id="${recommendation.iid}">加入购物车</button>
+			</div>
+			#{/foreach}
+		</div>
+		
+		<a href="/usr/index" class="back-btn">返回首页</a>
+	</div>
+	
+	<script type="text/javascript" src="js/jquery.min.js"></script>
+	<script type="text/javascript">
+		// 加入购物车功能
+		$('.add-to-cart-btn').click(function() {
+			var itemId = $(this).data('item-id');
+			// 这里需要实现加入购物车的逻辑
+			alert('已加入购物车');
+		});
+	</script>
+</body>
+</html>

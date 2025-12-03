@@ -371,7 +371,7 @@ public class ShopController extends Controller{
 		  trades.set("price", itemList.get(i).getBigDecimal("price"));
 		  trades.set("orderNum", itemList.get(i).getInt("orderNum"));
 		  trades.set("room", room);
-		  trades.set("state", 2);  //0:正在派送  1:交易完成  2: 等待支付
+		  trades.set("state", 3);  //0:等待接单  1:正在配送  2:已送达  3:等待支付
 		  trades.save();
 		  itemInfo+=itemList.get(i).getStr("iname")+" x"+itemList.get(i).getInt("orderNum")+"\n";
 		}
@@ -474,7 +474,7 @@ public class ShopController extends Controller{
 		    }
 		 String tn=root.elementText("out_trade_no");
 		 List<Trades> trades=Trades.dao.find("select * from trades where tradeNo=?",tn);
-		 if(trades.get(0).getInt("state")!=2)
+		 if(trades.get(0).getInt("state")!=3)
 			 return;
 		 int areaID=trades.get(0).getInt("location");
 		 double totalMoney=trades.get(0).getBigDecimal("totalmoney").doubleValue();
@@ -489,7 +489,7 @@ public class ShopController extends Controller{
 		 String month=Util.getMonth();
 		 for(int i=0;i<trades.size();i++)
          {
-			 trades.get(i).set("state", 0).set("wxtradeNo", root.elementText("transaction_id")).set("finishedTimeStamp", root.elementText("time_end")).update();  //支付成功
+			 trades.get(i).set("state", 1).set("wxtradeNo", root.elementText("transaction_id")).set("finishedTimeStamp", root.elementText("time_end")).update();  //支付成功，设置为正在配送
 			 
 			 Areasales as=Areasales.dao.findFirst("select * from areasales where item=? and location=? and month=?",trades.get(i).getInt("item"),areaID,month);
 			  if(as==null)
