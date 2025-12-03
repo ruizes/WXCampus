@@ -405,6 +405,38 @@ public class UserController extends Controller{
 		redirect("/usr/applysuccess");
 		//renderHtml("<script>alert('提交成功');this.location.href='/usr/wantosell';</script>");
 	}
+	
+	/**
+	 * 获取用户消费报告
+	 */
+	public void getConsumptionReport() {
+		User user = getSessionAttr(GlobalVar.WXUSER);
+		int uid = user.getInt("uid");
+		
+		// 生成消费报告
+		UserAnalysisService service = new UserAnalysisService();
+		JSONObject report = service.generateConsumptionReport(uid);
+		
+		renderJson(report);
+	}
+	
+	/**
+	 * 获取商品推荐
+	 */
+	public void getRecommendations() {
+		User user = getSessionAttr(GlobalVar.WXUSER);
+		int uid = user.getInt("uid");
+		
+		// 生成商品推荐
+		UserAnalysisService service = new UserAnalysisService();
+		List<Items> recommendations = service.generateRecommendations(uid);
+		
+		// 转换为JSON格式
+		JSONObject result = new JSONObject();
+		result.put("recommendations", recommendations);
+		
+		renderJson(result);
+	}
 	@Clear({UserInterceptor.class,OpenidInterceptor.class})
 	public void applysuccess()
 	{

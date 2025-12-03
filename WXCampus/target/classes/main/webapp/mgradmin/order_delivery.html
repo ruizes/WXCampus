@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单配送管理 - 校园便利店</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .order-card {
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .order-header h4 {
+            margin: 0;
+            color: #333;
+        }
+        .delivery-state {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .state-pending {
+            background-color: #ffc107;
+            color: #333;
+        }
+        .state-accepted {
+            background-color: #17a2b8;
+            color: #fff;
+        }
+        .state-delivering {
+            background-color: #007bff;
+            color: #fff;
+        }
+        .state-delivered {
+            background-color: #28a745;
+            color: #fff;
+        }
+        .order-info {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .order-items {
+            margin-bottom: 15px;
+        }
+        .item-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .item-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .item-list li:last-child {
+            border-bottom: none;
+        }
+        .item-name {
+            font-weight: 600;
+            color: #333;
+        }
+        .item-price {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        .update-state {
+            display: flex;
+            align-items: center;
+        }
+        .update-state select {
+            margin-right: 10px;
+        }
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+        .no-orders {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h2 class="text-center my-4">订单配送管理</h2>
+                
+                <!-- 订单列表 -->
+                <div id="orderList">
+                    <div class="loading">
+                        <i class="fa fa-spinner fa-spin fa-2x"></i>
+                        <p>正在加载订单...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // 加载订单列表
+            loadOrderList();
+            
+            // 每30秒刷新一次订单状态
+            setInterval(loadOrderList, 30000);
+        });
+        
+        // 加载订单列表
+        function loadOrderList() {
+            $.ajax({
+                url: '/mgradmin/getOrdersBySeller',
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    renderOrderList(data.orders);
+                },
+                error: function() {
+                    alert('加载订单列表失败，请稍后重试');
+                }
+            });
+        }
+        
+        // 渲染订单列表
+        function renderOrderList(orders) {
+            var orderHtml = '';
+            
+            if (orders.length === 0) {
+                orderHtml += '<div class="no-orders">';
+                orderHtml += '<i class="fa fa-inbox fa-3x"></i>';
+                orderHtml += '<p>暂无订单</p>';
+                orderHtml += '</div>';
+            } else {
+                for (var i = 0; i < orders.length; i++) {
+                    var order = orders[i];
+                    orderHtml += '<div class="order-card">';
+                    orderHtml += '<div class="order-header">';
+                    orderHtml += '<h4>订单号：' + order.rid + '</h4>';
+                    orderHtml += '<span class="delivery-state state-' + getStateClass(order.deliveryState) + '">' + order.deliveryStateDesc + '</span>';
+                    orderHtml += '</div>';
+                    
+                    orderHtml += '<div class="order-info">';
+                    orderHtml += '<p>下单时间：' + order.addedDate + ' ' + order.addedTime + '</p>';
+                    orderHtml += '<p>用户ID：' + order.customer + '</p>';
+                    orderHtml += '<p>配送地址：' + order.location + '</p>';
+                    orderHtml += '<p>总金额：¥' + order.totalAmount.toFixed(2) + '</p>';
+                    orderHtml += '</div>';
+                    
+                    orderHtml += '<div class="order-items">';
+                    orderHtml += '<h5>商品列表</h5>';
+                    orderHtml += '<ul class="item-list">';
+                    
+                    for (var j = 0; j < order.items.length; j++) {
+                        var item = order.items[j];
+                        orderHtml += '<li>';
+                        orderHtml += '<span class="item-name">' + item.iname + '</span>';
+                        orderHtml += '<span class="item-price">¥' + item.price.toFixed(2) + ' x ' + item.orderNum + '</span>';
+                        orderHtml += '</li>';
+                    }
+                    
+                    orderHtml += '</ul>';
+                    orderHtml += '</div>';
+                    
+                    // 只有未完成的订单才能更新状态
+                    if (order.deliveryState < 3) {
+                        orderHtml += '<div class="update-state">';
+                        orderHtml += '<select class="form-control" id="stateSelect-' + order.rid + '">';
+                        orderHtml += '<option value="0"' + (order.deliveryState === 0 ? ' selected' : '') + '>待接单</option>';
+                        orderHtml += '<option value="1"' + (order.deliveryState === 1 ? ' selected' : '') + '>已接单</option>';
+                        orderHtml += '<option value="2"' + (order.deliveryState === 2 ? ' selected' : '') + '>配送中</option>';
+                        orderHtml += '<option value="3"' + (order.deliveryState === 3 ? ' selected' : '') + '>已送达</option>';
+                        orderHtml += '</select>';
+                        orderHtml += '<button class="btn btn-primary" onclick="updateDeliveryState(' + order.rid + ')">更新状态</button>';
+                        orderHtml += '</div>';
+                    }
+                    
+                    orderHtml += '</div>';
+                }
+            }
+            
+            $('#orderList').html(orderHtml);
+        }
+        
+        // 获取状态对应的CSS类
+        function getStateClass(deliveryState) {
+            switch (deliveryState) {
+                case 0:
+                    return 'pending';
+                case 1:
+                    return 'accepted';
+                case 2:
+                    return 'delivering';
+                case 3:
+                    return 'delivered';
+                default:
+                    return 'pending';
+            }
+        }
+        
+        // 更新配送状态
+        function updateDeliveryState(rid) {
+            var deliveryState = $('#stateSelect-' + rid).val();
+            
+            $.ajax({
+                url: '/mgradmin/updateDeliveryState',
+                type: 'POST',
+                data: {
+                    rid: rid,
+                    deliveryState: deliveryState
+                },
+                dataType: 'json',
+                success: function(data) {
+                    if (data.success) {
+                        alert(data.message);
+                        // 重新加载订单列表
+                        loadOrderList();
+                    } else {
+                        alert(data.message);
+                    }
+                },
+                error: function() {
+                    alert('更新配送状态失败，请稍后重试');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
