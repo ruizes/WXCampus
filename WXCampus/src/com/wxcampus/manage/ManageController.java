@@ -96,8 +96,63 @@ public class ManageController extends Controller{
 		default:
 			break;
 		}
-		 render("index.html");
+		render("index.html");
 	 }
+	
+	/**
+	 * 更新订单配送状态
+	 */
+	public void updateDeliveryState() {
+		int rid = getParaToInt("rid");
+		int deliveryState = getParaToInt("deliveryState");
+		
+		// 调用DeliveryService更新配送状态
+		DeliveryService service = new DeliveryService();
+		boolean success = service.updateDeliveryState(rid, deliveryState);
+		
+		// 返回结果
+		JSONObject result = new JSONObject();
+		result.put("success", success);
+		result.put("message", success ? "配送状态更新成功" : "配送状态更新失败");
+		
+		renderJson(result);
+	}
+	
+	/**
+	 * 获取商家的所有订单
+	 */
+	public void getOrdersBySeller() {
+		Managers manager = getSessionAttr(GlobalVar.BEUSER);
+		int sellerId = manager.getInt("mid");
+		
+		// 调用DeliveryService获取商家订单
+		DeliveryService service = new DeliveryService();
+		List<Record> orders = service.getOrdersBySeller(sellerId);
+		
+		// 返回结果
+		JSONObject result = new JSONObject();
+		result.put("orders", orders);
+		
+		renderJson(result);
+	}
+	
+	/**
+	 * 获取配送状态的中文描述
+	 */
+	public void getDeliveryStateDesc() {
+		int deliveryState = getParaToInt("deliveryState");
+		
+		// 调用DeliveryService获取配送状态描述
+		DeliveryService service = new DeliveryService();
+		String desc = service.getDeliveryStateDesc(deliveryState);
+		
+		// 返回结果
+		JSONObject result = new JSONObject();
+		result.put("deliveryState", deliveryState);
+		result.put("desc", desc);
+		
+		renderJson(result);
+	}
 	 
 	 @Clear(ManageInterceptor.class)
 	 public void login()   //login.html

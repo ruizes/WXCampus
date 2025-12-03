@@ -77,6 +77,18 @@ public class Util {
 		SimpleDateFormat sdf=new SimpleDateFormat("E");
 		return sdf.format(new Date());
 	}
+	
+	/**
+	 * 获取指定天数前的日期
+	 * @param days 天数
+	 * @return 日期字符串，格式为yyyy-MM-dd
+	 */
+	public static String getDateBeforeDays(int days) {
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+		Date date = new Date();
+		long time = date.getTime() - (long) days * 24 * 60 * 60 * 1000;
+		return sdf.format(new Date(time));
+	}
 	public static String getTimeStamp()
 	{
 		SimpleDateFormat sdf=new SimpleDateFormat("yyyyMMddHHmmss");
