@@ -60,7 +60,7 @@ public class UserController extends Controller{
 		int page=getParaToInt(0);
 		List<Trades> ridList;
 		if(getPara("state")==null)
-			ridList=Trades.dao.paginate(page, 10, "select distinct rid,state,addedDate,addedTime","from trades where state!=2 and customer=? order by addedDate desc,addedTime desc",user.getInt("uid")).getList();
+			ridList=Trades.dao.paginate(page, 10, "select distinct rid,state,addedDate,addedTime","from trades where state!=? and customer=? order by addedDate desc,addedTime desc",Trades.STATE_WAIT_PAY,user.getInt("uid")).getList();
 		else{
 			int state=getParaToInt("state");
 			ridList=Trades.dao.paginate(page, 10, "select distinct rid,state,addedDate,addedTime","from trades where customer=? and state=? order by addedDate desc,addedTime desc",user.getInt("uid"),state).getList();
@@ -96,7 +96,7 @@ public class UserController extends Controller{
 		String time=Util.getTime();
 		if(!time.startsWith("23") && !time.startsWith("00"))
 		{
-		List<Trades> delTrades=Trades.dao.find("select * from trades where state=2 and customer=?",user.getInt("uid"));
+		List<Trades> delTrades=Trades.dao.find("select * from trades where state=? and customer=?",Trades.STATE_WAIT_PAY,user.getInt("uid"));
 		String date=Util.getDate();
 		for(int i=0;i<delTrades.size();i++)
 		{
@@ -200,6 +200,77 @@ public class UserController extends Controller{
 		}
 		setAttr("TotalNum", totalnum);
 		render("mySave.html");
+	}
+	
+	// 用户消费数据分析和商品推荐
+	public void analysis() {
+		User user = getSessionAttr(GlobalVar.WXUSER);
+		int uid = user.getInt("uid");
+		int areaID = user.getInt("location");
+		
+		// 1. 获取用户消费统计数据
+		// 总订单数
+		long totalOrders = Db.queryLong("SELECT COUNT(DISTINCT rid) FROM trades WHERE customer = ? AND state != ?", uid, Trades.STATE_WAIT_PAY);
+		// 总消费金额
+		Double totalMoney = Db.queryDouble("SELECT SUM(price) FROM trades WHERE customer = ? AND state != ?", uid, Trades.STATE_WAIT_PAY);
+		if (totalMoney == null) totalMoney = 0.0;
+		// 最近一次消费时间
+		Record lastTrade = Db.findFirst("SELECT MAX(addedDate) as lastDate, MAX(addedTime) as lastTime FROM trades WHERE customer = ? AND state != ?", uid, Trades.STATE_WAIT_PAY);
+		String lastConsumeTime = "暂无消费记录";
+		if (lastTrade != null && lastTrade.get("lastDate") != null) {
+			lastConsumeTime = lastTrade.get("lastDate").toString() + " " + lastTrade.get("lastTime").toString();
+		}
+		// 最常购买的商品分类
+		Record topCategory = Db.findFirst(
+				"SELECT b.category, COUNT(*) as count FROM trades as a, items as b WHERE a.item = b.iid AND a.customer = ? AND a.state != ? GROUP BY b.category ORDER BY count DESC LIMIT 1", 
+				uid, Trades.STATE_WAIT_PAY);
+		String favoriteCategory = "暂无偏好";
+		if (topCategory != null) {
+			favoriteCategory = topCategory.getStr("category");
+		}
+		
+		// 2. 商品推荐（基于用户购买历史和热门商品）
+		// 推荐1：用户常购分类的热门商品
+		List<Record> categoryRecommendations = new ArrayList<Record>();
+		if (topCategory != null) {
+			categoryRecommendations = Db.find(
+				"SELECT b.iid, b.iname, b.icon, c.price, c.restNum FROM trades as a, items as b, items_on_sale as c WHERE a.item = b.iid AND b.category = ? AND c.iid = b.iid AND c.location = ? AND c.isonsale = true GROUP BY b.iid ORDER BY COUNT(*) DESC LIMIT 5", 
+				topCategory.getStr("category"), areaID);
+		}
+		
+		// 推荐2：平台热门商品
+		List<Record> hotRecommendations = Db.find(
+			"SELECT b.iid, b.iname, b.icon, c.price, c.restNum FROM trades as a, items as b, items_on_sale as c WHERE a.item = b.iid AND c.iid = b.iid AND c.location = ? AND c.isonsale = true GROUP BY b.iid ORDER BY COUNT(*) DESC LIMIT 5", 
+			areaID);
+		
+		// 推荐3：基于用户收藏的商品
+		List<Record> favoriteRecommendations = new ArrayList<Record>();
+		String itemsStar = user.getStr("itemsStar");
+		if (itemsStar != null && !itemsStar.isEmpty()) {
+			String[] favoriteItemIds = itemsStar.split(";\s*");
+			if (favoriteItemIds.length > 0) {
+				StringBuilder sql = new StringBuilder(
+					"SELECT b.iid, b.iname, b.icon, c.price, c.restNum FROM items as b, items_on_sale as c WHERE b.iid IN (");
+				for (int i = 0; i < favoriteItemIds.length; i++) {
+					if (i > 0) sql.append(",");
+					sql.append(favoriteItemIds[i]);
+				}
+				sql.append(") AND c.iid = b.iid AND c.location = ? AND c.isonsale = true LIMIT 5");
+				favoriteRecommendations = Db.find(sql.toString(), areaID);
+			}
+		}
+		
+		// 设置属性
+		setAttr("totalOrders", totalOrders);
+		setAttr("totalMoney", totalMoney);
+		setAttr("lastConsumeTime", lastConsumeTime);
+		setAttr("favoriteCategory", favoriteCategory);
+		setAttr("categoryRecommendations", categoryRecommendations);
+		setAttr("hotRecommendations", hotRecommendations);
+		setAttr("favoriteRecommendations", favoriteRecommendations);
+		
+		// 渲染页面
+		render("analysis.html");
 	}
 	public void itemstar() //我的收藏
 	{

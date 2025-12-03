@@ -18,6 +18,19 @@
     <div class="center">
         <div class="center_top">
             <p style="font-size: 2em;color: #595959;margin-left: 25px;margin-top: 16px">本单商品</p>
+            <p style="font-size: 2em;color: #ff6b6b;margin-left: 25px;margin-top: 16px">订单状态：
+                <#if trades.state==0>
+                    等待接单
+                <#elseif trades.state==1>
+                    已完成
+                <#elseif trades.state==2>
+                    等待支付
+                <#elseif trades.state==3>
+                    配送中
+                <#elseif trades.state==4>
+                    已取消
+                </#if>
+            </p>
         </div>
         <div class="center_center">
         <#list trades.items as x>
