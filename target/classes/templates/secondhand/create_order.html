@@ -32,7 +32,7 @@
             <div class="form-label">Item Info</div>
             <div class="negotiation-item">
                 <div class="negotiation-item-img">
-                    <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${#strings.split(item.images, ',')[0]}">
+                    <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${item.images}">
                     <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
                 </div>
                 <div class="negotiation-item-info">

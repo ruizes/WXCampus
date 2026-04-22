@@ -46,7 +46,7 @@
                 </div>
                 <div class="order-content">
                     <div class="order-item-img">
-                        <img th:if="${order.itemImage != null and !order.itemImage.isEmpty()}" th:src="${#strings.split(order.itemImage, ',')[0]}">
+                        <img th:if="${order.itemImage != null and !order.itemImage.isEmpty()}" th:src="${order.itemImage}">
                         <img th:if="${order.itemImage == null or order.itemImage.isEmpty()}" src="/imgs/aaa.png">
                     </div>
                     <div class="order-item-info">
@@ -90,7 +90,7 @@
                 </div>
                 <div class="order-content">
                     <div class="order-item-img">
-                        <img th:if="${order.itemImage != null and !order.itemImage.isEmpty()}" th:src="${#strings.split(order.itemImage, ',')[0]}">
+                        <img th:if="${order.itemImage != null and !order.itemImage.isEmpty()}" th:src="${order.itemImage}">
                         <img th:if="${order.itemImage == null or order.itemImage.isEmpty()}" src="/imgs/aaa.png">
                     </div>
                     <div class="order-item-info">

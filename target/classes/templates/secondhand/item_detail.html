@@ -28,7 +28,7 @@
 
     <div class="detail-container padding-bottom">
         <div class="detail-img">
-            <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${#strings.split(item.images, ',')[0]}">
+            <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${item.images}">
             <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
         </div>
 
@@ -42,7 +42,7 @@
 
         <div class="detail-meta">
             <div class="detail-meta-item">
-                Condition: <span th:text="${item.condition != null} ? ${item.condition} : 'Good'">Good</span>
+                Condition: <span th:text="${item.condition != null ? item.condition : 'Good'}">Good</span>
             </div>
             <div class="detail-meta-item">
                 Category: <span th:if="${category != null}" th:text="${category.name}">Category</span>
@@ -103,7 +103,7 @@
 
     <div th:if="${!isOwner and item.status == 1}" class="detail-bottom">
         <div class="detail-bottom-left">
-            <button class="btn-negotiate" th:onclick="${item.isNegotiable == 1} ? 'goNegotiate(' + ${item.iid} + ')' : 'alert(\"This item is not negotiable\")'">
+            <button class="btn-negotiate" th:onclick="${item.isNegotiable == 1 ? 'goNegotiate(' + item.iid + ')' : 'alert(\'This item is not negotiable\')'}">
                 Negotiate
             </button>
             <button class="btn-buy" th:onclick="'goCreateOrder(' + ${item.iid} + ')'">

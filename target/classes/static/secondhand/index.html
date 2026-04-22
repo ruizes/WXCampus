@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="backToIndex()">
+        </div>
+        <div class="top_center">
+            <p>校园二手市场</p>
+        </div>
+        <div class="top_right">
+            <img src="/index/images_shop/find.png" onclick="goMyItems()">
+        </div>
+    </div>
+
+    <div class="category-bar">
+        <div class="category-item <#if currentCategory == 0>active</#if>" onclick="filterCategory(0)">
+            <img src="/index/images_shop/food.png">
+            <p>全部</p>
+        </div>
+        <#list categoryList as category>
+        <div class="category-item <#if currentCategory == category.cid>active</#if>" onclick="filterCategory(${category.cid})">
+            <img src="${category.icon!"/index/images_shop/food.png"}">
+            <p>${category.name}</p>
+        </div>
+        </#list>
+    </div>
+
+    <div class="item-list padding-bottom">
+        <#if itemList?? && itemList?size gt 0>
+            <#list itemList as item>
+            <div class="item-card" onclick="goItemDetail(${item.iid})">
+                <div class="item-card-img">
+                    <#if item.images?? && item.images != "">
+                        <img src="${item.images?split(",")[0]}">
+                    <#else>
+                        <img src="/imgs/aaa.png">
+                    </#if>
+                </div>
+                <div class="item-card-info">
+                    <div class="item-card-title">${item.title}</div>
+                    <div class="item-card-price">
+                        <span>¥</span>${item.currentPrice}
+                        <#if item.price > item.currentPrice>
+                            <span style="text-decoration: line-through; color: #999; font-size: 18px; margin-left: 10px;">¥${item.price}</span>
+                        </#if>
+                    </div>
+                    <div class="item-card-meta">
+                        <#if item.condition??>${item.condition}</#if>
+                        <span style="margin-left: 15px;">${item.viewCount!0}人看过</span>
+                    </div>
+                    <div class="item-card-publisher">
+                        <img src="${item.publisherHead!"/imgs/aaa.png"}">
+                        <span>${item.publisherName!"卖家"}</span>
+                        <span style="float: right; color: #ff6b6b;">
+                            <#if item.isNegotiable == 1>
+                                可议价
+                            <#else>
+                                不议价
+                            </#if>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            </#list>
+        <#else>
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>暂无闲置物品</p>
+                <p style="font-size: 20px; color: #ff6b6b; margin-top: 10px;">快来发布第一件闲置物品吧！</p>
+            </div>
+        </#if>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="goHome()">
+            <img src="/index/image_find/list.png">
+            <p>首页</p>
+        </div>
+        <div class="nav-item" onclick="goMyItems()">
+            <img src="/index/image_find/save.png">
+            <p>我的发布</p>
+        </div>
+        <div class="nav-item" onclick="goMyNegotiations()">
+            <img src="/index/images_shop/ele.png">
+            <p>议价</p>
+        </div>
+        <div class="nav-item" onclick="goMyOrders()">
+            <img src="/index/images_shop/car.png">
+            <p>订单</p>
+        </div>
+    </div>
+
+    <div class="publish-btn" onclick="goPublish()">
+        <img src="/index/image_find/add.png">
+    </div>
+</div>
+
+<script>
+function backToIndex() {
+    window.location.href = '/index';
+}
+
+function goHome() {
+    window.location.href = '/secondhand';
+}
+
+function goMyItems() {
+    window.location.href = '/secondhand/myItems';
+}
+
+function goMyNegotiations() {
+    window.location.href = '/secondhand/myNegotiations';
+}
+
+function goMyOrders() {
+    window.location.href = '/secondhand/myOrders';
+}
+
+function goPublish() {
+    window.location.href = '/secondhand/publish';
+}
+
+function filterCategory(categoryId) {
+    if(categoryId == 0) {
+        window.location.href = '/secondhand';
+    } else {
+        window.location.href = '/secondhand?category=' + categoryId;
+    }
+}
+
+function goItemDetail(itemId) {
+    window.location.href = '/secondhand/item?id=' + itemId;
+}
+</script>
+</body>
+</html>

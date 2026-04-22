@@ -24,16 +24,16 @@
     </div>
 
     <div class="tabs">
-        <div class="tab-item" th:classappend="${currentStatus == -1 or currentStatus == 1} ? 'active'" onclick="filterStatus(-1)">
+        <div class="tab-item" th:classappend="${currentStatus == -1 or currentStatus == 1 ? 'active' : ''}" onclick="filterStatus(-1)">
             All
         </div>
-        <div class="tab-item" th:classappend="${currentStatus == 1} ? 'active'" onclick="filterStatus(1)">
+        <div class="tab-item" th:classappend="${currentStatus == 1 ? 'active' : ''}" onclick="filterStatus(1)">
             On Sale
         </div>
-        <div class="tab-item" th:classappend="${currentStatus == 0} ? 'active'" onclick="filterStatus(0)">
+        <div class="tab-item" th:classappend="${currentStatus == 0 ? 'active' : ''}" onclick="filterStatus(0)">
             Off Sale
         </div>
-        <div class="tab-item" th:classappend="${currentStatus == 3} ? 'active'" onclick="filterStatus(3)">
+        <div class="tab-item" th:classappend="${currentStatus == 3 ? 'active' : ''}" onclick="filterStatus(3)">
             Sold
         </div>
     </div>
@@ -42,7 +42,7 @@
         <div th:if="${itemList != null and #lists.size(itemList) > 0}">
             <div th:each="item : ${itemList}" class="item-card" th:onclick="'goItemDetail(' + ${item.iid} + ')'">
                 <div class="item-card-img">
-                    <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${#strings.split(item.images, ',')[0]}">
+                    <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${item.images}">
                     <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
                 </div>
                 <div class="item-card-info">

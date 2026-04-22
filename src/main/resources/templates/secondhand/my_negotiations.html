@@ -39,7 +39,7 @@
                         <img src="/imgs/aaa.png">
                     </div>
                     <div class="negotiation-item-info">
-                        <div class="negotiation-item-title" th:text="${neg.itemId != null} ? 'Item #' + ${neg.itemId} : 'Item'">Item</div>
+                        <div class="negotiation-item-title" th:text="${neg.itemId != null ? 'Item #' + neg.itemId : 'Item'}">Item</div>
                         <div class="negotiation-price">
                             Original: <span class="original">¥<span th:text="${neg.originalPrice}">0</span></span>
                             <br>
@@ -48,7 +48,7 @@
                     </div>
                 </div>
                 <div class="negotiation-status" 
-                     th:classappend="${neg.status == 0} ? 'status-pending' : (${neg.status == 1} ? 'status-accepted' : 'status-rejected')">
+                     th:classappend="${neg.status == 0 ? 'status-pending' : (neg.status == 1 ? 'status-accepted' : 'status-rejected')}">
                     <span th:if="${neg.status == 0}">Waiting for reply</span>
                     <span th:if="${neg.status == 1}">Accepted</span>
                     <span th:if="${neg.status == 2}">Rejected</span>
@@ -86,7 +86,7 @@
                         <img src="/imgs/aaa.png">
                     </div>
                     <div class="negotiation-item-info">
-                        <div class="negotiation-item-title" th:text="${neg.itemId != null} ? 'Item #' + ${neg.itemId} : 'Item'">Item</div>
+                        <div class="negotiation-item-title" th:text="${neg.itemId != null ? 'Item #' + neg.itemId : 'Item'}">Item</div>
                         <div style="margin-top: 10px;">
                             <img src="/imgs/aaa.png" style="width: 35px; height: 35px; border-radius: 50%;">
                             <span style="font-size: 22px; margin-left: 8px; color: #333;">Buyer</span>
@@ -99,7 +99,7 @@
                     </div>
                 </div>
                 <div class="negotiation-status" 
-                     th:classappend="${neg.status == 0} ? 'status-pending' : (${neg.status == 1} ? 'status-accepted' : 'status-rejected')">
+                     th:classappend="${neg.status == 0 ? 'status-pending' : (neg.status == 1 ? 'status-accepted' : 'status-rejected')}">
                     <span th:if="${neg.status == 0}">Pending</span>
                     <span th:if="${neg.status == 1}">Accepted</span>
                     <span th:if="${neg.status == 2}">Rejected</span>

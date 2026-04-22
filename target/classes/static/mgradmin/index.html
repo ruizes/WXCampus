@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <link href="/mgradmin/css/manage_build.css" rel="stylesheet" type="text/css">
+    <link href="/bootstrap/css/bootstrap.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" src="/jquery/jquery-2.1.4.min.js"></script>
+    <script type="text/javascript" src="/bootstrap/js/bootstrap.js"></script>
+    <title>店长管理</title>
+
+</head>
+<body>
+<div class="main">
+    <div class="main_info">
+    <#if ring==1>
+		<#include "_layout1.html" />
+	<#elseif ring==2>
+		<#include "_layout2.html" />
+	<#elseif ring==0>
+		<#include "_layout0.html" />
+	</#if>
+<div class="center">
+            <div class="center_left">
+                <p><span style="width: 100px;height: 34px;margin-left: 15px">订单筛选:</span>
+                    <span id="all_manage" onclick="allTrades()">全部</span>
+                    <span id="new_manage" onclick="newTrades()">未处理</span>
+                    <span id="old_manage" onclick="oldTrades()">已处理</span>
+                    <span><input type="date" id="upDate"></span>
+
+                </p>
+            </div>
+            <div class="center_right">
+                <#if ring==2>
+                <p><span id="rest" onclick="rest()">休息</span><span onclick="Working()" id="working">营业</span></p>
+					<script>
+					var status=${state?string("true","false")};
+				    if(status=="false"){
+				    	document.getElementById("working").style.backgroundColor="#9d9d9d";
+				        document.getElementById("rest").style.backgroundColor="#F6EB13";
+    					}
+					</script>
+				</#if>
+            </div>
+        </div>
+         <#if ring!=0>
+        <div class="center">
+        <div class="center_left">
+       		 <p><span style="width:100px;">销售额：</span><span style="width:140px;margin-left:5px;">${Sales}元</span>
+       		
+       		 <span style="width:100px;">收入：</span><span style="width:140px;margin-left:5px;">${Income}元</span>
+       		 <span  style="width:100px;margin-left:45px;"><button onclick="applyCash()">申请提现</button></span></p>
+        </div>
+        <div>
+        	<p><span><input id="alipay" value="${alipayNo!}" style="margin-top:20px;margin-left:-50px;width:250px;height:35px;" type="text" placeholder="请输入你的支付宝账号"></span>
+        	<span><button onclick="submitAlipay()" style="height:35px">提交</button></span></p>
+        </div>
+        </div>
+        <#else>
+         <div class="center">
+        <div class="center_left">
+       		 <p><span style="width:100px;">总销售额：</span><span style="width:140px;margin-left:5px;">${Sales}元</span>
+        </div>
+        </div>
+         </#if>
+        <div class="floor">
+            <div class="floor_content">
+                <table class="table table-striped" id="list" style="text-align: center">
+                    <caption style="text-align: center">订单列表</caption>
+                    <thead>
+                    <tr>
+                        <th style="text-align: center">状态</th>
+                        <th style="text-align: center">总价</th>
+                        <th style="text-align: center">下单日期</th>
+                        <th style="text-align: center">收获地址</th>
+                        <th style="text-align: center">联系电话</th>
+                         <th style="text-align: center">姓名</th>
+                         <#if ring==0>
+                          <th style="text-align: center">送达日期</th>
+                          </#if>
+                          <#if ring==2>
+                          <th style="text-align: center">备注</th>
+                          </#if>
+                        <th style="text-align: center">显示详情</th>
+                        <th style="text-align: center"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <#list tradeList as x>
+                     <tr>
+                    <#if x.state==0>
+                        <td>待送货</td>
+                    <#elseif x.state==1>
+                    	<td>已完成</td>
+                    <#elseif x.state==2>
+                    	<td>等待支付</td>
+                    </#if>	
+                        <td>${x.money}</td>
+                        <td>${x.addedDate}&nbsp;${x.addedTime}</td>
+                        <td>${x.room}</td>
+                        <td>${x.tel}</td>
+                        <td>${x.name}</td>
+                        <#if ring==0>
+                         <td>${x.finishTime}</td>
+                         </#if>
+                          <#if ring==2>
+                         <td>${x.inform!}</td>
+                         </#if>
+                        <td>
+                        <#list x.items as y>
+                        ${y.iname}&nbsp;x${y.orderNum}</br>
+                        </#list>
+                        </td>
+                        <#if ring==2>
+                       <#if x.state==0>
+                        <td><a style="cursor: pointer" onclick="dealTrade('${x.rid}')">处理订单</a></td>
+                    	<#else>
+                    	<td></td>
+                    	</#if>	
+                    	</#if>	
+                    </tr>
+                    </#list>
+                    </tbody>
+                </table>
+            </div>
+            <div class="floor_bottom">
+                <p>
+                <#if page==1>
+                <span>上一页</span>
+                <#else>
+                <span><a onclick="lastPage()">上一页</a></span>
+                </#if>
+                <span><input id="page" value=${page} type="text" style="text-align:center;width: 60px;" disabled></span><span><a onclick="nextPage()">下一页</a></span></p>
+            </div>
+        </div>
+              	</div>
+</div>
+<div id="div1"></div>
+</body>
+</html>  
+<script>
+var state=${flag};
+var currdate='${date_info}';
+
+</script>
+<script type="text/javascript" src="/mgradmin/js/index.js"></script>
+<script>
+    //var date=new Date();
+    //var str=date.getFullYear()+"-"+(date.getMonth()+1)+"-"+date.getDate();
+    document.getElementById("upDate").value=currdate;
+    if(state==0){
+    document.getElementById("all_manage").style.backgroundColor="#FEE02A";
+    }
+    else if(state==1){
+    	document.getElementById("new_manage").style.backgroundColor="#FEE02A";
+    }
+    else{
+    document.getElementById("old_manage").style.backgroundColor="#FEE02A";
+    }
+    
+    sendDateInfo(currdate,state);
+    
+    function play_wav(){
+        var div = document.getElementById('div1');
+        div.innerHTML = '<audio id="bgsound" src="/audio/inform.mp3" autoplay="autoplay" hidden="true" controls="controls"></audio>';
+        //setTimeout(function(){div.innerHTML='';},2000);
+    }
+    
+    function showUnreadNews()
+    {
+    	var url='/mgradmin/inform';
+        $.ajax(
+            {
+                url:url,
+                dataType: "json",
+                type: 'POST',
+                data: '',
+                success:function(json){
+                	if(json.Msg=="YES"){
+                		play_wav();
+                		//'http://www.missjzp.cn/audio/inform.wav'
+                		setTimeout(function(){window.location='/mgradmin';},2500);
+                	}
+                },
+                error: function () {
+                    alert("error");
+                }
+            }
+        );
+    }
+    <#if ring==2>
+    setInterval('showUnreadNews()',20000);
+    </#if>
+</script>
+<script>
+function getMoreListInfo(){
+
+
+}
+</script>

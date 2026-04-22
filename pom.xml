@@ -87,7 +87,7 @@
                 </includes>
             </resource>
             <resource>
-                <directory>../WXCampus/WebRoot</directory>
+                <directory>WXCampus/WebRoot</directory>
                 <includes>
                     <include>**/*.css</include>
                     <include>**/*.js</include>
@@ -95,6 +95,7 @@
                     <include>**/*.jpg</include>
                     <include>**/*.ico</include>
                     <include>**/*.gif</include>
+                    <include>**/*.html</include>
                 </includes>
                 <targetPath>static</targetPath>
             </resource>

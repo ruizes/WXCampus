@@ -24,12 +24,12 @@
     </div>
 
     <div class="category-bar">
-        <div class="category-item" th:classappend="${currentCategory == 0} ? 'active'" onclick="filterCategory(0)">
+        <div class="category-item" th:classappend="${currentCategory == 0 ? 'active' : ''}" onclick="filterCategory(0)">
             <img src="/index/images_shop/food.png">
             <p>All</p>
         </div>
-        <div th:each="category : ${categoryList}" class="category-item" th:classappend="${currentCategory == category.cid} ? 'active'" th:onclick="'filterCategory(' + ${category.cid} + ')'">
-            <img th:src="${category.icon != null} ? ${category.icon} : '/index/images_shop/food.png'">
+        <div th:each="category : ${categoryList}" class="category-item" th:classappend="${currentCategory == category.cid ? 'active' : ''}" th:onclick="'filterCategory(' + ${category.cid} + ')'">
+            <img th:src="${category.icon != null ? category.icon : '/index/images_shop/food.png'}">
             <p th:text="${category.name}">Category</p>
         </div>
     </div>
@@ -38,7 +38,7 @@
         <div th:if="${itemList != null and #lists.size(itemList) > 0}">
             <div th:each="item : ${itemList}" class="item-card" th:onclick="'goItemDetail(' + ${item.iid} + ')'">
                 <div class="item-card-img">
-                    <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${#strings.split(item.images, ',')[0]}">
+                    <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${item.images}">
                     <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
                 </div>
                 <div class="item-card-info">
@@ -47,13 +47,13 @@
                         <span>¥</span><span th:text="${item.currentPrice}">0</span>
                     </div>
                     <div class="item-card-meta">
-                        <span th:text="${item.condition != null} ? ${item.condition} : 'Good'">Condition</span>
+                        <span th:text="${item.condition != null ? item.condition : 'Good'}">Condition</span>
                         <span style="margin-left: 15px;" th:text="${item.viewCount + ' people viewed'}">0 people viewed</span>
                     </div>
                     <div class="item-card-publisher">
                         <img src="/imgs/aaa.png">
                         <span>Seller</span>
-                        <span style="float: right; color: #ff6b6b;" th:text="${item.isNegotiable == 1} ? 'Negotiable' : 'Fixed Price'">Negotiable</span>
+                        <span style="float: right; color: #ff6b6b;" th:text="${item.isNegotiable == 1 ? 'Negotiable' : 'Fixed Price'}">Negotiable</span>
                     </div>
                 </div>
             </div>

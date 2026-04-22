@@ -47,7 +47,7 @@
             <div class="form-label">Item Info</div>
             <div class="negotiation-item">
                 <div class="negotiation-item-img">
-                    <img th:if="${item != null and item.images != null and !item.images.isEmpty()}" th:src="${#strings.split(item.images, ',')[0]}">
+                    <img th:if="${item != null and item.images != null and !item.images.isEmpty()}" th:src="${item.images}">
                     <img th:if="${item == null or item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
                 </div>
                 <div class="negotiation-item-info">
@@ -60,12 +60,12 @@
         </div>
 
         <div class="form-group">
-            <div class="form-label" th:text="${isBuyer} ? 'Seller Info' : 'Buyer Info'">Partner Info</div>
+            <div class="form-label" th:text="${isBuyer ? 'Seller Info' : 'Buyer Info'}">Partner Info</div>
             <div style="padding: 15px;">
                 <div style="overflow: hidden;">
                     <img src="/imgs/aaa.png" style="width: 60px; height: 60px; border-radius: 50%; float: left;">
                     <div style="float: left; margin-left: 15px;">
-                        <div style="font-size: 26px; font-weight: bold; color: #333;" th:text="${isBuyer} ? 'Seller' : 'Buyer'">Partner</div>
+                        <div style="font-size: 26px; font-weight: bold; color: #333;" th:text="${isBuyer ? 'Seller' : 'Buyer'}">Partner</div>
                         <div th:if="${order.status >= 1 or !isBuyer}" style="font-size: 22px; color: #666; margin-top: 8px;">
                             Contact: <span th:text="${order.contactWay}">Contact</span>
                         </div>
@@ -114,7 +114,7 @@
             <div class="form-label">Order Chat</div>
             <div id="chatMessages" class="chat-container" style="height: 300px; margin: 0;">
                 <div th:if="${messages != null and #lists.size(messages) > 0}">
-                    <div th:each="msg : ${messages}" class="chat-message" th:classappend="${msg.senderId == 1} ? 'chat-message-right' : 'chat-message-left'">
+                    <div th:each="msg : ${messages}" class="chat-message" th:classappend="${msg.senderId == 1 ? 'chat-message-right' : 'chat-message-left'}">
                         <img src="/imgs/aaa.png" class="chat-message-avatar">
                         <div class="chat-message-content" th:text="${msg.content}">Message</div>
                     </div>

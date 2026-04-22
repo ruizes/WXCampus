@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <link href="/mgradmin/css/manage_food.css" rel="stylesheet" type="text/css">
+    <link href="/bootstrap/css/bootstrap.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" src="/jquery/jquery-2.1.4.min.js"></script>
+    <script type="text/javascript" src="/bootstrap/js/bootstrap.js"></script>
+    <script type="text/javascript" src="/mgradmin/js/manage_food.js"></script>
+    <title>商品管理</title>
+</head>
+<body>
+<div class="main">
+    <div class="main_info">
+        <#if ring==1>
+		<#include "_layout1.html" />
+	<#elseif ring==2>
+		<#include "_layout2.html" />
+	<#elseif ring==0>
+		<#include "_layout0.html" />
+	</#if>
+        <div class="center">
+            <div class="center_left">
+              <p>
+              <#if ring==1>
+              <span onclick="backGetSeller()" style="cursor:pointer;width: 100px;height: 34px;margin-left: 15px">返回</span>
+               <span>起送价</span><span>${startPrice}</span>
+              </#if>
+            <#if ring==2>
+             <span>起送价</span><span><input id="startPrice" value=${startPrice} type="number" style="width:80px"></span>
+                <span><a style="cursor:pointer" onclick="changeStartPrice()">修改</a></span>
+                <span  style="width: 100px；margin-left: 25px"">店长公告：</span>
+					<span style="width: 250px"><input value=${say!} type="text" id="say" style="width: 250px"></span>
+					 <span><a style="cursor:pointer" onclick="sendsay()">修改</a></span>
+           </#if>
+            </p>
+            <#if ring==2>
+            <p><span><input type="time" value=${stime!} id="startTime"></span><span>---</span><span><input value=${etime} id="endTime" type="time"></span>
+					 <span><button onclick="changeWorkTime()">修改</button></span>
+			</p>
+            </#if>
+            </div>
+        </div>
+        <div class="floor">
+            <div class="floor_content">
+                <table class="table table-striped" id="list" style="text-align: center">
+                    <caption style="text-align: center">商品列表</caption>
+                    <thead>
+                    <tr>
+                        <th style="text-align: center">编号</th>
+                        <th style="text-align: center">状态</th>
+                        <th style="text-align: center">名称</th>
+                        <th style="text-align: center">售价</th>
+                        <th style="text-align: center">库存量</th>
+                        <th style="text-align: center">操作</th>
+                        
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <script>var i=1;</script>
+                    <#list iosList as x>
+                    <tr>
+                    <script>document.write('<td>'+i+'</td>');
+                    i++;
+                    </script>
+                    <#if x.isonsale==true>
+                        <td style="text-align:center;">已上架</td>
+                        <#else>
+                        <td style="text-align:center;">已下架</td>
+                        </#if>
+                       <#if x.restNum < 10>
+                         <td style="color:red">${x.iname}</td>
+                       <#else>
+                        <td>${x.iname}</td>
+                       </#if>
+                       
+                        <#if ring==1 || ring==0>
+                        
+                        <#if x.restNum < 10>
+                         <td style="color:red">${x.price}</td>
+                          <td>
+                        <input id=${x.iosid} value=${x.restNum} type="number" style="width:60px;height:30px;text-align:center;color:red">
+                       </td>
+                       <#else>
+                        <td>${x.price}</td>
+                       <td>
+                        <input id=${x.iosid} value=${x.restNum} type="number" style="width:60px;height:30px;text-align:center">
+                       </td>
+                       </#if>
+                       
+                        <td><a style="cursor:pointer" onclick="changeNum('${x.iosid}')">修改</a></td>
+                        <td id=${x.iosid}_msg></td>
+                        <#elseif ring==2>
+                        <#if x.restNum < 10>
+                          <td  style="color:red"><span>${x.minPrice}~</span><input id=${x.iosid} value=${x.price} type="text" style="width:40px;height:20px;text-align:center">
+                        <span>~${x.maxPrice}</span>
+                        </td>
+                        <td style="color:red">${x.restNum}</td>
+                       <#else>
+                         <td><span>${x.minPrice}~</span><input id=${x.iosid} value=${x.price} type="text" style="width:40px;height:20px;text-align:center">
+                        <span>~${x.maxPrice}</span>
+                        </td>
+                        <td>${x.restNum}</td>
+                       </#if>
+                        
+                        <td><a style="cursor:pointer" onclick="changePrice('${x.iosid}')">修改</a>/
+                        <#if x.isonsale==true>
+                        <a style="cursor:pointer" onclick="downsale('${x.iosid}')">下架</a>
+                       <#else>
+                       <a style="cursor:pointer" onclick="onsale('${x.iosid}')">上架</a>
+                       </#if>
+                        </td>
+                        <td id=${x.iosid}_msg></td>
+                        
+                        </#if>
+                       
+                    </tr>
+                    </#list>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="div1"></div>
+</body>
+<script type="text/javascript" src="/mgradmin/js/inform.js"></script>
+<script>
+<#if ring==2>
+setInterval('showUnreadNews()',20000);
+</#if>
+</script>
+</html>
