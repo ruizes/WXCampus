@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>My Items - Campus Secondhand Market</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goHome()">
+        </div>
+        <div class="top_center">
+            <p>My Items</p>
+        </div>
+        <div class="top_right">
+            <img src="/index/image_find/add.png" onclick="goPublish()">
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-item" th:classappend="${currentStatus == -1 or currentStatus == 1} ? 'active'" onclick="filterStatus(-1)">
+            All
+        </div>
+        <div class="tab-item" th:classappend="${currentStatus == 1} ? 'active'" onclick="filterStatus(1)">
+            On Sale
+        </div>
+        <div class="tab-item" th:classappend="${currentStatus == 0} ? 'active'" onclick="filterStatus(0)">
+            Off Sale
+        </div>
+        <div class="tab-item" th:classappend="${currentStatus == 3} ? 'active'" onclick="filterStatus(3)">
+            Sold
+        </div>
+    </div>
+
+    <div class="item-list padding-bottom">
+        <div th:if="${itemList != null and #lists.size(itemList) > 0}">
+            <div th:each="item : ${itemList}" class="item-card" th:onclick="'goItemDetail(' + ${item.iid} + ')'">
+                <div class="item-card-img">
+                    <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${#strings.split(item.images, ',')[0]}">
+                    <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
+                </div>
+                <div class="item-card-info">
+                    <div class="item-card-title" th:text="${item.title}">Item Title</div>
+                    <div class="item-card-price">
+                        <span>¥</span><span th:text="${item.currentPrice}">0</span>
+                    </div>
+                    <div class="item-card-meta">
+                        <span th:if="${item.status == 1}" style="color: #28a745;">On Sale</span>
+                        <span th:if="${item.status == 0}" style="color: #6c757d;">Off Sale</span>
+                        <span th:if="${item.status == 2}" style="color: #ffc107;">Reserved</span>
+                        <span th:if="${item.status == 3}" style="color: #ff6b6b;">Sold</span>
+                    </div>
+                    <div class="item-card-publisher">
+                        <span style="color: #999;" th:text="${item.addedDate}">Date</span>
+                        <span style="float: right; color: #999;" th:text="${item.viewCount + ' views'}">0 views</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div th:if="${itemList == null or #lists.size(itemList) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>You haven't published any items</p>
+                <p style="font-size: 20px; color: #ff6b6b; margin-top: 10px; cursor: pointer;" onclick="goPublish()">
+                    Click to publish your first item
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goHome()">
+            <img src="/index/image_find/list.png">
+            <p>Home</p>
+        </div>
+        <div class="nav-item active" onclick="goMyItems()">
+            <img src="/index/image_find/save.png">
+            <p>My Items</p>
+        </div>
+        <div class="nav-item" onclick="goMyNegotiations()">
+            <img src="/index/images_shop/ele.png">
+            <p>Negotiation</p>
+        </div>
+        <div class="nav-item" onclick="goMyOrders()">
+            <img src="/index/images_shop/car.png">
+            <p>Orders</p>
+        </div>
+    </div>
+
+    <div class="publish-btn" onclick="goPublish()">
+        <img src="/index/image_find/add.png">
+    </div>
+</div>
+
+<script>
+function goHome() {
+    window.location.href = '/secondhand';
+}
+
+function goMyItems() {
+    window.location.href = '/secondhand/myItems';
+}
+
+function goMyNegotiations() {
+    window.location.href = '/secondhand/myNegotiations';
+}
+
+function goMyOrders() {
+    window.location.href = '/secondhand/myOrders';
+}
+
+function goPublish() {
+    window.location.href = '/secondhand/publish';
+}
+
+function filterStatus(status) {
+    if(status == -1) {
+        window.location.href = '/secondhand/myItems';
+    } else {
+        window.location.href = '/secondhand/myItems?status=' + status;
+    }
+}
+
+function goItemDetail(itemId) {
+    window.location.href = '/secondhand/item?id=' + itemId;
+}
+</script>
+</body>
+</html>
