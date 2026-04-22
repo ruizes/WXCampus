@@ -3,8 +3,8 @@ package com.wxcampus.user;
 import com.jfinal.plugin.activerecord.Model;
 
 /**
-将表结构放在此，消除记忆负担
-mysql> desc user;
+ * User table model
+ * mysql> desc user;
 +--------------+---------------+------+-----+---------+----------------+
 | Field        | Type          | Null | Key | Default | Extra          |
 +--------------+---------------+------+-----+---------+----------------+

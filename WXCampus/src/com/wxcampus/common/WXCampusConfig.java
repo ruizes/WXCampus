@@ -122,7 +122,7 @@ public class WXCampusConfig extends JFinalConfig{
 	}
 	
 	public static void main(String[] args) {
-		JFinal.start("Webroot", 8080, "/", 5);
+		JFinal.start("WebRoot", 8080, "/", 5);
 		
 		ErrandReminderThread reminderThread = new ErrandReminderThread();
 		Thread thread = new Thread(reminderThread);

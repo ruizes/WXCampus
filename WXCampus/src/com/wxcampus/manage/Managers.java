@@ -8,12 +8,12 @@ import com.jfinal.plugin.activerecord.Model;
 | Field     | Type         | Null | Key | Default  | Extra          |
 +-----------+--------------+------+-----+----------+----------------+
 | mid       | int(10)      | NO   | PRI | NULL     | auto_increment |
-| ring      | int(1)       | NO   |     | NULL     |   0:管理员   1:店长      
+| ring      | int(1)       | NO   |     | NULL     |   0:manager   1:admin
 | tel       | int(11)      | NO   |     | NULL     |                |
 | name      | varchar(255) | NO   |     | NULL     |                |
 | password  | varchar(255) | NO   |     | NULL     |                |
 | location  | int(10)      | NO   | MUL | NULL     |                |
-| say       | varchar(255) | YES  |     |          |                | 
+| say       | varchar(255) | YES  |     |          |                |
 | addedDate | date         | NO   |     | NULL     |                |
 | addedTime | time         | NO   |     | NULL     |                |
 +-----------+--------------+------+-----+----------+----------------+
