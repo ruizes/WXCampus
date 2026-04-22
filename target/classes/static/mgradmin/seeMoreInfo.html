@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <link href="/mgradmin/css/moban.css" rel="stylesheet" type="text/css">
+    <link href="/bootstrap/css/bootstrap.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" src="/jquery/jquery-2.1.4.min.js"></script>
+    <script type="text/javascript" src="/bootstrap/js/bootstrap.js"></script>
+    <title>查看详情</title>
+</head>
+<body>
+<div class="main">
+    <div class="main_info">
+		<#include "_layout0.html" />
+	<div class="center">
+            <div class="center_left">
+                <p><span style="width: 100px;height: 34px;margin-left: 15px" onclick="backlatest('${backurl}')">返回</span>
+                    <span style="width: 100px;height: 34px;margin-left: 15px" id="all_manage" onclick="seeTrades('${aid}')">查看订单</span>
+                    <span style="width: 100px;height: 34px;margin-left: 15px" id="new_manage" onclick="seeKucun('${aid}')">查看库存</span>
+                    <span style="width: 100px;height: 34px;margin-left: 15px" id="old_manage" onclick="seeDataInfo('${aid}')">数据统计</span>
+                	<#if type==3>
+                	<span><input type="date" id="upDate"></span>
+                	</#if>
+                </p>
+            </div>
+            <div class="center_right">
+            <#if ring==2>
+                <p><span id="rest" onclick="rest('${aid}')">休息</span><span onclick="Working('${aid}')" id="working">营业</span></p>
+					<script>
+					var status=${state?string("true","false")};
+				    if(status=="false"){
+				    	document.getElementById("working").style.backgroundColor="#9d9d9d";
+				        document.getElementById("rest").style.backgroundColor="#F6EB13";
+    					}
+					</script>
+			</#if>
+            </div>
+        </div>
+        <div class="center">
+            <div class="center_left">
+                <p>
+                	<span style="width:200px;height: 34px;margin-left: 15px;" >总销售额：${TotalSales}</span>
+                	<span style="width:200px;height: 34px;margin-left: 15px;" >当前销售额：${CurrentSales}</span>
+                	<#if type==3>
+                	<span style="width:200px;height: 34px;margin-left: 15px;" >本月销售额：${MonthSales}</span>
+                	</#if>
+                </p>
+            </div>
+        </div>
+        <div class="floor">
+            <div class="floor_content">
+            <#if type==1>
+                <table class="table table-striped" id="list" style="text-align: center">
+                    <caption style="text-align: center">订单列表</caption>
+                    <thead>
+                    <tr>
+                        <th style="text-align: center">状态</th>
+                        <th style="text-align: center">总价</th>
+                        <th style="text-align: center">下单日期</th>
+                        <th style="text-align: center">收获地址</th>
+                        <th style="text-align: center">显示详情</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <#list tradeList as x>
+                    <tr>
+                    <#if x.state==0>
+                        <td>待送货</td>
+                    <#else>
+                    	<td>已完成</td>
+                    </#if>	
+                        <td>${x.money}</td>
+                        <td>${x.addedDate}&nbsp;${x.addedTime}</td>
+                        <td>${x.room}</td>
+                        <td>
+                        <#list x.items as y>
+                        ${y.iname}&nbsp;x${y.orderNum}</br>
+                        </#list>
+                        </td>
+                    </tr>
+                    </#list>
+                    </tbody>
+                </table>
+            <#elseif type==2>
+            <table class="table table-striped" id="list" style="text-align: center">
+                    <caption style="text-align: center">商品列表</caption>
+                    <thead>
+                    <tr>
+                        <th style="text-align: center">编号</th>
+                        <th style="text-align: center">名称</th>
+                        <th style="text-align: center">售价</th>
+                        <th style="text-align: center">库存量</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <script>var i=1;</script>
+                    <#list iosList as x>
+                    <tr>
+                    <script>document.write('<td>'+i+'</td>');
+                    i++;
+                    </script>
+                        <td>${x.iname}</td>
+                         <td><span>${x.minPrice}~~</span>${x.price}
+                        <span>~~${x.maxPrice}</span>
+                        </td>
+                        <td>${x.restNum}</td>
+                    </tr>
+                    </#list>
+                    </tbody>
+                </table>
+            <#else>
+            <table class="table table-striped" id="list" style="text-align: center">
+                    <caption style="text-align: center">数据列表</caption>
+                    <thead>
+                    <tr>
+                        <th style="text-align: center">编号</th>
+                        <th style="text-align: center">名称</th>
+                        <th style="text-align: center">总销量</th>
+                        <th style="text-align: center">总销售额</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <script>var i=1;</script>
+                    <#list dataList as x>
+                    <tr>
+                    <script>document.write('<td>'+i+'</td>');
+                    i++;
+                    </script>
+                        <td>${x.iname}</td>
+                        <td>${x.num}</td>
+                        <td>${x.money}</td>
+                    </tr>
+                    </#list>
+                    </tbody>
+                </table>
+            </#if>
+            </div>
+            <div class="floor_bottom">
+            <#if type==1>
+                <p>
+                <#if page==1>
+                <span>上一页</span>
+                <#else>
+                <span><a onclick="lastPage('${aid}')">上一页</a></span>
+                </#if>
+                <span><input id="page" value=${page} type="text" style="text-align:center;width: 60px;" disabled></span><span><a onclick="nextPage('${aid}')">下一页</a></span></p>
+            </#if>
+            </div>
+        </div>
+              	</div>
+</div>
+</body>
+</html>  
+<script type="text/javascript" src="/mgradmin/js/seeMoreInfo.js"></script>
+<#if type==3>
+<script>
+var aid=${aid};
+sendAid(aid);
+var currdate='${date_info}';
+document.getElementById("upDate").value=currdate+"-01";
+</script>
+</#if>
+<script>
+var state=${type};
+    //var date=new Date();
+    //var str=date.getFullYear()+"-"+(date.getMonth()+1)+"-"+date.getDate();
+    
+    if(state==1){
+    document.getElementById("all_manage").style.backgroundColor="#FEE02A";
+    }
+    else if(state==2){
+    	document.getElementById("new_manage").style.backgroundColor="#FEE02A";
+    }
+    else{
+    document.getElementById("old_manage").style.backgroundColor="#FEE02A";
+    }
+    
+</script>

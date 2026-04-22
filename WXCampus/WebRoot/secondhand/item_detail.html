@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>物品详情 - 校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goBack()">
+        </div>
+        <div class="top_center">
+            <p>物品详情</p>
+        </div>
+        <div class="top_right">
+            <#if isOwner>
+                <img src="/index/image_find/save.png" onclick="editItem(${item.iid})">
+            </#if>
+        </div>
+    </div>
+
+    <div class="detail-container padding-bottom">
+        <div class="warning-box">
+            <p><span class="icon">⚠️</span>温馨提示：二手交易售后无法保证，请仔细检查物品功能，验货无误后再确认收货！</p>
+        </div>
+
+        <div class="detail-img">
+            <#if item.images?? && item.images != "">
+                <img src="${item.images?split(",")[0]}">
+            <#else>
+                <img src="/imgs/aaa.png">
+            </#if>
+        </div>
+
+        <div class="detail-info">
+            <div class="detail-title">${item.title}</div>
+            <div class="detail-price">
+                <span>¥</span>${item.currentPrice}
+                <#if item.price > item.currentPrice>
+                    <span>¥${item.price}</span>
+                </#if>
+            </div>
+        </div>
+
+        <div class="detail-meta">
+            <div class="detail-meta-item">
+                新旧程度：<span>${item.condition!"轻微使用"}</span>
+            </div>
+            <div class="detail-meta-item">
+                物品分类：<span>${category.name!""}</span>
+            </div>
+            <div class="detail-meta-item">
+                发布校区：<span>${area.college!""} ${area.building!""}</span>
+            </div>
+            <div class="detail-meta-item">
+                浏览次数：<span>${item.viewCount!0}</span>
+            </div>
+            <div class="detail-meta-item">
+                发布时间：<span>${item.addedDate!""} ${item.addedTime!""}</span>
+            </div>
+            <div class="detail-meta-item">
+                <#if item.isNegotiable == 1>
+                    <span style="color: #ff6b6b; font-weight: bold;">✓ 可议价</span>
+                <#else>
+                    <span style="color: #999;">✗ 不议价</span>
+                </#if>
+            </div>
+        </div>
+
+        <div class="detail-publisher">
+            <div class="detail-publisher-header">
+                <img src="${publisher.headicon!"/imgs/aaa.png"}">
+                <div class="detail-publisher-info">
+                    <div class="detail-publisher-name">${publisher.name!"卖家"}</div>
+                    <div class="detail-publisher-location">
+                        <#if publisher.tel?? && publisher.tel != "">
+                            联系电话：${publisher.tel}
+                        </#if>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <#if item.description?? && item.description != "">
+        <div class="detail-description">
+            <div class="detail-description-title">物品描述</div>
+            <div class="detail-description-content">${item.description}</div>
+        </div>
+        </#if>
+
+        <#if isOwner && pendingNegotiations?? && pendingNegotiations?size gt 0>
+        <div class="form-container">
+            <div class="form-group">
+                <div class="form-label">待处理的议价请求</div>
+                <#list pendingNegotiations as negotiation>
+                <div class="negotiation-card" style="margin-bottom: 15px; padding: 15px; background: #f9f9f9;">
+                    <div style="overflow: hidden;">
+                        <img src="${negotiation.buyerHead!"/imgs/aaa.png"}" style="width: 40px; height: 40px; border-radius: 50%; float: left;">
+                        <div style="float: left; margin-left: 10px;">
+                            <div style="font-size: 22px; font-weight: bold;">${negotiation.buyerName!"买家"}</div>
+                            <div style="font-size: 20px; color: #ff6b6b; margin-top: 5px;">
+                                出价：¥${negotiation.offerPrice}（原价¥${negotiation.originalPrice}）
+                            </div>
+                        </div>
+                    </div>
+                    <#if negotiation.message?? && negotiation.message != "">
+                    <div style="margin-top: 10px; padding: 10px; background: #fff; border-radius: 5px; font-size: 20px; color: #666;">
+                        留言：${negotiation.message}
+                    </div>
+                    </#if>
+                    <div style="margin-top: 15px; text-align: right;">
+                        <button class="order-btn order-btn-outline" onclick="handleNegotiation(${negotiation.nid}, 2, '婉拒')">拒绝</button>
+                        <button class="order-btn order-btn-primary" onclick="handleNegotiation(${negotiation.nid}, 1, '同意')">同意</button>
+                    </div>
+                </div>
+                </#list>
+            </div>
+        </div>
+        </#if>
+    </div>
+
+    <#if !isOwner && item.status == 1>
+    <div class="detail-bottom">
+        <div class="detail-bottom-left">
+            <button class="btn-negotiate" <#if item.isNegotiable != 1>style="opacity: 0.5;"</#if> onclick="<#if item.isNegotiable == 1>goNegotiate(${item.iid})<#else>alert('该物品不支持议价')</#if>">
+                议价
+            </button>
+            <button class="btn-buy" onclick="goCreateOrder(${item.iid})">
+                立即购买
+            </button>
+        </div>
+    </div>
+    </#if>
+
+    <#if isOwner>
+    <div class="detail-bottom">
+        <div class="detail-bottom-left">
+            <#if item.status == 1>
+            <button class="btn-negotiate" onclick="editItem(${item.iid})">
+                编辑物品
+            </button>
+            <button class="btn-buy" onclick="changeStatus(${item.iid}, 0)">
+                下架物品
+            </button>
+            <#elseif item.status == 0>
+            <button class="btn-buy" onclick="changeStatus(${item.iid}, 1)" style="width: 100%;">
+                上架物品
+            </button>
+            <#elseif item.status == 3>
+            <button class="btn-buy" style="width: 100%; background: #999;">
+                物品已售出
+            </button>
+            </#if>
+        </div>
+    </div>
+    </#if>
+</div>
+
+<script>
+function goBack() {
+    window.history.back();
+}
+
+function editItem(itemId) {
+    window.location.href = '/secondhand/editItem?id=' + itemId;
+}
+
+function goNegotiate(itemId) {
+    window.location.href = '/secondhand/negotiate?itemId=' + itemId;
+}
+
+function goCreateOrder(itemId) {
+    window.location.href = '/secondhand/createOrder?itemId=' + itemId;
+}
+
+function handleNegotiation(negotiationId, action, reply) {
+    if(action == 1) {
+        if(!confirm('确定同意这个议价请求吗？买家可以按此价格购买。')) {
+            return;
+        }
+    }
+    window.location.href = '/secondhand/handleNegotiation?id=' + negotiationId + '&action=' + action + '&reply=' + encodeURIComponent(reply);
+}
+
+function changeStatus(itemId, status) {
+    if(status == 0) {
+        if(!confirm('确定要下架这件物品吗？')) {
+            return;
+        }
+    }
+    $.ajax({
+        url: '/secondhand/doEditItem?id=' + itemId,
+        type: 'POST',
+        data: { status: status },
+        success: function() {
+            window.location.reload();
+        }
+    });
+}
+</script>
+</body>
+</html>

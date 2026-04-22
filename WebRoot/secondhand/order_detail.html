@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>订单详情 - 校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goBack()">
+        </div>
+        <div class="top_center">
+            <p>订单详情</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <p><span class="icon">⚠️</span>重要提示：二手交易售后无法保证！请务必仔细检查物品功能，验货无误后再确认收货！</p>
+    </div>
+
+    <div class="form-container padding-bottom" id="orderDetail" style="padding: 0;">
+        <div class="form-group">
+            <div class="form-label">订单状态</div>
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 32px; font-weight: bold; color: #ff6b6b;">
+                    <#if order.status == 0>
+                        待卖家确认
+                    <#elseif order.status == 1>
+                        待验货
+                    <#elseif order.status == 2>
+                        验货中
+                    <#elseif order.status == 3>
+                        已完成
+                    <#elseif order.status == 4>
+                        已取消
+                    <#else>
+                        订单纠纷
+                    </#if>
+                </div>
+                <div style="font-size: 20px; color: #999; margin-top: 10px;">
+                    订单号：${order.orderNo}
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">物品信息</div>
+            <div class="negotiation-item">
+                <div class="negotiation-item-img">
+                    <#if item.images?? && item.images != "">
+                        <img src="${item.images?split(",")[0]}">
+                    <#else>
+                        <img src="/imgs/aaa.png">
+                    </#if>
+                </div>
+                <div class="negotiation-item-info">
+                    <div class="negotiation-item-title">${item.title}</div>
+                    <div class="negotiation-price" style="margin-top: 15px;">
+                        成交价：<span class="offer" style="font-size: 28px;">¥${order.price}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">
+                <#if isBuyer>
+                    卖家信息
+                <#else>
+                    买家信息
+                </#if>
+            </div>
+            <div style="padding: 15px;">
+                <div style="overflow: hidden;">
+                    <img src="${(isBuyer?seller.headicon:buyer.headicon)!"
+                    <div style="float: left; margin-left: 15px;">
+                        <div style="font-size: 26px; font-weight: bold; color: #333;">
+                            ${(isBuyer?seller.name:buyer.name)!"
+                        </div>
+                        <#if (isBuyer?order.status >= 1:order.status == 0)>
+                            <div style="font-size: 22px; color: #666; margin-top: 8px;">
+                                联系方式：${(isBuyer?seller.tel:buyer.tel)!"
+                            </div>
+                        </#if>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <#if order.meetingPlace?? && order.meetingPlace != "">
+        <div class="form-group">
+            <div class="form-label">约定见面地点</div>
+            <div style="font-size: 24px; color: #333; padding: 0 15px;">
+                ${order.meetingPlace}
+            </div>
+        </div>
+        </#if>
+
+        <#if order.buyerMessage?? && order.buyerMessage != "">
+        <div class="form-group">
+            <div class="form-label">买家留言</div>
+            <div style="font-size: 22px; color: #666; padding: 0 15px;">
+                ${order.buyerMessage}
+            </div>
+        </div>
+        </#if>
+
+        <#if order.status == 4 && order.cancelReason?? && order.cancelReason != "">
+        <div class="form-group">
+            <div class="form-label">取消原因</div>
+            <div style="font-size: 22px; color: #ff6b6b; padding: 0 15px;">
+                ${order.cancelReason}
+            </div>
+        </div>
+        </#if>
+
+        <div class="form-group">
+            <div class="form-label">订单时间线</div>
+            <div style="padding: 15px;">
+                <div style="font-size: 20px; color: #666; margin-bottom: 15px;">
+                    下单时间：${order.addedDate!""} ${order.addedTime!""}
+                </div>
+                <#if order.confirmedDate??>
+                <div style="font-size: 20px; color: #666; margin-bottom: 15px;">
+                    卖家确认：${order.confirmedDate!""} ${order.confirmedTime!""}
+                </div>
+                </#if>
+                <#if order.inspectedDate??>
+                <div style="font-size: 20px; color: #666; margin-bottom: 15px;">
+                    验货时间：${order.inspectedDate!""} ${order.inspectedTime!""}
+                </div>
+                </#if>
+                <#if order.completedDate??>
+                <div style="font-size: 20px; color: #666; margin-bottom: 15px;">
+                    完成时间：${order.completedDate!""} ${order.completedTime!""}
+                </div>
+                </#if>
+                <#if order.canceledDate??>
+                <div style="font-size: 20px; color: #666; margin-bottom: 15px;">
+                    取消时间：${order.canceledDate!""} ${order.canceledTime!""}
+                </div>
+                </#if>
+            </div>
+        </div>
+
+        <#if order.status != 3 && order.status != 4>
+        <div class="form-group">
+            <div class="form-label">订单聊天</div>
+            <div id="chatMessages" class="chat-container" style="height: 300px; margin: 0;">
+                <#list messages as msg>
+                <div class="chat-message <#if msg.senderId == (isBuyer?order.buyerId:order.sellerId)>chat-message-right<#else>chat-message-left</#if>">
+                    <img src="${msg.senderHead!"/imgs/aaa.png"}" class="chat-message-avatar">
+                    <div class="chat-message-content">${msg.content}</div>
+                </div>
+                </#list>
+            </div>
+            <div class="chat-input-bar" style="position: relative; width: 100%;">
+                <input type="text" id="msgInput" class="chat-input" placeholder="输入消息...">
+                <button class="chat-send-btn" onclick="sendMessage()">发送</button>
+            </div>
+        </div>
+        </#if>
+    </div>
+
+    <#if order.status != 3 && order.status != 4>
+    <div class="detail-bottom">
+        <div class="detail-bottom-left">
+            <#if isBuyer>
+                <#if order.status == 0>
+                    <button class="btn-negotiate" onclick="cancelOrder()">取消订单</button>
+                <#elseif order.status == 1 || order.status == 2>
+                    <button class="btn-negotiate" onclick="startInspect()">开始验货</button>
+                    <button class="btn-buy" onclick="confirmReceive()">确认收货</button>
+                </#if>
+            <#else>
+                <#if order.status == 0>
+                    <button class="btn-negotiate" onclick="cancelOrder()">取消订单</button>
+                    <button class="btn-buy" onclick="confirmOrder()">确认订单</button>
+                </#if>
+            </#if>
+        </div>
+    </div>
+    </#if>
+</div>
+
+<script>
+function goBack() {
+    window.history.back();
+}
+
+function confirmOrder() {
+    if(confirm('确认此订单吗？确认后买家将看到您的联系方式。')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=${order.oid}&status=1';
+    }
+}
+
+function startInspect() {
+    if(confirm('确认开始验货吗？表示您正在线下检查物品。')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=${order.oid}&status=2';
+    }
+}
+
+function confirmReceive() {
+    if(confirm('确定要确认收货吗？\n\n重要提示：请确保已仔细检查物品，确认无误后再确认收货！\n\n二手交易售后无法保证，确认收货后将无法退款！')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=${order.oid}&status=3';
+    }
+}
+
+function cancelOrder() {
+    var reason = prompt('请输入取消原因：', '');
+    if(reason != null && reason.trim() != '') {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=${order.oid}&status=4&reason=' + encodeURIComponent(reason);
+    }
+}
+
+function sendMessage() {
+    var content = $('#msgInput').val().trim();
+    if(content == '') {
+        alert('请输入消息');
+        return;
+    }
+
+    $.ajax({
+        url: '/secondhand/sendMessage',
+        type: 'POST',
+        data: {
+            orderId: ${order.oid},
+            content: content
+        },
+        success: function() {
+            $('#msgInput').val('');
+            window.location.reload();
+        }
+    });
+}
+
+$(function() {
+    var chatContainer = $('#chatMessages');
+    if(chatContainer.length > 0) {
+        chatContainer.scrollTop(chatContainer[0].scrollHeight);
+    }
+
+    $('#msgInput').keypress(function(e) {
+        if(e.which == 13) {
+            sendMessage();
+        }
+    });
+});
+</script>
+</body>
+</html>

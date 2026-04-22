@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <link href="/mgradmin/css/ingoods.css" rel="stylesheet" type="text/css">
+    <link href="/bootstrap/css/bootstrap.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" src="/jquery/jquery-2.1.4.min.js"></script>
+    <script type="text/javascript" src="/bootstrap/js/bootstrap.js"></script>
+    <#if ring==1>
+		<script type="text/javascript" src="/mgradmin/js/dealIngoods.js"></script>
+		<script type="text/javascript" src="/mgradmin/js/ingoods.js"></script>
+	<#elseif ring==2>
+		<script type="text/javascript" src="/mgradmin/js/ingoods.js"></script>
+	<#elseif ring==0>
+		<script type="text/javascript" src="/mgradmin/js/dealIngoods.js"></script>
+	</#if>
+    <title>进货详情</title>
+</head>
+<body>
+<div class="main">
+    <div class="main_info">
+        <#if ring==1>
+		<#include "_layout1.html" />
+	<#elseif ring==2>
+		<#include "_layout2.html" />
+	<#elseif ring==0>
+		<#include "_layout0.html" />
+	</#if>
+        <div class="center">
+            <div class="center_left">
+             <#if backType==0>
+				<p><span onclick="backIngoods()" style="cursor:pointer;width: 100px;height: 34px;margin-left: 15px">返回</span></p>
+			<#elseif backType==1>
+				 <p><span onclick="backDealIngoods()" style="cursor:pointer;width: 100px;height: 34px;margin-left: 15px">返回</span>
+                </p>
+			</#if>
+               
+            </div>
+        </div>
+        <div style="width:100%;height:auto;float:left" id="insertFood"></div>
+        <div class="floor">
+            <div class="floor_content">
+                <table class="table table-striped" id="list" style="text-align: center">
+                    <caption style="text-align: center">订单列表</caption>
+                    <thead>
+                    <tr>
+                        <th style="text-align: center">商品名称</th>
+                        <th style="text-align: center">单价</th>
+                        <th style="text-align: center">数量</th>
+                        <th style="text-align: center">分类</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <#list igList as x>
+                    <tr>
+                        <td>${x.iname}</td>
+                         <td>${x.realPrice}</td>
+                         <td>${x.num}</td>
+                         <td>${x.category}</td>
+                    </tr>
+                    </#list>
+                    </tbody>
+                </table>
+            </div>
+           
+        </div>
+    </div>
+</div>
+</body>
+</html>

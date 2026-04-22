@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>My Negotiations - Campus Secondhand Market</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goHome()">
+        </div>
+        <div class="top_center">
+            <p>My Negotiations</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-item active" onclick="showTab('asBuyer')">
+            My Offers
+        </div>
+        <div class="tab-item" onclick="showTab('asSeller')">
+            Received
+        </div>
+    </div>
+
+    <div id="asBuyer" class="form-container padding-bottom" style="padding: 15px;">
+        <div th:if="${asBuyer != null and #lists.size(asBuyer) > 0}">
+            <div th:each="neg : ${asBuyer}" class="negotiation-card">
+                <div class="negotiation-item">
+                    <div class="negotiation-item-img">
+                        <img src="/imgs/aaa.png">
+                    </div>
+                    <div class="negotiation-item-info">
+                        <div class="negotiation-item-title" th:text="${neg.itemId != null ? 'Item #' + neg.itemId : 'Item'}">Item</div>
+                        <div class="negotiation-price">
+                            Original: <span class="original">¥<span th:text="${neg.originalPrice}">0</span></span>
+                            <br>
+                            My Offer: <span class="offer">¥<span th:text="${neg.offerPrice}">0</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="negotiation-status" 
+                     th:classappend="${neg.status == 0 ? 'status-pending' : (neg.status == 1 ? 'status-accepted' : 'status-rejected')}">
+                    <span th:if="${neg.status == 0}">Waiting for reply</span>
+                    <span th:if="${neg.status == 1}">Accepted</span>
+                    <span th:if="${neg.status == 2}">Rejected</span>
+                    <span th:if="${neg.status == 3}">Cancelled</span>
+                </div>
+                <div th:if="${neg.message != null and !neg.message.isEmpty()}" class="negotiation-message">
+                    My message: <span th:text="${neg.message}">Message</span>
+                </div>
+                <div th:if="${neg.replyMessage != null and !neg.replyMessage.isEmpty()}" class="negotiation-reply">
+                    Seller's reply: <span th:text="${neg.replyMessage}">Reply</span>
+                </div>
+                <div th:if="${neg.status == 1}" style="margin-top: 15px; text-align: right;">
+                    <button class="order-btn order-btn-primary" th:onclick="'buyWithNegotiation(' + ${neg.itemId} + ', ' + ${neg.nid} + ')'">
+                        Buy at This Price
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div th:if="${asBuyer == null or #lists.size(asBuyer) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>No negotiation offers made</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    Browse and find items you like
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="asSeller" class="form-container padding-bottom" style="padding: 15px; display: none;">
+        <div th:if="${asSeller != null and #lists.size(asSeller) > 0}">
+            <div th:each="neg : ${asSeller}" class="negotiation-card">
+                <div class="negotiation-item">
+                    <div class="negotiation-item-img">
+                        <img src="/imgs/aaa.png">
+                    </div>
+                    <div class="negotiation-item-info">
+                        <div class="negotiation-item-title" th:text="${neg.itemId != null ? 'Item #' + neg.itemId : 'Item'}">Item</div>
+                        <div style="margin-top: 10px;">
+                            <img src="/imgs/aaa.png" style="width: 35px; height: 35px; border-radius: 50%;">
+                            <span style="font-size: 22px; margin-left: 8px; color: #333;">Buyer</span>
+                        </div>
+                        <div class="negotiation-price" style="margin-top: 10px;">
+                            My Price: <span class="original">¥<span th:text="${neg.originalPrice}">0</span></span>
+                            <br>
+                            Buyer's Offer: <span class="offer">¥<span th:text="${neg.offerPrice}">0</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="negotiation-status" 
+                     th:classappend="${neg.status == 0 ? 'status-pending' : (neg.status == 1 ? 'status-accepted' : 'status-rejected')}">
+                    <span th:if="${neg.status == 0}">Pending</span>
+                    <span th:if="${neg.status == 1}">Accepted</span>
+                    <span th:if="${neg.status == 2}">Rejected</span>
+                    <span th:if="${neg.status == 3}">Cancelled</span>
+                </div>
+                <div th:if="${neg.message != null and !neg.message.isEmpty()}" class="negotiation-message">
+                    Buyer's message: <span th:text="${neg.message}">Message</span>
+                </div>
+                <div th:if="${neg.replyMessage != null and !neg.replyMessage.isEmpty()}" class="negotiation-reply">
+                    My reply: <span th:text="${neg.replyMessage}">Reply</span>
+                </div>
+                <div th:if="${neg.status == 0}" style="margin-top: 15px; text-align: right;">
+                    <button class="order-btn order-btn-secondary" th:onclick="'handleNegotiation(' + ${neg.nid} + ', 2, \"Declined\")'">Decline</button>
+                    <button class="order-btn order-btn-primary" th:onclick="'handleNegotiation(' + ${neg.nid} + ', 1, \"Accepted\")'">Accept</button>
+                </div>
+            </div>
+        </div>
+        <div th:if="${asSeller == null or #lists.size(asSeller) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>No negotiation offers received</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    Publish more items to attract buyers
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goHome()">
+            <img src="/index/image_find/list.png">
+            <p>Home</p>
+        </div>
+        <div class="nav-item" onclick="goMyItems()">
+            <img src="/index/image_find/save.png">
+            <p>My Items</p>
+        </div>
+        <div class="nav-item active" onclick="goMyNegotiations()">
+            <img src="/index/images_shop/ele.png">
+            <p>Negotiation</p>
+        </div>
+        <div class="nav-item" onclick="goMyOrders()">
+            <img src="/index/images_shop/car.png">
+            <p>Orders</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function goHome() {
+    window.location.href = '/secondhand';
+}
+
+function goMyItems() {
+    window.location.href = '/secondhand/myItems';
+}
+
+function goMyNegotiations() {
+    window.location.href = '/secondhand/myNegotiations';
+}
+
+function goMyOrders() {
+    window.location.href = '/secondhand/myOrders';
+}
+
+function showTab(tab) {
+    $('.tab-item').removeClass('active');
+    if(tab == 'asBuyer') {
+        $('.tab-item:eq(0)').addClass('active');
+        $('#asBuyer').show();
+        $('#asSeller').hide();
+    } else {
+        $('.tab-item:eq(1)').addClass('active');
+        $('#asBuyer').hide();
+        $('#asSeller').show();
+    }
+}
+
+function handleNegotiation(negotiationId, action, reply) {
+    if(action == 1) {
+        if(!confirm('Accept this offer? Buyer can purchase at this price.')) {
+            return;
+        }
+    }
+    window.location.href = '/secondhand/handleNegotiation?id=' + negotiationId + '&action=' + action + '&reply=' + encodeURIComponent(reply);
+}
+
+function buyWithNegotiation(itemId, negotiationId) {
+    window.location.href = '/secondhand/createOrder?itemId=' + itemId + '&negotiationId=' + negotiationId;
+}
+</script>
+</body>
+</html>
