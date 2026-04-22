@@ -71,7 +71,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '../stores/user'
-import { publicApi, areasRepository } from '../api'
+import { publicApi } from '../api'
 import { showToast } from 'vant'
 
 const router = useRouter()
