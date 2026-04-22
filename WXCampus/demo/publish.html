@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="../bootstrap/css/bootstrap.css">
+    <script src="../jquery/jquery-2.1.4.min.js"></script>
+    <script src="../bootstrap/js/bootstrap.js"></script>
+    <title>发布跑腿订单 - 演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .main{
+            width: 100%;
+            height: 100%;
+            min-width: 600px;
+            position: absolute;
+            background-color: #f5f5f5;
+        }
+        .top{
+            width: 100%;
+            height: 100px;
+            float: left;
+            background: linear-gradient(135deg, #ff6600 0%, #ff9933 100%);
+        }
+        .top p{
+            width: 100%;
+            height: 100px;
+            margin-top: 0px;
+            text-align: center;
+        }
+        .span_back{
+            float: left;
+            margin-left: 20px;
+        }
+        .span_back img{
+            width: 30px;
+            height: 40px;
+            margin-top: 30px;
+            cursor: pointer;
+        }
+        .span_title{
+            display: inline-block;
+            margin-top: 25px;
+            font-size: 40px;
+            color: #ffffff;
+        }
+        .content{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 10px;
+        }
+        .form-group{
+            width: 100%;
+            height: auto;
+            float: left;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .form-label{
+            width: 100%;
+            height: 50px;
+            float: left;
+            font-size: 30px;
+            color: #333333;
+            line-height: 50px;
+        }
+        .form-input{
+            width: 100%;
+            height: 60px;
+            float: left;
+            font-size: 28px;
+            padding: 0 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus{
+            border-color: #ff6600;
+        }
+        .form-textarea{
+            width: 100%;
+            height: 150px;
+            float: left;
+            font-size: 28px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            box-sizing: border-box;
+            resize: none;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-textarea:focus{
+            border-color: #ff6600;
+        }
+        .form-select{
+            width: 100%;
+            height: 60px;
+            float: left;
+            font-size: 28px;
+            padding: 0 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            box-sizing: border-box;
+            background-color: #ffffff;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-select:focus{
+            border-color: #ff6600;
+        }
+        .submit-btn{
+            width: 90%;
+            height: 80px;
+            margin: 30px 5%;
+            float: left;
+            font-size: 36px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ff6600 0%, #ff9933 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+        }
+        .submit-btn:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
+        }
+        .submit-btn:active{
+            transform: translateY(0);
+        }
+        .demo-banner{
+            width: 100%;
+            height: auto;
+            float: left;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 20px;
+            border-left: 5px solid #ff6600;
+            margin-bottom: 10px;
+        }
+        .demo-banner p{
+            font-size: 28px;
+            color: #e65100;
+            line-height: 40px;
+        }
+        .demo-banner .highlight{
+            font-weight: bold;
+            color: #bf360c;
+        }
+        .location-btn{
+            width: 100%;
+            float: left;
+            margin-top: 10px;
+        }
+        .location-btn span{
+            display: inline-block;
+            height: 50px;
+            line-height: 50px;
+            padding: 0 25px;
+            font-size: 24px;
+            color: #ffffff;
+            background-color: #4CAF50;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .location-btn span:hover{
+            background-color: #43A047;
+        }
+        .reward-tip{
+            width: 100%;
+            float: left;
+            margin-top: 10px;
+        }
+        .reward-tip p{
+            font-size: 24px;
+            color: #999999;
+        }
+        .reward-tip p strong{
+            color: #ff6600;
+        }
+    </style>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <p>
+            <span class="span_back"><img onclick="goBack()" src="../usr/image_personInfo/back.png"></span>
+            <span class="span_title">发布跑腿订单</span>
+        </p>
+    </div>
+    
+    <div class="content">
+        <div class="demo-banner">
+            <p>
+                📌 这是 <span class="highlight">纯前端演示版本</span><br>
+                填写信息后点击"发布订单"可以看到模拟效果
+            </p>
+        </div>
+        
+        <form id="publishForm">
+            <div class="form-group">
+                <div class="form-label">服务类型</div>
+                <select class="form-select" name="type" id="type">
+                    <option value="取快递">取快递</option>
+                    <option value="买饭">买饭</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">订单标题</div>
+                <input type="text" class="form-input" name="title" id="title" placeholder="请输入订单标题，如：取快递">
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">详细描述</div>
+                <textarea class="form-textarea" name="description" id="description" placeholder="请详细描述您的需求，如：快递在菜鸟驿站，取件码123456"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">取货地点</div>
+                <input type="text" class="form-input" name="pickupLocation" id="pickupLocation" placeholder="请输入取货地点">
+                <div class="location-btn">
+                    <span onclick="getLocation('pickup')">📍 获取当前位置</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">送货地点</div>
+                <input type="text" class="form-input" name="deliveryLocation" id="deliveryLocation" placeholder="请输入送货地点">
+                <div class="location-btn">
+                    <span onclick="getLocation('delivery')">📍 获取当前位置</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">赏金金额（元）</div>
+                <input type="number" class="form-input" name="reward" id="reward" placeholder="最低5元" min="5" step="0.5" value="10">
+                <div class="reward-tip">
+                    <p>💡 提示：金额越高，接单速度越快</p>
+                    <p>📌 当前最低赏金：<strong>¥5.00</strong></p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">联系人</div>
+                <input type="text" class="form-input" name="contactName" id="contactName" placeholder="请输入联系人姓名" value="测试用户">
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">联系电话</div>
+                <input type="tel" class="form-input" name="contactTel" id="contactTel" placeholder="请输入联系电话" value="13800138000">
+            </div>
+            
+            <button type="button" class="submit-btn" onclick="submitOrder()">发布订单</button>
+        </form>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function(){
+    var type = getUrlParam('type');
+    if(type){
+        $('#type').val(type);
+        if(type == '取快递'){
+            $('#title').val('取快递');
+            $('#pickupLocation').val('山东大学菜鸟驿站');
+            $('#deliveryLocation').val('山东大学2号楼528宿舍');
+            $('#description').val('快递在菜鸟驿站3号柜，取件码：123456');
+        }else if(type == '买饭'){
+            $('#title').val('买饭');
+            $('#pickupLocation').val('山东大学食堂一楼');
+            $('#deliveryLocation').val('山东大学2号楼528宿舍');
+            $('#description').val('买一份宫保鸡丁盖饭，不要放香菜，微辣');
+        }
+    }
+});
+
+function getUrlParam(name){
+    var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+    var r = window.location.search.substr(1).match(reg);
+    if(r != null) return decodeURIComponent(r[2]);
+    return null;
+}
+
+function goBack(){
+    window.location.href = 'index.html';
+}
+
+function getLocation(type){
+    alert('📍 演示模式：已获取当前位置\n\n在实际运行中，这里会调用浏览器的地理定位API获取您的真实位置。');
+    if(type == 'pickup'){
+        $('#pickupLocation').val('当前位置 (纬度: 36.6667, 经度: 117.0000)');
+    }else{
+        $('#deliveryLocation').val('当前位置 (纬度: 36.6667, 经度: 117.0000)');
+    }
+}
+
+function submitOrder(){
+    var type = $('#type').val();
+    var title = $('#title').val();
+    var description = $('#description').val();
+    var reward = $('#reward').val();
+    var pickupLocation = $('#pickupLocation').val();
+    var deliveryLocation = $('#deliveryLocation').val();
+    var contactName = $('#contactName').val();
+    var contactTel = $('#contactTel').val();
+    
+    if(!title || title.trim() == ''){
+        alert('请输入订单标题');
+        return;
+    }
+    if(!description || description.trim() == ''){
+        alert('请输入详细描述');
+        return;
+    }
+    if(!reward || parseFloat(reward) < 5){
+        alert('赏金金额最低为5元');
+        return;
+    }
+    if(!pickupLocation || pickupLocation.trim() == ''){
+        alert('请输入取货地点');
+        return;
+    }
+    if(!deliveryLocation || deliveryLocation.trim() == ''){
+        alert('请输入送货地点');
+        return;
+    }
+    if(!contactName || contactName.trim() == ''){
+        alert('请输入联系人姓名');
+        return;
+    }
+    if(!contactTel || contactTel.trim() == ''){
+        alert('请输入联系电话');
+        return;
+    }
+    
+    alert('✅ 订单发布成功！\n\n订单信息：\n类型：' + type + '\n标题：' + title + '\n赏金：¥' + reward + '\n取货：' + pickupLocation + '\n送货：' + deliveryLocation + '\n\n点击确定跳转到订单列表页面');
+    window.location.href = 'orders.html';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="../bootstrap/css/bootstrap.css">
+    <script src="../jquery/jquery-2.1.4.min.js"></script>
+    <script src="../bootstrap/js/bootstrap.js"></script>
+    <title>校园跑腿服务 - 演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .main{
+            width: 100%;
+            height: 100%;
+            min-width: 600px;
+            position: absolute;
+            background-color: #f5f5f5;
+        }
+        .top{
+            width: 100%;
+            height: 100px;
+            float: left;
+            background: linear-gradient(135deg, #ff6600 0%, #ff9933 100%);
+        }
+        .top p{
+            width: 100%;
+            height: 100px;
+            margin-top: 0px;
+            text-align: center;
+        }
+        .span_back{
+            float: left;
+            margin-left: 20px;
+        }
+        .span_back img{
+            width: 30px;
+            height: 40px;
+            margin-top: 30px;
+            cursor: pointer;
+        }
+        .span_title{
+            display: inline-block;
+            margin-top: 25px;
+            font-size: 40px;
+            color: #ffffff;
+        }
+        .content{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 10px;
+        }
+        .service-type{
+            width: 100%;
+            height: auto;
+            float: left;
+            background-color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .service-item{
+            width: 50%;
+            height: 150px;
+            float: left;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .service-item:nth-child(odd){
+            border-right: 1px solid #e0e0e0;
+        }
+        .service-item:hover{
+            background-color: #fff9f5;
+        }
+        .service-item img{
+            width: 80px;
+            height: 80px;
+            margin-top: 20px;
+        }
+        .service-item p{
+            font-size: 30px;
+            color: #333333;
+            margin-top: 10px;
+        }
+        .order-list{
+            width: 100%;
+            height: auto;
+            float: left;
+            background-color: #ffffff;
+        }
+        .order-item{
+            width: 100%;
+            height: auto;
+            float: left;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .order-item:hover{
+            background-color: #fafafa;
+        }
+        .order-header{
+            width: 100%;
+            height: 50px;
+            float: left;
+        }
+        .order-type{
+            font-size: 30px;
+            font-weight: bold;
+            color: #333333;
+            float: left;
+        }
+        .order-state{
+            font-size: 28px;
+            color: #ff6600;
+            float: right;
+        }
+        .order-content{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 15px;
+        }
+        .order-title{
+            font-size: 32px;
+            color: #333333;
+            margin-bottom: 10px;
+        }
+        .order-desc{
+            font-size: 28px;
+            color: #666666;
+            line-height: 40px;
+        }
+        .order-location{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 15px;
+        }
+        .location-item{
+            width: 100%;
+            height: 50px;
+            float: left;
+            font-size: 28px;
+            color: #666666;
+            line-height: 50px;
+        }
+        .location-item span:first-child{
+            color: #ff6600;
+            margin-right: 10px;
+        }
+        .order-footer{
+            width: 100%;
+            height: 60px;
+            float: left;
+            margin-top: 15px;
+        }
+        .order-reward{
+            font-size: 36px;
+            color: #ff6600;
+            font-weight: bold;
+            float: left;
+            line-height: 60px;
+        }
+        .order-btn{
+            float: right;
+            height: 50px;
+            line-height: 50px;
+            padding: 0 30px;
+            font-size: 28px;
+            color: #ffffff;
+            background-color: #ff6600;
+            border-radius: 5px;
+            margin-top: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .order-btn:hover{
+            background-color: #e65c00;
+        }
+        .order-btn.cancel{
+            background-color: #999999;
+            margin-right: 15px;
+        }
+        .order-btn.cancel:hover{
+            background-color: #888888;
+        }
+        .bottom-content{
+            width: 100%;
+            height: auto;
+            float: left;
+        }
+        .bottom-content p{
+            width: 100%;
+            height: 80px;
+            float: left;
+            background-color: #ffffff;
+        }
+        .span_img{
+            float: left;
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .span_img img{
+            width: 55px;
+            height: 55px;
+        }
+        .span_title{
+            font-size: 35px;
+            float: left;
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+        .span_next{
+            float: right;
+            margin-right: 30px;
+        }
+        .span_next img{
+            width: 30px;
+            height: 50px;
+            margin-top: 15px;
+        }
+        .demo-banner{
+            width: 100%;
+            height: auto;
+            float: left;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 20px;
+            border-left: 5px solid #ff6600;
+            margin-bottom: 10px;
+        }
+        .demo-banner p{
+            font-size: 28px;
+            color: #e65100;
+            line-height: 40px;
+        }
+        .demo-banner .highlight{
+            font-weight: bold;
+            color: #bf360c;
+        }
+        .empty-state{
+            width: 100%;
+            height: 300px;
+            float: left;
+            text-align: center;
+            padding-top: 80px;
+            box-sizing: border-box;
+        }
+        .empty-state img{
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+        .empty-state p{
+            font-size: 30px;
+            color: #999999;
+        }
+        .tab-header{
+            width: 100%;
+            height: 80px;
+            float: left;
+            background-color: #ffffff;
+        }
+        .tab-item{
+            width: 50%;
+            height: 80px;
+            float: left;
+            text-align: center;
+            line-height: 80px;
+            font-size: 32px;
+            color: #666666;
+            border-bottom: 3px solid transparent;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .tab-item.active{
+            color: #ff6600;
+            border-bottom-color: #ff6600;
+        }
+    </style>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <p>
+            <span class="span_back"><img onclick="goBack()" src="../usr/image_personInfo/back.png"></span>
+            <span class="span_title">校园跑腿</span>
+        </p>
+    </div>
+    
+    <div class="content">
+        <div class="demo-banner">
+            <p>
+                📌 这是 <span class="highlight">纯前端演示版本</span><br>
+                您可以点击页面元素体验交互流程<br>
+                完整功能需要运行后端服务器
+            </p>
+        </div>
+        
+        <div class="service-type">
+            <div class="service-item" onclick="goToPage('publish.html?type=取快递')">
+                <img src="../index/images_shop/ele.png">
+                <p>取快递</p>
+            </div>
+            <div class="service-item" onclick="goToPage('publish.html?type=买饭')">
+                <img src="../index/images_shop/food.png">
+                <p>买饭</p>
+            </div>
+            <div class="service-item" onclick="goToPage('publish.html?type=其他')">
+                <img src="../index/images_shop/hot.png">
+                <p>其他跑腿</p>
+            </div>
+            <div class="service-item" onclick="goToPage('pendingOrders.html')">
+                <img src="../index/images_shop/find.png">
+                <p>接单大厅</p>
+            </div>
+        </div>
+        
+        <div class="order-list">
+            <div class="bottom-content">
+                <p onclick="goToPage('orders.html')">
+                    <span class="span_img">
+                        <img src="../index/images_shop/food.png">
+                    </span>
+                    <span class="span_title">我的订单</span>
+                    <span class="span_next"><img src="../index/images_shop/next_1.png"></span>
+                </p>
+            </div>
+        </div>
+        
+        <div class="order-list" style="margin-top:10px;">
+            <div class="bottom-content" style="background-color: #fff9f5;">
+                <p onclick="goToPage('publish.html?type=取快递')">
+                    <span class="span_img">
+                        <img src="../index/images_shop/ele.png" style="width:55px;height:55px;">
+                    </span>
+                    <span class="span_title" style="color:#ff6600;">快速发布</span>
+                    <span class="span_next"><img src="../index/images_shop/next_1.png"></span>
+                </p>
+                <p style="margin-left:95px;font-size:24px;color:#999;padding-bottom:15px;height:auto;">
+                    发布您的跑腿需求，学生兼职接单，实时追踪订单状态
+                </p>
+            </div>
+        </div>
+        
+        <div class="order-list" style="margin-top:10px;">
+            <div class="order-item" style="border-bottom:none;">
+                <div class="order-header">
+                    <span class="order-type">模拟订单</span>
+                    <span class="order-state">待接单</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">取快递 - 菜鸟驿站</p>
+                    <p class="order-desc">快递在菜鸟驿站3号柜，取件码：123456，快递重量约2kg</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学菜鸟驿站</div>
+                    <div class="location-item"><span>送:</span>山东大学2号楼528宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥10.00</span>
+                    <span class="order-btn" onclick="alert('这是演示数据，点击接单大厅可以看到更多模拟订单')">立即接单</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+function goBack(){
+    alert('这是演示首页，没有上一页');
+}
+
+function goToPage(page){
+    window.location.href = page;
+}
+</script>
+</body>
+</html>

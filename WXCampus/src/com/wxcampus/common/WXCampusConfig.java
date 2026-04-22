@@ -10,6 +10,11 @@ import com.jfinal.core.JFinal;
 import com.jfinal.kit.PropKit;
 import com.jfinal.plugin.activerecord.ActiveRecordPlugin;
 import com.jfinal.plugin.c3p0.C3p0Plugin;
+import com.wxcampus.errand.ErrandController;
+import com.wxcampus.errand.ErrandOrders;
+import com.wxcampus.errand.ErrandReminderThread;
+import com.wxcampus.errand.ErrandReminders;
+import com.wxcampus.errand.ErrandTracks;
 import com.wxcampus.index.Advertisement;
 import com.wxcampus.index.Areas;
 import com.wxcampus.index.IndexController;
@@ -60,6 +65,7 @@ public class WXCampusConfig extends JFinalConfig{
 	    me.add("/mgradmin",ManageController.class);
 	    me.add("/wxmsg",WXController.class);
 	    me.add("/404",Handle404Controller.class);
+	    me.add("/errand",ErrandController.class, "/errand");
 	}
 	
 	/**
@@ -92,6 +98,9 @@ public class WXCampusConfig extends JFinalConfig{
 		arp.addMapping("areasales", "asid",Areasales.class);
 		arp.addMapping("applyfor", "aid",Applyfor.class);
 		arp.addMapping("applyincome", "aid",Applyincome.class);
+		arp.addMapping("errand_orders", "eid",ErrandOrders.class);
+		arp.addMapping("errand_tracks", "tid",ErrandTracks.class);
+		arp.addMapping("errand_reminders", "rid",ErrandReminders.class);
 //		arp.addMapping("province_info", "pr_id",Province.class);
 //		arp.addMapping("city_info", "ci_id",City.class);
 //		arp.addMapping("shool_info", "sh_id",College.class);
@@ -113,7 +122,12 @@ public class WXCampusConfig extends JFinalConfig{
 	}
 	
 	public static void main(String[] args) {
-		JFinal.start("Webroot", 8080, "/", 5);
+		JFinal.start("WebRoot", 8080, "/", 5);
+		
+		ErrandReminderThread reminderThread = new ErrandReminderThread();
+		Thread thread = new Thread(reminderThread);
+		thread.setDaemon(true);
+		thread.start();
 	}
 
 }

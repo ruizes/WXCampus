@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/errand/css/errand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <script src="/errand/js/errand.js"></script>
+    <title>我的订单</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <p>
+            <span class="span_back"><img onclick="goBack()" src="/usr/image_personInfo/back.png"></span>
+            <span class="span_title">我的订单</span>
+        </p>
+    </div>
+    
+    <div class="tab-header">
+        <div class="tab-item active" id="tab-published" onclick="switchTab('published')">我发布的</div>
+        <div class="tab-item" id="tab-accepted" onclick="switchTab('accepted')">我接单的</div>
+    </div>
+    
+    <div class="content" id="published-content">
+        <#if publishedOrders?? && publishedOrders?size > 0>
+            <#list publishedOrders as order>
+            <div class="order-list">
+                <div class="order-item" onclick="goToOrderDetail(${order.eid})">
+                    <div class="order-header">
+                        <span class="order-type">${order.type}</span>
+                        <span class="order-state">
+                            <#if order.state == 0>待接单
+                            <#elseif order.state == 1>配送中
+                            <#elseif order.state == 2>已完成
+                            <#else>已取消
+                            </#if>
+                        </span>
+                    </div>
+                    <div class="order-content">
+                        <p class="order-title">${order.title}</p>
+                        <p class="order-desc">${order.description}</p>
+                    </div>
+                    <div class="order-location">
+                        <div class="location-item"><span>取:</span>${order.pickupLocation}</div>
+                        <div class="location-item"><span>送:</span>${order.deliveryLocation}</div>
+                    </div>
+                    <div class="order-footer">
+                        <span class="order-reward">¥${order.reward}</span>
+                        <#if order.state == 0>
+                            <span class="order-btn" onclick="event.stopPropagation();cancelOrder(${order.eid})">取消订单</span>
+                        <#elseif order.state == 2>
+                            <span class="order-btn" style="background-color:#4CAF50;">已完成</span>
+                        </#if>
+                    </div>
+                </div>
+            </div>
+            </#list>
+        <#else>
+            <div class="empty-state">
+                <img src="/index/images_shop/stop.png">
+                <p>暂无订单</p>
+            </div>
+        </#if>
+    </div>
+    
+    <div class="content" id="accepted-content" style="display:none;">
+        <#if acceptedOrders?? && acceptedOrders?size > 0>
+            <#list acceptedOrders as order>
+            <div class="order-list">
+                <div class="order-item" onclick="goToOrderDetail(${order.eid})">
+                    <div class="order-header">
+                        <span class="order-type">${order.type}</span>
+                        <span class="order-state">
+                            <#if order.state == 1>配送中
+                            <#elseif order.state == 2>已完成
+                            <#else>已取消
+                            </#if>
+                        </span>
+                    </div>
+                    <div class="order-content">
+                        <p class="order-title">${order.title}</p>
+                        <p class="order-desc">${order.description}</p>
+                    </div>
+                    <div class="order-location">
+                        <div class="location-item"><span>取:</span>${order.pickupLocation}</div>
+                        <div class="location-item"><span>送:</span>${order.deliveryLocation}</div>
+                    </div>
+                    <div class="order-footer">
+                        <span class="order-reward">¥${order.reward}</span>
+                        <#if order.state == 1>
+                            <span class="order-btn" onclick="event.stopPropagation();completeOrder(${order.eid})">完成订单</span>
+                        <#elseif order.state == 2>
+                            <span class="order-btn" style="background-color:#4CAF50;">已完成</span>
+                        </#if>
+                    </div>
+                </div>
+            </div>
+            </#list>
+        <#else>
+            <div class="empty-state">
+                <img src="/index/images_shop/stop.png">
+                <p>暂无接单</p>
+            </div>
+        </#if>
+    </div>
+</div>
+
+<script type="text/javascript">
+function switchTab(type){
+    $('.tab-item').removeClass('active');
+    $('#tab-' + type).addClass('active');
+    
+    if(type == 'published'){
+        $('#published-content').show();
+        $('#accepted-content').hide();
+    }else{
+        $('#published-content').hide();
+        $('#accepted-content').show();
+    }
+}
+</script>
+</body>
+</html>
