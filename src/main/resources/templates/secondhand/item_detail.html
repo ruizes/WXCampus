@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="zh-CN">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>商品详情 - 校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goBack()">
+        </div>
+        <div class="top_center">
+            <p>商品详情</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <p><span class="icon">⚠️</span>重要提示：二手商品不提供售后服务，请仔细检查商品功能，验货无误后再确认收货！</p>
+    </div>
+
+    <div class="detail-container padding-bottom">
+        <div class="detail-img">
+            <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${item.images}">
+            <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
+        </div>
+
+        <div class="detail-info">
+            <div class="detail-title" th:text="${item.title}">商品标题</div>
+            <div class="detail-price">
+                <span>¥</span><span th:text="${item.currentPrice}">0</span>
+                <span th:if="${item.price > item.currentPrice}" style="text-decoration: line-through; color: #999; margin-left: 15px;">¥<span th:text="${item.price}">0</span></span>
+            </div>
+        </div>
+
+        <div class="detail-meta">
+            <div class="detail-meta-item">
+                成色：<span th:text="${item.condition != null ? item.condition : '良好'}">良好</span>
+            </div>
+            <div class="detail-meta-item">
+                分类：<span th:if="${category != null}" th:text="${category.name}">分类</span>
+            </div>
+            <div class="detail-meta-item">
+                浏览：<span th:text="${item.viewCount}">0</span>次
+            </div>
+            <div class="detail-meta-item">
+                发布时间：<span th:text="${item.addedDate}"></span> <span th:text="${item.addedTime}"></span>
+            </div>
+            <div class="detail-meta-item">
+                <span th:if="${item.isNegotiable == 1}" style="color: #ff6b6b; font-weight: bold;">✓ 可议价</span>
+                <span th:if="${item.isNegotiable != 1}" style="color: #999;">✗ 一口价</span>
+            </div>
+        </div>
+
+        <div class="detail-publisher">
+            <div class="detail-publisher-header">
+                <img src="/imgs/aaa.png">
+                <div class="detail-publisher-info">
+                    <div class="detail-publisher-name">卖家</div>
+                    <div class="detail-publisher-location">
+                        联系方式：下单后可见
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${item.description != null and !item.description.isEmpty()}" class="detail-description">
+            <div class="detail-description-title">商品描述</div>
+            <div class="detail-description-content" th:text="${item.description}">描述</div>
+        </div>
+
+        <div th:if="${isOwner and pendingNegotiations != null and #lists.size(pendingNegotiations) > 0}" class="form-container">
+            <div class="form-group">
+                <div class="form-label">待处理的议价</div>
+                <div th:each="neg : ${pendingNegotiations}" class="negotiation-card" style="margin-bottom: 15px; padding: 15px; background: #f9f9f9;">
+                    <div style="overflow: hidden;">
+                        <img src="/imgs/aaa.png" style="width: 40px; height: 40px; border-radius: 50%; float: left;">
+                        <div style="float: left; margin-left: 10px;">
+                            <div style="font-size: 22px; font-weight: bold;">买家</div>
+                            <div style="font-size: 20px; color: #ff6b6b; margin-top: 5px;">
+                                出价：¥<span th:text="${neg.offerPrice}">0</span> (原价：¥<span th:text="${neg.originalPrice}">0</span>)
+                            </div>
+                        </div>
+                    </div>
+                    <div th:if="${neg.message != null and !neg.message.isEmpty()}" style="margin-top: 10px; padding: 10px; background: #fff; border-radius: 5px; font-size: 20px; color: #666;">
+                        买家留言：<span th:text="${neg.message}">留言</span>
+                    </div>
+                    <div style="margin-top: 15px; text-align: right;">
+                        <button class="order-btn order-btn-outline" th:onclick="'handleNegotiation(' + ${neg.nid} + ', 2, \"拒绝\")'">拒绝</button>
+                        <button class="order-btn order-btn-primary" th:onclick="'handleNegotiation(' + ${neg.nid} + ', 1, \"接受\")'">接受</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${!isOwner and item.status == 1}" class="detail-bottom">
+        <div class="detail-bottom-left">
+            <button class="btn-negotiate" th:onclick="${item.isNegotiable == 1 ? 'goNegotiate(' + item.iid + ')' : 'alert(\'该商品不支持议价\')'}">
+                议价
+            </button>
+            <button class="btn-buy" th:onclick="'goCreateOrder(' + ${item.iid} + ')'">
+                立即购买
+            </button>
+        </div>
+    </div>
+
+    <div th:if="${isOwner}" class="detail-bottom">
+        <div class="detail-bottom-left">
+            <div th:if="${item.status == 1}">
+                <button class="btn-negotiate" th:onclick="'editItem(' + ${item.iid} + ')'">
+                    编辑
+                </button>
+                <button class="btn-buy" th:onclick="'changeStatus(' + ${item.iid} + ', 0)'">
+                    下架
+                </button>
+            </div>
+            <div th:if="${item.status == 0}">
+                <button class="btn-buy" style="width: 100%;" th:onclick="'changeStatus(' + ${item.iid} + ', 1)'">
+                    重新上架
+                </button>
+            </div>
+            <div th:if="${item.status == 3}">
+                <button class="btn-buy" style="width: 100%; background: #999;">
+                    已售出
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function goBack() {
+    window.history.back();
+}
+
+function editItem(itemId) {
+    window.location.href = '/secondhand/editItem?id=' + itemId;
+}
+
+function goNegotiate(itemId) {
+    window.location.href = '/secondhand/negotiate?itemId=' + itemId;
+}
+
+function goCreateOrder(itemId) {
+    window.location.href = '/secondhand/createOrder?itemId=' + itemId;
+}
+
+function handleNegotiation(negotiationId, action, reply) {
+    if(action == 1) {
+        if(!confirm('接受这个议价？买家将可以以此价格购买。')) {
+            return;
+        }
+    }
+    window.location.href = '/secondhand/handleNegotiation?id=' + negotiationId + '&action=' + action + '&reply=' + encodeURIComponent(reply);
+}
+
+function changeStatus(itemId, status) {
+    if(status == 0) {
+        if(!confirm('确定要下架该商品吗？')) {
+            return;
+        }
+    }
+    $.ajax({
+        url: '/secondhand/doEditItem?id=' + itemId,
+        type: 'POST',
+        data: { status: status },
+        success: function() {
+            window.location.reload();
+        }
+    });
+}
+</script>
+</body>
+</html>

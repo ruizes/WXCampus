@@ -1,0 +1,107 @@
+.main{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: #cccccc;
+}
+.top{
+    width: 100%;
+    height: 80px;
+    float: left;
+   background: url("/usr/image_personInfo/top.png") no-repeat;
+    background-size: 100% 80px;
+}
+.center{
+    width: 100%;
+    height: 200px;
+    float: left;
+    background-color: #ffffff;
+}
+.floor{
+    width: 100%;
+    height: 450px;
+    float: left;
+    height:500px;border:1px solid #ccc;
+    background-color: #cccccc;
+}
+.top p{
+    width: 100%;
+    height: 80px;
+    margin-top: 0px;
+    text-align: center;
+}
+.span_image{
+    float: left;
+    margin-left: 20px;
+}
+.span_image img{
+   width: 30px;
+    height: 40px;
+    margin-top:10px;
+}
+.span_person{
+    display: block;
+    margin-top: 10px;
+    font-size: 40px;
+    color: #ffffff;
+}
+.center_left{
+    width: 200px;
+    height: 200px;
+    float: left;
+}
+.center_left img{
+    width: 170px;
+    height: 170px;
+    margin-top: 15px;
+    margin-left: 15px;
+}
+.center_right{
+    width: auto;
+    height: 200px;
+    float: left;
+}
+.center_right p{
+   font-size: 40px;
+    color: #000000;
+    margin-top: 65px;
+    margin-left: 25px;
+}
+
+.floor_content{
+    width: 100%;
+    height: 100px;
+    float: left;
+    margin-top:50px;
+    background-color: #ffffff;
+}
+.floor_content p{
+    width: 100%;
+    height: 90px;
+    float: left;
+}
+.span_title{
+    font-size: 40px;
+    float: left;
+    color: #595959;
+    margin-left: 20px;
+    margin-top: 25px;
+}
+.span_next{
+    float: right;
+    margin-right: 30px;
+}
+.span_next img{
+    width: 30px;
+    height: 40px;
+    margin-top: 30px;
+}
+.span_img{
+    float: left;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+.span_img img{
+    width: 60px;
+    height: 60px;
+}

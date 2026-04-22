@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="zh-CN">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>我的发布 - 校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goHome()">
+        </div>
+        <div class="top_center">
+            <p>我的发布</p>
+        </div>
+        <div class="top_right">
+            <img src="/index/image_find/add.png" onclick="goPublish()">
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-item" th:classappend="${currentStatus == -1 or currentStatus == 1 ? 'active' : ''}" onclick="filterStatus(-1)">
+            全部
+        </div>
+        <div class="tab-item" th:classappend="${currentStatus == 1 ? 'active' : ''}" onclick="filterStatus(1)">
+            出售中
+        </div>
+        <div class="tab-item" th:classappend="${currentStatus == 0 ? 'active' : ''}" onclick="filterStatus(0)">
+            已下架
+        </div>
+        <div class="tab-item" th:classappend="${currentStatus == 3 ? 'active' : ''}" onclick="filterStatus(3)">
+            已售出
+        </div>
+    </div>
+
+    <div class="item-list padding-bottom">
+        <div th:if="${itemList != null and #lists.size(itemList) > 0}">
+            <div th:each="item : ${itemList}" class="item-card" th:onclick="'goItemDetail(' + ${item.iid} + ')'">
+                <div class="item-card-img">
+                    <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${item.images}">
+                    <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
+                </div>
+                <div class="item-card-info">
+                    <div class="item-card-title" th:text="${item.title}">商品标题</div>
+                    <div class="item-card-price">
+                        <span>¥</span><span th:text="${item.currentPrice}">0</span>
+                    </div>
+                    <div class="item-card-meta">
+                        <span th:if="${item.status == 1}" style="color: #28a745;">出售中</span>
+                        <span th:if="${item.status == 0}" style="color: #6c757d;">已下架</span>
+                        <span th:if="${item.status == 2}" style="color: #ffc107;">已预订</span>
+                        <span th:if="${item.status == 3}" style="color: #ff6b6b;">已售出</span>
+                    </div>
+                    <div class="item-card-publisher">
+                        <span style="color: #999;" th:text="${item.addedDate}">日期</span>
+                        <span style="float: right; color: #999;" th:text="${item.viewCount + '次浏览'}">0次浏览</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div th:if="${itemList == null or #lists.size(itemList) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>您还没有发布任何商品</p>
+                <p style="font-size: 20px; color: #ff6b6b; margin-top: 10px; cursor: pointer;" onclick="goPublish()">
+                    点击发布第一个商品
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goHome()">
+            <img src="/index/image_find/list.png">
+            <p>首页</p>
+        </div>
+        <div class="nav-item active" onclick="goMyItems()">
+            <img src="/index/image_find/save.png">
+            <p>我的发布</p>
+        </div>
+        <div class="nav-item" onclick="goMyNegotiations()">
+            <img src="/index/images_shop/ele.png">
+            <p>议价</p>
+        </div>
+        <div class="nav-item" onclick="goMyOrders()">
+            <img src="/index/images_shop/car.png">
+            <p>订单</p>
+        </div>
+    </div>
+
+    <div class="publish-btn" onclick="goPublish()">
+        <img src="/index/image_find/add.png">
+    </div>
+</div>
+
+<script>
+function goHome() {
+    window.location.href = '/secondhand';
+}
+
+function goMyItems() {
+    window.location.href = '/secondhand/myItems';
+}
+
+function goMyNegotiations() {
+    window.location.href = '/secondhand/myNegotiations';
+}
+
+function goMyOrders() {
+    window.location.href = '/secondhand/myOrders';
+}
+
+function goPublish() {
+    window.location.href = '/secondhand/publish';
+}
+
+function filterStatus(status) {
+    if(status == -1) {
+        window.location.href = '/secondhand/myItems';
+    } else {
+        window.location.href = '/secondhand/myItems?status=' + status;
+    }
+}
+
+function goItemDetail(itemId) {
+    window.location.href = '/secondhand/item?id=' + itemId;
+}
+</script>
+</body>
+</html>

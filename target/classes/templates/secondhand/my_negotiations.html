@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="zh-CN">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>我的议价 - 校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goHome()">
+        </div>
+        <div class="top_center">
+            <p>我的议价</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-item active" onclick="showTab('asBuyer')">
+            我的出价
+        </div>
+        <div class="tab-item" onclick="showTab('asSeller')">
+            收到的议价
+        </div>
+    </div>
+
+    <div id="asBuyer" class="form-container padding-bottom" style="padding: 15px;">
+        <div th:if="${asBuyer != null and #lists.size(asBuyer) > 0}">
+            <div th:each="neg : ${asBuyer}" class="negotiation-card">
+                <div class="negotiation-item">
+                    <div class="negotiation-item-img">
+                        <img src="/imgs/aaa.png">
+                    </div>
+                    <div class="negotiation-item-info">
+                        <div class="negotiation-item-title" th:text="${neg.itemId != null ? '商品 #' + neg.itemId : '商品'}">商品</div>
+                        <div class="negotiation-price">
+                            原价：<span class="original">¥<span th:text="${neg.originalPrice}">0</span></span>
+                            <br>
+                            我的出价：<span class="offer">¥<span th:text="${neg.offerPrice}">0</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="negotiation-status" 
+                     th:classappend="${neg.status == 0 ? 'status-pending' : (neg.status == 1 ? 'status-accepted' : 'status-rejected')}">
+                    <span th:if="${neg.status == 0}">等待卖家回复</span>
+                    <span th:if="${neg.status == 1}">已接受</span>
+                    <span th:if="${neg.status == 2}">已拒绝</span>
+                    <span th:if="${neg.status == 3}">已取消</span>
+                </div>
+                <div th:if="${neg.message != null and !neg.message.isEmpty()}" class="negotiation-message">
+                    我的留言：<span th:text="${neg.message}">留言</span>
+                </div>
+                <div th:if="${neg.replyMessage != null and !neg.replyMessage.isEmpty()}" class="negotiation-reply">
+                    卖家回复：<span th:text="${neg.replyMessage}">回复</span>
+                </div>
+                <div th:if="${neg.status == 1}" style="margin-top: 15px; text-align: right;">
+                    <button class="order-btn order-btn-primary" th:onclick="'buyWithNegotiation(' + ${neg.itemId} + ', ' + ${neg.nid} + ')'">
+                        按此价格购买
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div th:if="${asBuyer == null or #lists.size(asBuyer) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>暂无出价记录</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    去首页逛逛，发现心仪的商品吧
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="asSeller" class="form-container padding-bottom" style="padding: 15px; display: none;">
+        <div th:if="${asSeller != null and #lists.size(asSeller) > 0}">
+            <div th:each="neg : ${asSeller}" class="negotiation-card">
+                <div class="negotiation-item">
+                    <div class="negotiation-item-img">
+                        <img src="/imgs/aaa.png">
+                    </div>
+                    <div class="negotiation-item-info">
+                        <div class="negotiation-item-title" th:text="${neg.itemId != null ? '商品 #' + neg.itemId : '商品'}">商品</div>
+                        <div style="margin-top: 10px;">
+                            <img src="/imgs/aaa.png" style="width: 35px; height: 35px; border-radius: 50%;">
+                            <span style="font-size: 22px; margin-left: 8px; color: #333;">买家</span>
+                        </div>
+                        <div class="negotiation-price" style="margin-top: 10px;">
+                            我的标价：<span class="original">¥<span th:text="${neg.originalPrice}">0</span></span>
+                            <br>
+                            买家出价：<span class="offer">¥<span th:text="${neg.offerPrice}">0</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="negotiation-status" 
+                     th:classappend="${neg.status == 0 ? 'status-pending' : (neg.status == 1 ? 'status-accepted' : 'status-rejected')}">
+                    <span th:if="${neg.status == 0}">待处理</span>
+                    <span th:if="${neg.status == 1}">已接受</span>
+                    <span th:if="${neg.status == 2}">已拒绝</span>
+                    <span th:if="${neg.status == 3}">已取消</span>
+                </div>
+                <div th:if="${neg.message != null and !neg.message.isEmpty()}" class="negotiation-message">
+                    买家留言：<span th:text="${neg.message}">留言</span>
+                </div>
+                <div th:if="${neg.replyMessage != null and !neg.replyMessage.isEmpty()}" class="negotiation-reply">
+                    我的回复：<span th:text="${neg.replyMessage}">回复</span>
+                </div>
+                <div th:if="${neg.status == 0}" style="margin-top: 15px; text-align: right;">
+                    <button class="order-btn order-btn-secondary" th:onclick="'handleNegotiation(' + ${neg.nid} + ', 2, \"拒绝\")'">拒绝</button>
+                    <button class="order-btn order-btn-primary" th:onclick="'handleNegotiation(' + ${neg.nid} + ', 1, \"接受\")'">接受</button>
+                </div>
+            </div>
+        </div>
+        <div th:if="${asSeller == null or #lists.size(asSeller) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>暂无收到的议价</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    发布更多商品吸引买家吧
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goHome()">
+            <img src="/index/image_find/list.png">
+            <p>首页</p>
+        </div>
+        <div class="nav-item" onclick="goMyItems()">
+            <img src="/index/image_find/save.png">
+            <p>我的发布</p>
+        </div>
+        <div class="nav-item active" onclick="goMyNegotiations()">
+            <img src="/index/images_shop/ele.png">
+            <p>议价</p>
+        </div>
+        <div class="nav-item" onclick="goMyOrders()">
+            <img src="/index/images_shop/car.png">
+            <p>订单</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function goHome() {
+    window.location.href = '/secondhand';
+}
+
+function goMyItems() {
+    window.location.href = '/secondhand/myItems';
+}
+
+function goMyNegotiations() {
+    window.location.href = '/secondhand/myNegotiations';
+}
+
+function goMyOrders() {
+    window.location.href = '/secondhand/myOrders';
+}
+
+function showTab(tab) {
+    $('.tab-item').removeClass('active');
+    if(tab == 'asBuyer') {
+        $('.tab-item:eq(0)').addClass('active');
+        $('#asBuyer').show();
+        $('#asSeller').hide();
+    } else {
+        $('.tab-item:eq(1)').addClass('active');
+        $('#asBuyer').hide();
+        $('#asSeller').show();
+    }
+}
+
+function handleNegotiation(negotiationId, action, reply) {
+    if(action == 1) {
+        if(!confirm('接受这个出价？买家将可以以此价格购买。')) {
+            return;
+        }
+    }
+    window.location.href = '/secondhand/handleNegotiation?id=' + negotiationId + '&action=' + action + '&reply=' + encodeURIComponent(reply);
+}
+
+function buyWithNegotiation(itemId, negotiationId) {
+    window.location.href = '/secondhand/createOrder?itemId=' + itemId + '&negotiationId=' + negotiationId;
+}
+</script>
+</body>
+</html>

@@ -34,6 +34,12 @@ import com.wxcampus.user.Advices;
 import com.wxcampus.user.User;
 import com.wxcampus.user.UserController;
 import com.wxcampus.wxmsg.WXController;
+import com.wxcampus.secondhand.SecondhandCategories;
+import com.wxcampus.secondhand.SecondhandItems;
+import com.wxcampus.secondhand.SecondhandNegotiations;
+import com.wxcampus.secondhand.SecondhandOrders;
+import com.wxcampus.secondhand.SecondhandMessages;
+import com.wxcampus.secondhand.SecondhandController;
 /**
  * API引导设置
  */
@@ -60,6 +66,7 @@ public class WXCampusConfig extends JFinalConfig{
 	    me.add("/mgradmin",ManageController.class);
 	    me.add("/wxmsg",WXController.class);
 	    me.add("/404",Handle404Controller.class);
+	    me.add("/secondhand",SecondhandController.class,"/secondhand");
 	}
 	
 	/**
@@ -92,6 +99,11 @@ public class WXCampusConfig extends JFinalConfig{
 		arp.addMapping("areasales", "asid",Areasales.class);
 		arp.addMapping("applyfor", "aid",Applyfor.class);
 		arp.addMapping("applyincome", "aid",Applyincome.class);
+		arp.addMapping("secondhand_categories", "cid",SecondhandCategories.class);
+		arp.addMapping("secondhand_items", "iid",SecondhandItems.class);
+		arp.addMapping("secondhand_negotiations", "nid",SecondhandNegotiations.class);
+		arp.addMapping("secondhand_orders", "oid",SecondhandOrders.class);
+		arp.addMapping("secondhand_messages", "mid",SecondhandMessages.class);
 //		arp.addMapping("province_info", "pr_id",Province.class);
 //		arp.addMapping("city_info", "ci_id",City.class);
 //		arp.addMapping("shool_info", "sh_id",College.class);

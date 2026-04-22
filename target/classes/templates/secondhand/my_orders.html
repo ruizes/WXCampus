@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="zh-CN">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>我的订单 - 校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goHome()">
+        </div>
+        <div class="top_center">
+            <p>我的订单</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-item active" onclick="showTab('asBuyer')">
+            我买的
+        </div>
+        <div class="tab-item" onclick="showTab('asSeller')">
+            我卖的
+        </div>
+    </div>
+
+    <div id="asBuyer" class="form-container padding-bottom" style="padding: 15px;">
+        <div th:if="${asBuyer != null and #lists.size(asBuyer) > 0}">
+            <div th:each="order : ${asBuyer}" class="order-card" th:onclick="'goOrderDetail(' + ${order.oid} + ')'">
+                <div class="order-header">
+                    <div class="order-no">订单号：<span th:text="${order.orderNo}">No</span></div>
+                    <div class="order-status">
+                        <span th:if="${order.status == 0}">待卖家确认</span>
+                        <span th:if="${order.status == 1}">待验货</span>
+                        <span th:if="${order.status == 2}">验货中</span>
+                        <span th:if="${order.status == 3}">已完成</span>
+                        <span th:if="${order.status == 4}">已取消</span>
+                    </div>
+                </div>
+                <div class="order-content">
+                    <div class="order-item-img">
+                        <img th:if="${order.itemImage != null and !order.itemImage.isEmpty()}" th:src="${order.itemImage}">
+                        <img th:if="${order.itemImage == null or order.itemImage.isEmpty()}" src="/imgs/aaa.png">
+                    </div>
+                    <div class="order-item-info">
+                        <div class="order-item-title" th:text="${order.itemName}">商品名称</div>
+                        <div class="order-item-price">¥<span th:text="${order.price}">0</span></div>
+                        <div class="order-item-partner">
+                            卖家：卖家
+                        </div>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <button th:if="${order.status == 0}" class="order-btn order-btn-secondary" onclick="event.stopPropagation(); cancelOrder([[${order.oid}]])">取消订单</button>
+                    <button th:if="${order.status == 1 or order.status == 2}" class="order-btn order-btn-primary" onclick="event.stopPropagation(); confirmReceive([[${order.oid}]])">确认收货</button>
+                    <span th:if="${order.status == 4 and order.cancelReason != null}" style="color: #999; font-size: 20px;" th:text="${order.cancelReason}">原因</span>
+                </div>
+            </div>
+        </div>
+        <div th:if="${asBuyer == null or #lists.size(asBuyer) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>暂无购买订单</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    去首页逛逛，发现心仪的商品吧
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="asSeller" class="form-container padding-bottom" style="padding: 15px; display: none;">
+        <div th:if="${asSeller != null and #lists.size(asSeller) > 0}">
+            <div th:each="order : ${asSeller}" class="order-card" th:onclick="'goOrderDetail(' + ${order.oid} + ')'">
+                <div class="order-header">
+                    <div class="order-no">订单号：<span th:text="${order.orderNo}">No</span></div>
+                    <div class="order-status">
+                        <span th:if="${order.status == 0}">待确认</span>
+                        <span th:if="${order.status == 1}">待验货</span>
+                        <span th:if="${order.status == 2}">验货中</span>
+                        <span th:if="${order.status == 3}">已完成</span>
+                        <span th:if="${order.status == 4}">已取消</span>
+                    </div>
+                </div>
+                <div class="order-content">
+                    <div class="order-item-img">
+                        <img th:if="${order.itemImage != null and !order.itemImage.isEmpty()}" th:src="${order.itemImage}">
+                        <img th:if="${order.itemImage == null or order.itemImage.isEmpty()}" src="/imgs/aaa.png">
+                    </div>
+                    <div class="order-item-info">
+                        <div class="order-item-title" th:text="${order.itemName}">商品名称</div>
+                        <div class="order-item-price">¥<span th:text="${order.price}">0</span></div>
+                        <div class="order-item-partner">
+                            买家：买家
+                        </div>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <button th:if="${order.status == 0}" class="order-btn order-btn-secondary" onclick="event.stopPropagation(); cancelOrder([[${order.oid}]])">取消订单</button>
+                    <button th:if="${order.status == 0}" class="order-btn order-btn-primary" onclick="event.stopPropagation(); confirmOrder([[${order.oid}]])">确认订单</button>
+                </div>
+            </div>
+        </div>
+        <div th:if="${asSeller == null or #lists.size(asSeller) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>暂无卖出订单</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    发布商品吸引买家吧
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goHome()">
+            <img src="/index/image_find/list.png">
+            <p>首页</p>
+        </div>
+        <div class="nav-item" onclick="goMyItems()">
+            <img src="/index/image_find/save.png">
+            <p>我的发布</p>
+        </div>
+        <div class="nav-item" onclick="goMyNegotiations()">
+            <img src="/index/images_shop/ele.png">
+            <p>议价</p>
+        </div>
+        <div class="nav-item active" onclick="goMyOrders()">
+            <img src="/index/images_shop/car.png">
+            <p>订单</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function goHome() {
+    window.location.href = '/secondhand';
+}
+
+function goMyItems() {
+    window.location.href = '/secondhand/myItems';
+}
+
+function goMyNegotiations() {
+    window.location.href = '/secondhand/myNegotiations';
+}
+
+function goMyOrders() {
+    window.location.href = '/secondhand/myOrders';
+}
+
+function goOrderDetail(orderId) {
+    window.location.href = '/secondhand/order?id=' + orderId;
+}
+
+function showTab(tab) {
+    $('.tab-item').removeClass('active');
+    if(tab == 'asBuyer') {
+        $('.tab-item:eq(0)').addClass('active');
+        $('#asBuyer').show();
+        $('#asSeller').hide();
+    } else {
+        $('.tab-item:eq(1)').addClass('active');
+        $('#asBuyer').hide();
+        $('#asSeller').show();
+    }
+}
+
+function confirmOrder(orderId) {
+    if(confirm('确认这个订单？买家将看到您的联系方式。')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=1';
+    }
+}
+
+function confirmReceive(orderId) {
+    if(confirm('确认收货？\n\n重要提示：请仔细检查商品功能后再确认！\n\n二手商品不提供售后服务！')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=3';
+    }
+}
+
+function cancelOrder(orderId) {
+    var reason = prompt('请输入取消原因：', '');
+    if(reason != null && reason.trim() != '') {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=4&reason=' + encodeURIComponent(reason);
+    }
+}
+</script>
+</body>
+</html>

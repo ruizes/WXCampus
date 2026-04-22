@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="zh-CN">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="backToIndex()">
+        </div>
+        <div class="top_center">
+            <p>校园二手市场</p>
+        </div>
+        <div class="top_right">
+            <img src="/index/images_shop/find.png" onclick="goMyItems()">
+        </div>
+    </div>
+
+    <div class="category-bar">
+        <div class="category-item" th:classappend="${currentCategory == 0 ? 'active' : ''}" onclick="filterCategory(0)">
+            <img src="/index/images_shop/food.png">
+            <p>全部</p>
+        </div>
+        <div th:each="category : ${categoryList}" class="category-item" th:classappend="${currentCategory == category.cid ? 'active' : ''}" th:onclick="'filterCategory(' + ${category.cid} + ')'">
+            <img th:src="${category.icon != null ? category.icon : '/index/images_shop/food.png'}">
+            <p th:text="${category.name}">分类</p>
+        </div>
+    </div>
+
+    <div class="item-list padding-bottom">
+        <div th:if="${itemList != null and #lists.size(itemList) > 0}">
+            <div th:each="item : ${itemList}" class="item-card" th:onclick="'goItemDetail(' + ${item.iid} + ')'">
+                <div class="item-card-img">
+                    <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${item.images}">
+                    <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
+                </div>
+                <div class="item-card-info">
+                    <div class="item-card-title" th:text="${item.title}">物品标题</div>
+                    <div class="item-card-price">
+                        <span>¥</span><span th:text="${item.currentPrice}">0</span>
+                    </div>
+                    <div class="item-card-meta">
+                        <span th:text="${item.condition != null ? item.condition : '良好'}">状态</span>
+                        <span style="margin-left: 15px;" th:text="${item.viewCount + '人看过'}">0人看过</span>
+                    </div>
+                    <div class="item-card-publisher">
+                        <img src="/imgs/aaa.png">
+                        <span>卖家</span>
+                        <span style="float: right; color: #ff6b6b;" th:text="${item.isNegotiable == 1 ? '可议价' : '一口价'}">可议价</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div th:if="${itemList == null or #lists.size(itemList) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>暂无商品</p>
+                <p style="font-size: 20px; color: #ff6b6b; margin-top: 10px;">快来发布第一个商品吧！</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="goHome()">
+            <img src="/index/image_find/list.png">
+            <p>首页</p>
+        </div>
+        <div class="nav-item" onclick="goMyItems()">
+            <img src="/index/image_find/save.png">
+            <p>我的发布</p>
+        </div>
+        <div class="nav-item" onclick="goMyNegotiations()">
+            <img src="/index/images_shop/ele.png">
+            <p>议价</p>
+        </div>
+        <div class="nav-item" onclick="goMyOrders()">
+            <img src="/index/images_shop/car.png">
+            <p>订单</p>
+        </div>
+    </div>
+
+    <div class="publish-btn" onclick="goPublish()">
+        <img src="/index/image_find/add.png">
+    </div>
+</div>
+
+<script>
+function backToIndex() {
+    window.location.href = '/secondhand';
+}
+
+function goHome() {
+    window.location.href = '/secondhand';
+}
+
+function goMyItems() {
+    window.location.href = '/secondhand/myItems';
+}
+
+function goMyNegotiations() {
+    window.location.href = '/secondhand/myNegotiations';
+}
+
+function goMyOrders() {
+    window.location.href = '/secondhand/myOrders';
+}
+
+function goPublish() {
+    window.location.href = '/secondhand/publish';
+}
+
+function filterCategory(categoryId) {
+    if(categoryId == 0) {
+        window.location.href = '/secondhand';
+    } else {
+        window.location.href = '/secondhand?category=' + categoryId;
+    }
+}
+
+function goItemDetail(itemId) {
+    window.location.href = '/secondhand/item?id=' + itemId;
+}
+</script>
+</body>
+</html>
