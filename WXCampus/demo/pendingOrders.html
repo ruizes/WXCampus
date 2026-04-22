@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="../bootstrap/css/bootstrap.css">
+    <script src="../jquery/jquery-2.1.4.min.js"></script>
+    <script src="../bootstrap/js/bootstrap.js"></script>
+    <title>接单大厅 - 演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .main{
+            width: 100%;
+            height: 100%;
+            min-width: 600px;
+            position: absolute;
+            background-color: #f5f5f5;
+        }
+        .top{
+            width: 100%;
+            height: 100px;
+            float: left;
+            background: linear-gradient(135deg, #ff6600 0%, #ff9933 100%);
+        }
+        .top p{
+            width: 100%;
+            height: 100px;
+            margin-top: 0px;
+            text-align: center;
+        }
+        .span_back{
+            float: left;
+            margin-left: 20px;
+        }
+        .span_back img{
+            width: 30px;
+            height: 40px;
+            margin-top: 30px;
+            cursor: pointer;
+        }
+        .span_title{
+            display: inline-block;
+            margin-top: 25px;
+            font-size: 40px;
+            color: #ffffff;
+        }
+        .content{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 10px;
+        }
+        .demo-banner{
+            width: 100%;
+            height: auto;
+            float: left;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 20px;
+            border-left: 5px solid #ff6600;
+            margin-bottom: 10px;
+        }
+        .demo-banner p{
+            font-size: 28px;
+            color: #e65100;
+            line-height: 40px;
+        }
+        .demo-banner .highlight{
+            font-weight: bold;
+            color: #bf360c;
+        }
+        .demo-banner .refresh-btn{
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background-color: #ff6600;
+            color: #ffffff;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .demo-banner .refresh-btn:hover{
+            background-color: #e65c00;
+        }
+        .order-list{
+            width: 100%;
+            height: auto;
+            float: left;
+            background-color: #ffffff;
+        }
+        .order-item{
+            width: 100%;
+            height: auto;
+            float: left;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .order-item:hover{
+            background-color: #fafafa;
+        }
+        .order-header{
+            width: 100%;
+            height: 50px;
+            float: left;
+        }
+        .order-type{
+            font-size: 30px;
+            font-weight: bold;
+            color: #333333;
+            float: left;
+        }
+        .order-reward-badge{
+            font-size: 24px;
+            color: #ffffff;
+            background-color: #ff6600;
+            padding: 5px 15px;
+            border-radius: 20px;
+            float: right;
+            margin-top: 5px;
+        }
+        .order-content{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 15px;
+        }
+        .order-title{
+            font-size: 32px;
+            color: #333333;
+            margin-bottom: 10px;
+        }
+        .order-desc{
+            font-size: 28px;
+            color: #666666;
+            line-height: 40px;
+        }
+        .order-location{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 15px;
+        }
+        .location-item{
+            width: 100%;
+            height: 50px;
+            float: left;
+            font-size: 28px;
+            color: #666666;
+            line-height: 50px;
+        }
+        .location-item span:first-child{
+            color: #ff6600;
+            margin-right: 10px;
+        }
+        .order-footer{
+            width: 100%;
+            height: 60px;
+            float: left;
+            margin-top: 15px;
+        }
+        .order-reward{
+            font-size: 36px;
+            color: #ff6600;
+            font-weight: bold;
+            float: left;
+            line-height: 60px;
+        }
+        .order-btn{
+            float: right;
+            height: 50px;
+            line-height: 50px;
+            padding: 0 30px;
+            font-size: 28px;
+            color: #ffffff;
+            background-color: #ff6600;
+            border-radius: 5px;
+            margin-top: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .order-btn:hover{
+            background-color: #e65c00;
+        }
+        .empty-state{
+            width: 100%;
+            height: 300px;
+            float: left;
+            text-align: center;
+            padding-top: 80px;
+            box-sizing: border-box;
+        }
+        .empty-state img{
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+        .empty-state p{
+            font-size: 30px;
+            color: #999999;
+        }
+        .load-more{
+            width: 100%;
+            height: 60px;
+            float: left;
+            text-align: center;
+            line-height: 60px;
+            font-size: 24px;
+            color: #999999;
+            cursor: pointer;
+        }
+        .section-title{
+            font-size: 32px;
+            color: #333333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .stats-bar{
+            width: 100%;
+            height: auto;
+            float: left;
+            background-color: #ffffff;
+            padding: 20px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        .stat-item{
+            width: 33.33%;
+            height: auto;
+            float: left;
+            text-align: center;
+        }
+        .stat-number{
+            font-size: 36px;
+            font-weight: bold;
+            color: #ff6600;
+        }
+        .stat-label{
+            font-size: 24px;
+            color: #666666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <p>
+            <span class="span_back"><img onclick="goBack()" src="../usr/image_personInfo/back.png"></span>
+            <span class="span_title">接单大厅</span>
+        </p>
+    </div>
+    
+    <div class="content">
+        <div class="demo-banner">
+            <p>
+                📌 这是 <span class="highlight">模拟接单大厅</span><br>
+                点击"立即接单"可以体验接单流程<br>
+                <span class="refresh-btn" onclick="refreshOrders()">🔄 刷新订单列表</span>
+            </p>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">8</div>
+                <div class="stat-label">待接单</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">¥10.00</div>
+                <div class="stat-label">平均赏金</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2</div>
+                <div class="stat-label">高赏金单</div>
+            </div>
+        </div>
+        
+        <div class="order-list">
+            <div class="order-item">
+                <div class="order-header">
+                    <span class="order-type">取快递</span>
+                    <span class="order-reward-badge">🔥 高赏金</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">取快递 - 顺丰快递</p>
+                    <p class="order-desc">大件快递，重量约5kg，需要帮忙搬到6楼，辛苦一下，多谢！</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学顺丰快递点</div>
+                    <div class="location-item"><span>送:</span>山东大学3号楼601宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥25.00</span>
+                    <span class="order-btn" onclick="acceptOrder(1)">立即接单</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-list" style="margin-top:10px;">
+            <div class="order-item">
+                <div class="order-header">
+                    <span class="order-type">买饭</span>
+                    <span class="order-reward-badge">⏰ 急单</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">买饭 - 校外餐厅</p>
+                    <p class="order-desc">帮忙去校外买一份麻辣烫，微辣，不要香菜，谢谢！</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学北门麻辣烫店</div>
+                    <div class="location-item"><span>送:</span>山东大学1号楼305宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥15.00</span>
+                    <span class="order-btn" onclick="acceptOrder(2)">立即接单</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-list" style="margin-top:10px;">
+            <div class="order-item">
+                <div class="order-header">
+                    <span class="order-type">取快递</span>
+                    <span class="order-reward-badge">📦 普通单</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">取快递 - 菜鸟驿站</p>
+                    <p class="order-desc">快递在菜鸟驿站3号柜，取件码：123456</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学菜鸟驿站</div>
+                    <div class="location-item"><span>送:</span>山东大学2号楼528宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥10.00</span>
+                    <span class="order-btn" onclick="acceptOrder(3)">立即接单</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-list" style="margin-top:10px;">
+            <div class="order-item">
+                <div class="order-header">
+                    <span class="order-type">其他</span>
+                    <span class="order-reward-badge">💰 高赏金</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">帮忙带超市购物</p>
+                    <p class="order-desc">帮忙去超市买一些零食和饮料，清单如下：\n1. 可乐 x2\n2. 薯片 x3\n3. 面包 x1</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学超市</div>
+                    <div class="location-item"><span>送:</span>山东大学4号楼202宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥20.00</span>
+                    <span class="order-btn" onclick="acceptOrder(4)">立即接单</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-list" style="margin-top:10px;">
+            <div class="order-item">
+                <div class="order-header">
+                    <span class="order-type">买饭</span>
+                    <span class="order-reward-badge">🍜 美食单</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">买饭 - 食堂二楼</p>
+                    <p class="order-desc">买一份宫保鸡丁盖饭，多放辣椒，谢谢！</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学食堂二楼</div>
+                    <div class="location-item"><span>送:</span>山东大学5号楼403宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥12.00</span>
+                    <span class="order-btn" onclick="acceptOrder(5)">立即接单</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="load-more" onclick="loadMore()">
+            📋 下拉加载更多订单...
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+function goBack(){
+    window.location.href = 'index.html';
+}
+
+function acceptOrder(orderId){
+    if(confirm('确定要接这个订单吗？\n\n接单后请：
+1. 查看取货地点
+2. 联系发布者
+3. 开始配送
+4. 实时更新位置轨迹')){
+        alert('✅ 接单成功！\n\n恭喜您成功接单！\n\n在实际运行中：\n• 订单状态将变为"配送中"\n• 您可以开始配送\n• 实时更新位置轨迹\n• 用户可以在地图上看到您的位置\n\n点击确定跳转到订单详情页面');
+        window.location.href = 'orderDetail.html?id=' + orderId;
+    }
+}
+
+function refreshOrders(){
+    alert('🔄 订单列表已刷新！\n\n在实际运行中，这里会从服务器获取最新的订单列表。');
+}
+
+function loadMore(){
+    alert('📋 加载更多订单...\n\n在实际运行中，这里会加载更多历史订单。');
+}
+</script>
+</body>
+</html>

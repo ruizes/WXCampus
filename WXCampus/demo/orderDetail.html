@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="../bootstrap/css/bootstrap.css">
+    <script src="../jquery/jquery-2.1.4.min.js"></script>
+    <script src="../bootstrap/js/bootstrap.js"></script>
+    <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=E48052f27058966878d4c5"></script>
+    <title>订单详情 - 演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .main{
+            width: 100%;
+            height: 100%;
+            min-width: 600px;
+            position: absolute;
+            background-color: #f5f5f5;
+        }
+        .top{
+            width: 100%;
+            height: 100px;
+            float: left;
+            background: linear-gradient(135deg, #ff6600 0%, #ff9933 100%);
+        }
+        .top p{
+            width: 100%;
+            height: 100px;
+            margin-top: 0px;
+            text-align: center;
+        }
+        .span_back{
+            float: left;
+            margin-left: 20px;
+        }
+        .span_back img{
+            width: 30px;
+            height: 40px;
+            margin-top: 30px;
+            cursor: pointer;
+        }
+        .span_title{
+            display: inline-block;
+            margin-top: 25px;
+            font-size: 40px;
+            color: #ffffff;
+        }
+        .content{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 10px;
+        }
+        .order-detail-info{
+            width: 100%;
+            height: auto;
+            float: left;
+            background-color: #ffffff;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .detail-item{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-bottom: 15px;
+        }
+        .detail-label{
+            font-size: 28px;
+            color: #999999;
+            float: left;
+            width: 150px;
+        }
+        .detail-value{
+            font-size: 28px;
+            color: #333333;
+            float: left;
+            width: calc(100% - 150px);
+        }
+        .detail-value.reward{
+            color: #ff6600;
+            font-weight: bold;
+            font-size: 36px;
+        }
+        .detail-value.state-pending{
+            color: #ff6600;
+        }
+        .detail-value.state-completed{
+            color: #4CAF50;
+        }
+        .detail-value.state-cancelled{
+            color: #999999;
+        }
+        .status-timeline{
+            width: 100%;
+            height: auto;
+            float: left;
+            background-color: #ffffff;
+            padding: 20px;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+        .timeline-item{
+            width: 100%;
+            height: auto;
+            float: left;
+            position: relative;
+            padding-left: 50px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+        .timeline-item:before{
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 30px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background-color: #e0e0e0;
+        }
+        .timeline-item:last-child:before{
+            display: none;
+        }
+        .timeline-dot{
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: #ff6600;
+            border: 4px solid #ffcc99;
+        }
+        .timeline-dot.completed{
+            background-color: #4CAF50;
+            border-color: #c8e6c9;
+        }
+        .timeline-content{
+            width: 100%;
+            height: auto;
+            float: left;
+        }
+        .timeline-title{
+            font-size: 30px;
+            color: #333333;
+            margin-bottom: 5px;
+        }
+        .timeline-time{
+            font-size: 24px;
+            color: #999999;
+        }
+        .map-container{
+            width: 100%;
+            height: 400px;
+            float: left;
+            background-color: #e0e0e0;
+            margin-top: 10px;
+            border: 1px solid #e0e0e0;
+        }
+        .map-placeholder{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        }
+        .map-placeholder p{
+            font-size: 28px;
+            color: #666666;
+            text-align: center;
+        }
+        .map-placeholder p strong{
+            color: #ff6600;
+        }
+        .map-placeholder .map-link{
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background-color: #ff6600;
+            color: #ffffff;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .map-placeholder .map-link:hover{
+            background-color: #e65c00;
+        }
+        .demo-banner{
+            width: 100%;
+            height: auto;
+            float: left;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 20px;
+            border-left: 5px solid #ff6600;
+            margin-bottom: 10px;
+        }
+        .demo-banner p{
+            font-size: 28px;
+            color: #e65100;
+            line-height: 40px;
+        }
+        .demo-banner .highlight{
+            font-weight: bold;
+            color: #bf360c;
+        }
+        .reminder-banner{
+            width: 100%;
+            height: auto;
+            float: left;
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            padding: 20px;
+            border-left: 5px solid #ff9800;
+            margin-bottom: 10px;
+        }
+        .reminder-banner p{
+            font-size: 28px;
+            color: #e65100;
+            line-height: 40px;
+        }
+        .reminder-banner .update-reward-btn{
+            display: inline-block;
+            height: 50px;
+            line-height: 50px;
+            padding: 0 25px;
+            font-size: 26px;
+            color: #ffffff;
+            background-color: #ff6600;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .reminder-banner .update-reward-btn:hover{
+            background-color: #e65c00;
+        }
+        .order-item{
+            width: 100%;
+            height: auto;
+            float: left;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            box-sizing: border-box;
+            background-color: #ffffff;
+        }
+        .order-header{
+            width: 100%;
+            height: 50px;
+            float: left;
+        }
+        .order-type{
+            font-size: 30px;
+            font-weight: bold;
+            color: #333333;
+            float: left;
+        }
+        .order-state{
+            font-size: 28px;
+            color: #ff6600;
+            float: right;
+        }
+        .order-content{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 15px;
+        }
+        .order-title{
+            font-size: 32px;
+            color: #333333;
+            margin-bottom: 10px;
+        }
+        .order-desc{
+            font-size: 28px;
+            color: #666666;
+            line-height: 40px;
+        }
+        .order-location{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 15px;
+        }
+        .location-item{
+            width: 100%;
+            height: 50px;
+            float: left;
+            font-size: 28px;
+            color: #666666;
+            line-height: 50px;
+        }
+        .location-item span:first-child{
+            color: #ff6600;
+            margin-right: 10px;
+        }
+        .order-footer{
+            width: 100%;
+            height: 60px;
+            float: left;
+            margin-top: 15px;
+        }
+        .order-reward{
+            font-size: 36px;
+            color: #ff6600;
+            font-weight: bold;
+            float: left;
+            line-height: 60px;
+        }
+        .order-btn{
+            float: right;
+            height: 50px;
+            line-height: 50px;
+            padding: 0 30px;
+            font-size: 28px;
+            color: #ffffff;
+            background-color: #ff6600;
+            border-radius: 5px;
+            margin-top: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .order-btn:hover{
+            background-color: #e65c00;
+        }
+        .order-btn.cancel{
+            background-color: #999999;
+            margin-right: 15px;
+        }
+        .order-btn.cancel:hover{
+            background-color: #888888;
+        }
+        .order-btn.completed{
+            background-color: #4CAF50;
+        }
+        .order-btn.completed:hover{
+            background-color: #43A047;
+        }
+        .empty-state{
+            width: 100%;
+            height: 300px;
+            float: left;
+            text-align: center;
+            padding-top: 80px;
+            box-sizing: border-box;
+        }
+        .empty-state img{
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+        .empty-state p{
+            font-size: 30px;
+            color: #999999;
+        }
+        .section-title{
+            font-size: 32px;
+            color: #333333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <p>
+            <span class="span_back"><img onclick="goBack()" src="../usr/image_personInfo/back.png"></span>
+            <span class="span_title">订单详情</span>
+        </p>
+    </div>
+    
+    <div class="content">
+        <div class="demo-banner">
+            <p>
+                📌 这是 <span class="highlight">演示模式</span><br>
+                地图使用百度地图API<br>
+                点击"打开地图查看实时位置
+            </p>
+        </div>
+        
+        <div class="order-item" style="border-bottom:none;">
+            <div class="order-header">
+                <span class="order-type">取快递</span>
+                <span class="order-state">待接单</span>
+            </div>
+            <div class="order-content">
+                <p class="order-title">取快递 - 菜鸟驿站</p>
+                <p class="order-desc">快递在菜鸟驿站3号柜，取件码：123456，快递重量约2kg</p>
+            </div>
+            <div class="order-location">
+                <div class="location-item"><span>取:</span>山东大学菜鸟驿站</div>
+                <div class="location-item"><span>送:</span>山东大学2号楼528宿舍</div>
+            </div>
+            <div class="order-footer">
+                <span class="order-reward">¥10.00</span>
+                <span class="order-btn" onclick="acceptOrder()">立即接单</span>
+                <span class="order-btn cancel" onclick="cancelOrder()">取消订单</span>
+            </div>
+        </div>
+        
+        <div class="map-container" id="mapArea">
+            <div class="map-placeholder">
+                <p>
+                    📍 地图演示区域<br>
+                    <span class="map-link" onclick="openBaiduMap()">🗺️ 点击打开百度地图</span><br><br>
+                    <strong>当前位置：山东大学中心校区<br>
+                    纬度: 36.6667, 经度: 117.0000</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="order-detail-info" style="margin-top:10px;">
+            <div class="section-title">订单信息</div>
+            <div class="detail-item">
+                <span class="detail-label">赏金金额</span>
+                <span class="detail-value reward">¥10.00</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">订单状态</span>
+                <span class="detail-value state-pending">待接单</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">取货地点</span>
+                <span class="detail-value">山东大学菜鸟驿站</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">送货地点</span>
+                <span class="detail-value">山东大学2号楼528宿舍</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">联系人</span>
+                <span class="detail-value">测试用户</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">联系电话</span>
+                <span class="detail-value">13800138000</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">发布时间</span>
+                <span class="detail-value">2026-04-22 10:30:00</span>
+            </div>
+        </div>
+        
+        <div class="status-timeline">
+            <div class="section-title">订单状态</div>
+            <div class="timeline-item">
+                <div class="timeline-dot completed"></div>
+                <div class="timeline-content">
+                    <p class="timeline-title">订单已发布</p>
+                    <p class="timeline-time">2026-04-22 10:30:00</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <p class="timeline-title">等待接单</p>
+                    <p class="timeline-time">正在等待跑腿人员接单...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+function goBack(){
+    window.location.href = 'orders.html';
+}
+
+function openBaiduMap(){
+    window.open('https://map.baidu.com/@12969146,4826768,13z', '_blank');
+}
+
+function acceptOrder(){
+    if(confirm('确定要接这个订单吗？')){
+        alert('✅ 接单成功！\n\n在实际运行中，您可以：\n1. 查看取货地点\n2. 联系发布者\n3. 开始配送\n4. 实时更新位置轨迹\n\n订单状态将变为"配送中"');
+    }
+}
+
+function cancelOrder(){
+    if(confirm('确定要取消这个订单吗？')){
+        alert('✅ 订单已取消！\n\n在实际运行中，订单状态将变为"已取消"。');
+    }
+}
+
+// 尝试初始化百度地图
+try {
+    var map = new BMap.Map("mapArea");
+    var point = new BMap.Point(117.0000, 36.6667);
+    map.centerAndZoom(point, 15);
+    map.enableScrollWheelZoom(true);
+    
+    var marker = new BMap.Marker(point);
+    map.addOverlay(marker);
+    
+    var infoWindow = new BMap.InfoWindow("<p style='font-size:14px;'>山东大学中心校区</p>");
+    marker.addEventListener("click", function(){          
+        this.openInfoWindow(infoWindow);
+    });
+} catch(e) {
+    console.log('地图初始化失败，使用占位符显示');
+}
+</script>
+</body>
+</html>

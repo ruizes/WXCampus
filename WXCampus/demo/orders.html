@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="../bootstrap/css/bootstrap.css">
+    <script src="../jquery/jquery-2.1.4.min.js"></script>
+    <script src="../bootstrap/js/bootstrap.js"></script>
+    <title>我的订单 - 演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .main{
+            width: 100%;
+            height: 100%;
+            min-width: 600px;
+            position: absolute;
+            background-color: #f5f5f5;
+        }
+        .top{
+            width: 100%;
+            height: 100px;
+            float: left;
+            background: linear-gradient(135deg, #ff6600 0%, #ff9933 100%);
+        }
+        .top p{
+            width: 100%;
+            height: 100px;
+            margin-top: 0px;
+            text-align: center;
+        }
+        .span_back{
+            float: left;
+            margin-left: 20px;
+        }
+        .span_back img{
+            width: 30px;
+            height: 40px;
+            margin-top: 30px;
+            cursor: pointer;
+        }
+        .span_title{
+            display: inline-block;
+            margin-top: 25px;
+            font-size: 40px;
+            color: #ffffff;
+        }
+        .content{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 10px;
+        }
+        .tab-header{
+            width: 100%;
+            height: 80px;
+            float: left;
+            background-color: #ffffff;
+        }
+        .tab-item{
+            width: 50%;
+            height: 80px;
+            float: left;
+            text-align: center;
+            line-height: 80px;
+            font-size: 32px;
+            color: #666666;
+            border-bottom: 3px solid transparent;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .tab-item.active{
+            color: #ff6600;
+            border-bottom-color: #ff6600;
+        }
+        .order-list{
+            width: 100%;
+            height: auto;
+            float: left;
+            background-color: #ffffff;
+        }
+        .order-item{
+            width: 100%;
+            height: auto;
+            float: left;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .order-item:hover{
+            background-color: #fafafa;
+        }
+        .order-header{
+            width: 100%;
+            height: 50px;
+            float: left;
+        }
+        .order-type{
+            font-size: 30px;
+            font-weight: bold;
+            color: #333333;
+            float: left;
+        }
+        .order-state{
+            font-size: 28px;
+            color: #ff6600;
+            float: right;
+        }
+        .order-state.completed{
+            color: #4CAF50;
+        }
+        .order-state.cancelled{
+            color: #999999;
+        }
+        .order-content{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 15px;
+        }
+        .order-title{
+            font-size: 32px;
+            color: #333333;
+            margin-bottom: 10px;
+        }
+        .order-desc{
+            font-size: 28px;
+            color: #666666;
+            line-height: 40px;
+        }
+        .order-location{
+            width: 100%;
+            height: auto;
+            float: left;
+            margin-top: 15px;
+        }
+        .location-item{
+            width: 100%;
+            height: 50px;
+            float: left;
+            font-size: 28px;
+            color: #666666;
+            line-height: 50px;
+        }
+        .location-item span:first-child{
+            color: #ff6600;
+            margin-right: 10px;
+        }
+        .order-footer{
+            width: 100%;
+            height: 60px;
+            float: left;
+            margin-top: 15px;
+        }
+        .order-reward{
+            font-size: 36px;
+            color: #ff6600;
+            font-weight: bold;
+            float: left;
+            line-height: 60px;
+        }
+        .order-btn{
+            float: right;
+            height: 50px;
+            line-height: 50px;
+            padding: 0 30px;
+            font-size: 28px;
+            color: #ffffff;
+            background-color: #ff6600;
+            border-radius: 5px;
+            margin-top: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .order-btn:hover{
+            background-color: #e65c00;
+        }
+        .order-btn.cancel{
+            background-color: #999999;
+            margin-right: 15px;
+        }
+        .order-btn.cancel:hover{
+            background-color: #888888;
+        }
+        .order-btn.completed{
+            background-color: #4CAF50;
+        }
+        .order-btn.completed:hover{
+            background-color: #43A047;
+        }
+        .empty-state{
+            width: 100%;
+            height: 300px;
+            float: left;
+            text-align: center;
+            padding-top: 80px;
+            box-sizing: border-box;
+        }
+        .empty-state img{
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+        .empty-state p{
+            font-size: 30px;
+            color: #999999;
+        }
+        .demo-banner{
+            width: 100%;
+            height: auto;
+            float: left;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 20px;
+            border-left: 5px solid #ff6600;
+            margin-bottom: 10px;
+        }
+        .demo-banner p{
+            font-size: 28px;
+            color: #e65100;
+            line-height: 40px;
+        }
+        .demo-banner .highlight{
+            font-weight: bold;
+            color: #bf360c;
+        }
+    </style>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <p>
+            <span class="span_back"><img onclick="goBack()" src="../usr/image_personInfo/back.png"></span>
+            <span class="span_title">我的订单</span>
+        </p>
+    </div>
+    
+    <div class="tab-header">
+        <div class="tab-item active" id="tab-published" onclick="switchTab('published')">我发布的</div>
+        <div class="tab-item" id="tab-accepted" onclick="switchTab('accepted')">我接单的</div>
+    </div>
+    
+    <div class="content" id="published-content">
+        <div class="demo-banner">
+            <p>
+                📌 这是 <span class="highlight">模拟订单数据</span><br>
+                点击订单可以查看详情，点击按钮可以体验交互
+            </p>
+        </div>
+        
+        <div class="order-list">
+            <div class="order-item" onclick="goToOrderDetail(1)">
+                <div class="order-header">
+                    <span class="order-type">取快递</span>
+                    <span class="order-state">待接单</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">取快递 - 菜鸟驿站</p>
+                    <p class="order-desc">快递在菜鸟驿站3号柜，取件码：123456</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学菜鸟驿站</div>
+                    <div class="location-item"><span>送:</span>山东大学2号楼528宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥10.00</span>
+                    <span class="order-btn cancel" onclick="event.stopPropagation();cancelOrder(1)">取消订单</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-list" style="margin-top:10px;">
+            <div class="order-item" onclick="goToOrderDetail(2)">
+                <div class="order-header">
+                    <span class="order-type">买饭</span>
+                    <span class="order-state completed">已完成</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">买饭 - 食堂一楼</p>
+                    <p class="order-desc">买一份宫保鸡丁盖饭，不要放香菜</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学食堂一楼</div>
+                    <div class="location-item"><span>送:</span>山东大学2号楼528宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥15.00</span>
+                    <span class="order-btn completed">已完成</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-list" style="margin-top:10px;">
+            <div class="order-item" onclick="goToOrderDetail(3)">
+                <div class="order-header">
+                    <span class="order-type">其他</span>
+                    <span class="order-state cancelled">已取消</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">帮忙带超市购物</p>
+                    <p class="order-desc">帮忙去超市买一些零食和饮料</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学超市</div>
+                    <div class="location-item"><span>送:</span>山东大学2号楼528宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥8.00</span>
+                    <span class="order-btn cancel">已取消</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content" id="accepted-content" style="display:none;">
+        <div class="demo-banner">
+            <p>
+                📌 这是 <span class="highlight">模拟订单数据</span><br>
+                点击订单可以查看详情
+            </p>
+        </div>
+        
+        <div class="order-list">
+            <div class="order-item" onclick="goToOrderDetail(4)">
+                <div class="order-header">
+                    <span class="order-type">取快递</span>
+                    <span class="order-state">配送中</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">取快递 - 顺丰快递</p>
+                    <p class="order-desc">快递在顺丰快递点，大件物品，请注意轻拿轻放</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学顺丰快递点</div>
+                    <div class="location-item"><span>送:</span>山东大学3号楼601宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥20.00</span>
+                    <span class="order-btn" onclick="event.stopPropagation();completeOrder(4)">完成订单</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-list" style="margin-top:10px;">
+            <div class="order-item" onclick="goToOrderDetail(5)">
+                <div class="order-header">
+                    <span class="order-type">买饭</span>
+                    <span class="order-state completed">已完成</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">买饭 - 校外餐厅</p>
+                    <p class="order-desc">帮忙去校外买一份麻辣烫，微辣</p>
+                </div>
+                <div class="order-location">
+                    <div class="location-item"><span>取:</span>山东大学北门麻辣烫店</div>
+                    <div class="location-item"><span>送:</span>山东大学1号楼305宿舍</div>
+                </div>
+                <div class="order-footer">
+                    <span class="order-reward">¥12.00</span>
+                    <span class="order-btn completed">已完成</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+function goBack(){
+    window.location.href = 'index.html';
+}
+
+function goToOrderDetail(orderId){
+    window.location.href = 'orderDetail.html?id=' + orderId;
+}
+
+function switchTab(type){
+    $('.tab-item').removeClass('active');
+    $('#tab-' + type).addClass('active');
+    
+    if(type == 'published'){
+        $('#published-content').show();
+        $('#accepted-content').hide();
+    }else{
+        $('#published-content').hide();
+        $('#accepted-content').show();
+    }
+}
+
+function cancelOrder(orderId){
+    if(confirm('确定要取消这个订单吗？')){
+        alert('✅ 订单已取消！\n\n在实际运行中，这里会调用后端API取消订单。');
+    }
+}
+
+function completeOrder(orderId){
+    if(confirm('确定要完成这个订单吗？')){
+        alert('✅ 订单已完成！\n\n在实际运行中，这里会调用后端API完成订单。');
+    }
+}
+</script>
+</body>
+</html>
