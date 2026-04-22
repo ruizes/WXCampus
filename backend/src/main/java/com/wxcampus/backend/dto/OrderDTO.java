@@ -21,28 +21,3 @@ public class OrderDTO {
     private Integer sellerId;
     private Integer locationId;
 }
-
-@Data
-class OrderItemDTO {
-    private Integer itemId;
-    private String itemName;
-    private String itemIcon;
-    private BigDecimal price;
-    private Integer orderNum;
-}
-
-@Data
-class CreateOrderRequest {
-    private Integer locationId;
-    private String userName;
-    private String room;
-    private String tel;
-    private String inform;
-    private List<Integer> itemIds;
-    private List<Integer> quantities;
-}
-
-@Data
-class PaymentRequest {
-    private String tradeNo;
-}

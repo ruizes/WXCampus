@@ -15,25 +15,3 @@ public class AreaDTO {
     private LocalTime endTime;
     private BigDecimal startPrice;
 }
-
-@Data
-class CityDTO {
-    private String city;
-}
-
-@Data
-class CollegeDTO {
-    private String college;
-    private String city;
-}
-
-@Data
-class BuildingDTO {
-    private String building;
-    private Boolean state;
-}
-
-@Data
-class LocationSearchRequest {
-    private String keyword;
-}
