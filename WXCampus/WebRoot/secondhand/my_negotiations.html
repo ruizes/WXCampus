@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>我的议价 - 校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goHome()">
+        </div>
+        <div class="top_center">
+            <p>我的议价</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-item active" onclick="showTab('asBuyer')">
+            我发起的
+        </div>
+        <div class="tab-item" onclick="showTab('asSeller')">
+            收到的
+        </div>
+    </div>
+
+    <div id="asBuyer" class="form-container padding-bottom" style="padding: 15px;">
+        <#if asBuyer?? && asBuyer?size gt 0>
+            <#list asBuyer as neg>
+            <div class="negotiation-card">
+                <div class="negotiation-item">
+                    <div class="negotiation-item-img">
+                        <#if neg.itemImage?? && neg.itemImage != "">
+                            <img src="${neg.itemImage?split(",")[0]}">
+                        <#else>
+                            <img src="/imgs/aaa.png">
+                        </#if>
+                    </div>
+                    <div class="negotiation-item-info">
+                        <div class="negotiation-item-title">${neg.itemTitle}</div>
+                        <div class="negotiation-price">
+                            卖家定价：<span class="original">¥${neg.originalPrice}</span>
+                            <br>
+                            我的出价：<span class="offer">¥${neg.offerPrice}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="negotiation-status <#if neg.status == 0>status-pending<#elseif neg.status == 1>status-accepted<#elseif neg.status == 2 || neg.status == 3>status-rejected</#if>">
+                    <#if neg.status == 0>
+                        等待卖家回复
+                    <#elseif neg.status == 1>
+                        卖家已同意
+                    <#elseif neg.status == 2>
+                        卖家已拒绝
+                    <#elseif neg.status == 3>
+                        我已取消
+                    </#if>
+                </div>
+                <#if neg.message?? && neg.message != "">
+                <div class="negotiation-message">
+                    我的留言：${neg.message}
+                </div>
+                </#if>
+                <#if neg.replyMessage?? && neg.replyMessage != "">
+                <div class="negotiation-reply">
+                    卖家回复：${neg.replyMessage}
+                </div>
+                </#if>
+                <#if neg.status == 1 && neg.itemStatus == 1>
+                <div style="margin-top: 15px; text-align: right;">
+                    <button class="order-btn order-btn-primary" onclick="buyWithNegotiation(${neg.itemId}, ${neg.nid})">
+                        按协商价格购买
+                    </button>
+                </div>
+                </#if>
+            </div>
+            </#list>
+        <#else>
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>您还没有发起过议价</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    去逛逛，发现心仪的物品吧
+                </p>
+            </div>
+        </#if>
+    </div>
+
+    <div id="asSeller" class="form-container padding-bottom" style="padding: 15px; display: none;">
+        <#if asSeller?? && asSeller?size gt 0>
+            <#list asSeller as neg>
+            <div class="negotiation-card">
+                <div class="negotiation-item">
+                    <div class="negotiation-item-img">
+                        <#if neg.itemImage?? && neg.itemImage != "">
+                            <img src="${neg.itemImage?split(",")[0]}">
+                        <#else>
+                            <img src="/imgs/aaa.png">
+                        </#if>
+                    </div>
+                    <div class="negotiation-item-info">
+                        <div class="negotiation-item-title">${neg.itemTitle}</div>
+                        <div style="margin-top: 10px;">
+                            <img src="${neg.buyerHead!"/imgs/aaa.png"}" style="width: 35px; height: 35px; border-radius: 50%;">
+                            <span style="font-size: 22px; margin-left: 8px; color: #333;">${neg.buyerName!"买家"}</span>
+                        </div>
+                        <div class="negotiation-price" style="margin-top: 10px;">
+                            我的定价：<span class="original">¥${neg.originalPrice}</span>
+                            <br>
+                            买家出价：<span class="offer">¥${neg.offerPrice}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="negotiation-status <#if neg.status == 0>status-pending<#elseif neg.status == 1>status-accepted<#elseif neg.status == 2 || neg.status == 3>status-rejected</#if>">
+                    <#if neg.status == 0>
+                        待处理
+                    <#elseif neg.status == 1>
+                        我已同意
+                    <#elseif neg.status == 2>
+                        我已拒绝
+                    <#elseif neg.status == 3>
+                        买家已取消
+                    </#if>
+                </div>
+                <#if neg.message?? && neg.message != "">
+                <div class="negotiation-message">
+                    买家留言：${neg.message}
+                </div>
+                </#if>
+                <#if neg.replyMessage?? && neg.replyMessage != "">
+                <div class="negotiation-reply">
+                    我的回复：${neg.replyMessage}
+                </div>
+                </#if>
+                <#if neg.status == 0>
+                <div style="margin-top: 15px; text-align: right;">
+                    <button class="order-btn order-btn-secondary" onclick="handleNegotiation(${neg.nid}, 2, '价格不合适')">
+                        拒绝
+                    </button>
+                    <button class="order-btn order-btn-primary" onclick="handleNegotiation(${neg.nid}, 1, '同意这个价格')">
+                        同意
+                    </button>
+                </div>
+                </#if>
+            </div>
+            </#list>
+        <#else>
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>您还没有收到议价请求</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    发布更多闲置物品，吸引买家关注
+                </p>
+            </div>
+        </#if>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goHome()">
+            <img src="/index/image_find/list.png">
+            <p>首页</p>
+        </div>
+        <div class="nav-item" onclick="goMyItems()">
+            <img src="/index/image_find/save.png">
+            <p>我的发布</p>
+        </div>
+        <div class="nav-item active" onclick="goMyNegotiations()">
+            <img src="/index/images_shop/ele.png">
+            <p>议价</p>
+        </div>
+        <div class="nav-item" onclick="goMyOrders()">
+            <img src="/index/images_shop/car.png">
+            <p>订单</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function goHome() {
+    window.location.href = '/secondhand';
+}
+
+function goMyItems() {
+    window.location.href = '/secondhand/myItems';
+}
+
+function goMyNegotiations() {
+    window.location.href = '/secondhand/myNegotiations';
+}
+
+function goMyOrders() {
+    window.location.href = '/secondhand/myOrders';
+}
+
+function showTab(tab) {
+    $('.tab-item').removeClass('active');
+    if(tab == 'asBuyer') {
+        $('.tab-item:eq(0)').addClass('active');
+        $('#asBuyer').show();
+        $('#asSeller').hide();
+    } else {
+        $('.tab-item:eq(1)').addClass('active');
+        $('#asBuyer').hide();
+        $('#asSeller').show();
+    }
+}
+
+function handleNegotiation(negotiationId, action, reply) {
+    if(action == 1) {
+        if(!confirm('确定同意这个议价请求吗？买家可以按此价格购买。')) {
+            return;
+        }
+    }
+    window.location.href = '/secondhand/handleNegotiation?id=' + negotiationId + '&action=' + action + '&reply=' + encodeURIComponent(reply);
+}
+
+function buyWithNegotiation(itemId, negotiationId) {
+    window.location.href = '/secondhand/createOrder?itemId=' + itemId + '&negotiationId=' + negotiationId;
+}
+</script>
+</body>
+</html>

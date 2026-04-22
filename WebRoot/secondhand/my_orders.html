@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>我的订单 - 校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goHome()">
+        </div>
+        <div class="top_center">
+            <p>我的订单</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-item active" onclick="showTab('asBuyer')">
+            我买的
+        </div>
+        <div class="tab-item" onclick="showTab('asSeller')">
+            我卖的
+        </div>
+    </div>
+
+    <div id="asBuyer" class="form-container padding-bottom" style="padding: 15px;">
+        <#if asBuyer?? && asBuyer?size gt 0>
+            <#list asBuyer as order>
+            <div class="order-card" onclick="goOrderDetail(${order.oid})">
+                <div class="order-header">
+                    <div class="order-no">订单号：${order.orderNo}</div>
+                    <div class="order-status">
+                        <#if order.status == 0>
+                            待卖家确认
+                        <#elseif order.status == 1>
+                            待验货
+                        <#elseif order.status == 2>
+                            验货中
+                        <#elseif order.status == 3>
+                            已完成
+                        <#elseif order.status == 4>
+                            已取消
+                        <#else>
+                            订单纠纷
+                        </#if>
+                    </div>
+                </div>
+                <div class="order-content">
+                    <div class="order-item-img">
+                        <#if order.itemImage?? && order.itemImage != "">
+                            <img src="${order.itemImage?split(",")[0]}">
+                        <#else>
+                            <img src="/imgs/aaa.png">
+                        </#if>
+                    </div>
+                    <div class="order-item-info">
+                        <div class="order-item-title">${order.itemName}</div>
+                        <div class="order-item-price">¥${order.price}</div>
+                        <div class="order-item-partner">
+                            卖家：${order.sellerName!"卖家"}
+                            <#if order.sellerTel?? && order.sellerTel != "">
+                                (${order.sellerTel})
+                            </#if>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <#if order.status == 0>
+                        <button class="order-btn order-btn-secondary" onclick="event.stopPropagation(); cancelOrder(${order.oid})">取消订单</button>
+                    <#elseif order.status == 1 || order.status == 2>
+                        <button class="order-btn order-btn-primary" onclick="event.stopPropagation(); confirmReceive(${order.oid})">确认收货</button>
+                    <#elseif order.status == 4>
+                        <span style="color: #999; font-size: 20px;">
+                            <#if order.cancelReason??>${order.cancelReason}</#if>
+                        </span>
+                    </#if>
+                </div>
+            </div>
+            </#list>
+        <#else>
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>您还没有购买订单</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    去逛逛，发现心仪的物品吧
+                </p>
+            </div>
+        </#if>
+    </div>
+
+    <div id="asSeller" class="form-container padding-bottom" style="padding: 15px; display: none;">
+        <#if asSeller?? && asSeller?size gt 0>
+            <#list asSeller as order>
+            <div class="order-card" onclick="goOrderDetail(${order.oid})">
+                <div class="order-header">
+                    <div class="order-no">订单号：${order.orderNo}</div>
+                    <div class="order-status">
+                        <#if order.status == 0>
+                            待确认
+                        <#elseif order.status == 1>
+                            待买家验货
+                        <#elseif order.status == 2>
+                            验货中
+                        <#elseif order.status == 3>
+                            已完成
+                        <#elseif order.status == 4>
+                            已取消
+                        <#else>
+                            订单纠纷
+                        </#if>
+                    </div>
+                </div>
+                <div class="order-content">
+                    <div class="order-item-img">
+                        <#if order.itemImage?? && order.itemImage != "">
+                            <img src="${order.itemImage?split(",")[0]}">
+                        <#else>
+                            <img src="/imgs/aaa.png">
+                        </#if>
+                    </div>
+                    <div class="order-item-info">
+                        <div class="order-item-title">${order.itemName}</div>
+                        <div class="order-item-price">¥${order.price}</div>
+                        <div class="order-item-partner">
+                            买家：${order.buyerName!"买家"}
+                            <#if order.buyerTel?? && order.buyerTel != "">
+                                (${order.buyerTel})
+                            </#if>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <#if order.status == 0>
+                        <button class="order-btn order-btn-secondary" onclick="event.stopPropagation(); cancelOrder(${order.oid})">取消订单</button>
+                        <button class="order-btn order-btn-primary" onclick="event.stopPropagation(); confirmOrder(${order.oid})">确认订单</button>
+                    </#if>
+                </div>
+            </div>
+            </#list>
+        <#else>
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>您还没有卖出订单</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    发布闲置物品，卖给有需要的同学
+                </p>
+            </div>
+        </#if>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goHome()">
+            <img src="/index/image_find/list.png">
+            <p>首页</p>
+        </div>
+        <div class="nav-item" onclick="goMyItems()">
+            <img src="/index/image_find/save.png">
+            <p>我的发布</p>
+        </div>
+        <div class="nav-item" onclick="goMyNegotiations()">
+            <img src="/index/images_shop/ele.png">
+            <p>议价</p>
+        </div>
+        <div class="nav-item active" onclick="goMyOrders()">
+            <img src="/index/images_shop/car.png">
+            <p>订单</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function goHome() {
+    window.location.href = '/secondhand';
+}
+
+function goMyItems() {
+    window.location.href = '/secondhand/myItems';
+}
+
+function goMyNegotiations() {
+    window.location.href = '/secondhand/myNegotiations';
+}
+
+function goMyOrders() {
+    window.location.href = '/secondhand/myOrders';
+}
+
+function goOrderDetail(orderId) {
+    window.location.href = '/secondhand/order?id=' + orderId;
+}
+
+function showTab(tab) {
+    $('.tab-item').removeClass('active');
+    if(tab == 'asBuyer') {
+        $('.tab-item:eq(0)').addClass('active');
+        $('#asBuyer').show();
+        $('#asSeller').hide();
+    } else {
+        $('.tab-item:eq(1)').addClass('active');
+        $('#asBuyer').hide();
+        $('#asSeller').show();
+    }
+}
+
+function confirmOrder(orderId) {
+    if(confirm('确认此订单吗？确认后买家将看到您的联系方式。')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=1';
+    }
+}
+
+function confirmReceive(orderId) {
+    if(confirm('确定要确认收货吗？\n\n重要提示：请确保已仔细检查物品，确认无误后再确认收货！\n\n二手交易售后无法保证，确认收货后将无法退款！')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=3';
+    }
+}
+
+function cancelOrder(orderId) {
+    var reason = prompt('请输入取消原因：', '');
+    if(reason != null && reason.trim() != '') {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=4&reason=' + encodeURIComponent(reason);
+    }
+}
+</script>
+</body>
+</html>
