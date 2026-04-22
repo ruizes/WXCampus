@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>确认下单 - 校园二手市场</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goBack()">
+        </div>
+        <div class="top_center">
+            <p>确认订单</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <p><span class="icon">⚠️</span>重要提示：二手交易售后无法保证！请务必仔细检查物品功能，验货无误后再确认收货！</p>
+    </div>
+
+    <form action="/secondhand/doCreateOrder" method="post" id="orderForm">
+    <div class="form-container padding-bottom">
+        <div class="form-group">
+            <div class="form-label">物品信息</div>
+            <div class="negotiation-item">
+                <div class="negotiation-item-img">
+                    <#if item.images?? && item.images != "">
+                        <img src="${item.images?split(",")[0]}">
+                    <#else>
+                        <img src="/imgs/aaa.png">
+                    </#if>
+                </div>
+                <div class="negotiation-item-info">
+                    <div class="negotiation-item-title">${item.title}</div>
+                    <div class="negotiation-price" style="margin-top: 15px;">
+                        成交价：<span class="offer" style="font-size: 30px;">¥${finalPrice}</span>
+                        <#if negotiation??>
+                            <br>
+                            <span style="color: #ff6b6b; font-size: 20px;">（议价后价格</span>
+                        </#if>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <input type="hidden" name="itemId" value="${item.iid}">
+        <input type="hidden" name="negotiationId" value="${(negotiation.nid!'0'}">
+        <input type="hidden" name="price" value="${finalPrice}">
+
+        <div class="form-group">
+            <div class="form-label">联系方式 *</div>
+            <input type="text" name="contactWay" class="form-input" placeholder="请输入您的联系方式（手机号/微信号）" required>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">约定见面地点（选填）</div>
+            <input type="text" name="meetingPlace" class="form-input" placeholder="如：图书馆门口、宿舍楼下等">
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">给卖家留言（选填）</div>
+            <textarea name="buyerMessage" class="form-textarea" placeholder="可以说明您的时间安排、特殊要求等..."></textarea>
+        </div>
+
+        <div class="warning-box">
+            <p><span class="icon">📋</span>交易流程：</p>
+            <p style="font-size: 20px; color: #666; margin-top: 8px;">
+                1. 卖家确认订单 → 2. 双方线下见面验货 → 3. 确认无误后买家确认收货
+            </p>
+        </div>
+
+        <button type="submit" class="btn-primary">提交订单</button>
+        <button type="button" class="btn-secondary" onclick="goBack()">取消</button>
+    </div>
+    </form>
+</div>
+
+<script>
+function goBack() {
+    window.history.back();
+}
+
+$(function() {
+    $('#orderForm').submit(function() {
+        var contactWay = $('input[name="contactWay"]').val().trim();
+
+        if(contactWay == '') {
+            alert('请输入联系方式');
+            return false;
+        }
+
+        if(!confirm('确认提交订单吗？提交后卖家将看到您的订单信息。\n\n重要提示：二手交易售后无法保证，请务必仔细验货！')) {
+            return false;
+        }
+
+        return true;
+    });
+});
+</script>
+</body>
+</html>
