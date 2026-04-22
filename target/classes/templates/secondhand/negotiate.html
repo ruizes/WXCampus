@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head lang="en">
+<head lang="zh-CN">
     <meta charset="UTF-8">
     <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
     <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
     <link rel=stylesheet href="/secondhand/css/secondhand.css">
     <script src="/jquery/jquery-2.1.4.min.js"></script>
     <script src="/bootstrap/js/bootstrap.js"></script>
-    <title>Negotiate - Campus Secondhand Market</title>
+    <title>我要议价 - 校园二手市场</title>
 </head>
 <body>
 <div class="main">
@@ -16,28 +16,28 @@
             <img src="/index/image_find/back.png" onclick="goBack()">
         </div>
         <div class="top_center">
-            <p>Make an Offer</p>
+            <p>我要议价</p>
         </div>
         <div class="top_right">
         </div>
     </div>
 
     <div class="warning-box">
-        <p><span class="icon">💡</span>Tip: If seller accepts your offer, you can purchase at the negotiated price.</p>
+        <p><span class="icon">💡</span>提示：如果卖家接受您的出价，您将可以以此价格购买该商品。</p>
     </div>
 
     <div class="form-container padding-bottom">
         <div class="form-group">
-            <div class="form-label">Item Info</div>
+            <div class="form-label">商品信息</div>
             <div class="negotiation-item">
                 <div class="negotiation-item-img">
                     <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${item.images}">
                     <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
                 </div>
                 <div class="negotiation-item-info">
-                    <div class="negotiation-item-title" th:text="${item.title}">Item Title</div>
+                    <div class="negotiation-item-title" th:text="${item.title}">商品标题</div>
                     <div class="negotiation-price" style="margin-top: 15px;">
-                        Seller's Price: <span class="original" style="font-size: 26px; color: #333; text-decoration: none;">¥<span th:text="${item.currentPrice}">0</span></span>
+                        卖家标价：<span class="original" style="font-size: 26px; color: #333; text-decoration: none;">¥<span th:text="${item.currentPrice}">0</span></span>
                     </div>
                 </div>
             </div>
@@ -47,20 +47,20 @@
             <input type="hidden" name="itemId" th:value="${item.iid}">
 
             <div class="form-group">
-                <div class="form-label">My Offer (¥) *</div>
-                <input type="number" name="offerPrice" class="form-input" placeholder="Enter your offer" min="0" step="0.01" required>
+                <div class="form-label">我的出价 (¥) *</div>
+                <input type="number" name="offerPrice" class="form-input" placeholder="请输入您的出价" min="0" step="0.01" required>
                 <p style="font-size: 18px; color: #999; margin-top: 10px;">
-                    Suggested: at least 50% of seller's price
+                    建议：出价不低于卖家标价的50%
                 </p>
             </div>
 
             <div class="form-group">
-                <div class="form-label">Message to Seller (Optional)</div>
-                <textarea name="message" class="form-textarea" placeholder="Explain your offer or ask questions..."></textarea>
+                <div class="form-label">给卖家的留言 (可选)</div>
+                <textarea name="message" class="form-textarea" placeholder="说明您的出价理由或询问问题..."></textarea>
             </div>
 
-            <button type="submit" class="btn-primary">Send Offer</button>
-            <button type="button" class="btn-secondary" onclick="goBack()">Cancel</button>
+            <button type="submit" class="btn-primary">发送出价</button>
+            <button type="button" class="btn-secondary" onclick="goBack()">取消</button>
         </form>
     </div>
 </div>
@@ -75,12 +75,12 @@ $(function() {
         var offerPrice = $('input[name="offerPrice"]').val();
 
         if(offerPrice == '' || parseFloat(offerPrice) < 0) {
-            alert('Please enter valid offer');
+            alert('请输入有效的出价');
             return false;
         }
 
         if(parseFloat(offerPrice) <= 0) {
-            alert('Offer must be greater than 0');
+            alert('出价必须大于0');
             return false;
         }
 

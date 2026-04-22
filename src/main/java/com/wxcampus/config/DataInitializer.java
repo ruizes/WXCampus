@@ -35,14 +35,14 @@ public class DataInitializer implements CommandLineRunner {
 
     private void initCategories() {
         List<Category> categories = Arrays.asList(
-            createCategory("Books", "/imgs/aaa.png", 1),
-            createCategory("Clothing", "/imgs/aaa.png", 2),
-            createCategory("Electronics", "/imgs/aaa.png", 3),
-            createCategory("Study Supplies", "/imgs/aaa.png", 4),
-            createCategory("Daily Items", "/imgs/aaa.png", 5),
-            createCategory("Sports", "/imgs/aaa.png", 6),
-            createCategory("Digital Accessories", "/imgs/aaa.png", 7),
-            createCategory("Other", "/imgs/aaa.png", 8)
+            createCategory("二手书", "/imgs/aaa.png", 1),
+            createCategory("服装", "/imgs/aaa.png", 2),
+            createCategory("电子产品", "/imgs/aaa.png", 3),
+            createCategory("学习用品", "/imgs/aaa.png", 4),
+            createCategory("生活用品", "/imgs/aaa.png", 5),
+            createCategory("运动用品", "/imgs/aaa.png", 6),
+            createCategory("数码配件", "/imgs/aaa.png", 7),
+            createCategory("其他", "/imgs/aaa.png", 8)
         );
         categoryRepository.saveAll(categories);
     }
@@ -60,12 +60,12 @@ public class DataInitializer implements CommandLineRunner {
 
     private void initSampleItems() {
         List<Item> items = Arrays.asList(
-            createItem("Used iPad Air 2 64GB", "Good condition, no scratches, works perfectly.", new BigDecimal("1200.00"), 3, "Like New", 1),
-            createItem("Java Programming Book", "Used but in good condition, great for learning Java.", new BigDecimal("89.00"), 1, "Slightly Used", 1),
-            createItem("Nike Running Shoes Size 42", "Worn only a few times, very comfortable.", new BigDecimal("699.00"), 6, "Like New", 1),
-            createItem("Wireless Bluetooth Earbuds", "Good sound quality, battery lasts 4 hours.", new BigDecimal("299.00"), 7, "Slightly Used", 1),
-            createItem("LED Desk Lamp", "Adjustable brightness, USB powered. Perfect for study.", new BigDecimal("159.00"), 4, "Good Condition", 0),
-            createItem("Black Backpack", "Multiple compartments, waterproof material.", new BigDecimal("399.00"), 5, "Like New", 1)
+            createItem("iPad Air 2 64GB 二手", "九成新，无划痕，功能完好，适合学习看视频", new BigDecimal("1200.00"), 3, "九成新", 1),
+            createItem("Java编程思想 第四版", "经典编程书籍，适合学习Java，页面有些许笔记", new BigDecimal("89.00"), 1, "八成新", 1),
+            createItem("Nike运动鞋 42码", "只穿过几次，非常舒适，适合跑步", new BigDecimal("699.00"), 6, "九成新", 1),
+            createItem("无线蓝牙耳机", "音质不错，续航4小时，无损坏", new BigDecimal("299.00"), 7, "八成新", 1),
+            createItem("LED护眼台灯", "可调节亮度，USB供电，适合学习使用", new BigDecimal("159.00"), 4, "全新", 0),
+            createItem("黑色双肩背包", "多层设计，防水面料，适合通勤上学", new BigDecimal("399.00"), 5, "九成新", 1)
         );
         itemRepository.saveAll(items);
     }

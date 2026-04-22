@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head lang="en">
+<head lang="zh-CN">
     <meta charset="UTF-8">
     <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
     <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
     <link rel=stylesheet href="/secondhand/css/secondhand.css">
     <script src="/jquery/jquery-2.1.4.min.js"></script>
     <script src="/bootstrap/js/bootstrap.js"></script>
-    <title>My Negotiations - Campus Secondhand Market</title>
+    <title>我的议价 - 校园二手市场</title>
 </head>
 <body>
 <div class="main">
@@ -16,7 +16,7 @@
             <img src="/index/image_find/back.png" onclick="goHome()">
         </div>
         <div class="top_center">
-            <p>My Negotiations</p>
+            <p>我的议价</p>
         </div>
         <div class="top_right">
         </div>
@@ -24,10 +24,10 @@
 
     <div class="tabs">
         <div class="tab-item active" onclick="showTab('asBuyer')">
-            My Offers
+            我的出价
         </div>
         <div class="tab-item" onclick="showTab('asSeller')">
-            Received
+            收到的议价
         </div>
     </div>
 
@@ -39,30 +39,30 @@
                         <img src="/imgs/aaa.png">
                     </div>
                     <div class="negotiation-item-info">
-                        <div class="negotiation-item-title" th:text="${neg.itemId != null ? 'Item #' + neg.itemId : 'Item'}">Item</div>
+                        <div class="negotiation-item-title" th:text="${neg.itemId != null ? '商品 #' + neg.itemId : '商品'}">商品</div>
                         <div class="negotiation-price">
-                            Original: <span class="original">¥<span th:text="${neg.originalPrice}">0</span></span>
+                            原价：<span class="original">¥<span th:text="${neg.originalPrice}">0</span></span>
                             <br>
-                            My Offer: <span class="offer">¥<span th:text="${neg.offerPrice}">0</span></span>
+                            我的出价：<span class="offer">¥<span th:text="${neg.offerPrice}">0</span></span>
                         </div>
                     </div>
                 </div>
                 <div class="negotiation-status" 
                      th:classappend="${neg.status == 0 ? 'status-pending' : (neg.status == 1 ? 'status-accepted' : 'status-rejected')}">
-                    <span th:if="${neg.status == 0}">Waiting for reply</span>
-                    <span th:if="${neg.status == 1}">Accepted</span>
-                    <span th:if="${neg.status == 2}">Rejected</span>
-                    <span th:if="${neg.status == 3}">Cancelled</span>
+                    <span th:if="${neg.status == 0}">等待卖家回复</span>
+                    <span th:if="${neg.status == 1}">已接受</span>
+                    <span th:if="${neg.status == 2}">已拒绝</span>
+                    <span th:if="${neg.status == 3}">已取消</span>
                 </div>
                 <div th:if="${neg.message != null and !neg.message.isEmpty()}" class="negotiation-message">
-                    My message: <span th:text="${neg.message}">Message</span>
+                    我的留言：<span th:text="${neg.message}">留言</span>
                 </div>
                 <div th:if="${neg.replyMessage != null and !neg.replyMessage.isEmpty()}" class="negotiation-reply">
-                    Seller's reply: <span th:text="${neg.replyMessage}">Reply</span>
+                    卖家回复：<span th:text="${neg.replyMessage}">回复</span>
                 </div>
                 <div th:if="${neg.status == 1}" style="margin-top: 15px; text-align: right;">
                     <button class="order-btn order-btn-primary" th:onclick="'buyWithNegotiation(' + ${neg.itemId} + ', ' + ${neg.nid} + ')'">
-                        Buy at This Price
+                        按此价格购买
                     </button>
                 </div>
             </div>
@@ -70,9 +70,9 @@
         <div th:if="${asBuyer == null or #lists.size(asBuyer) == 0}">
             <div class="empty-state">
                 <img src="/imgs/aaa.png">
-                <p>No negotiation offers made</p>
+                <p>暂无出价记录</p>
                 <p style="font-size: 20px; color: #999; margin-top: 10px;">
-                    Browse and find items you like
+                    去首页逛逛，发现心仪的商品吧
                 </p>
             </div>
         </div>
@@ -86,43 +86,43 @@
                         <img src="/imgs/aaa.png">
                     </div>
                     <div class="negotiation-item-info">
-                        <div class="negotiation-item-title" th:text="${neg.itemId != null ? 'Item #' + neg.itemId : 'Item'}">Item</div>
+                        <div class="negotiation-item-title" th:text="${neg.itemId != null ? '商品 #' + neg.itemId : '商品'}">商品</div>
                         <div style="margin-top: 10px;">
                             <img src="/imgs/aaa.png" style="width: 35px; height: 35px; border-radius: 50%;">
-                            <span style="font-size: 22px; margin-left: 8px; color: #333;">Buyer</span>
+                            <span style="font-size: 22px; margin-left: 8px; color: #333;">买家</span>
                         </div>
                         <div class="negotiation-price" style="margin-top: 10px;">
-                            My Price: <span class="original">¥<span th:text="${neg.originalPrice}">0</span></span>
+                            我的标价：<span class="original">¥<span th:text="${neg.originalPrice}">0</span></span>
                             <br>
-                            Buyer's Offer: <span class="offer">¥<span th:text="${neg.offerPrice}">0</span></span>
+                            买家出价：<span class="offer">¥<span th:text="${neg.offerPrice}">0</span></span>
                         </div>
                     </div>
                 </div>
                 <div class="negotiation-status" 
                      th:classappend="${neg.status == 0 ? 'status-pending' : (neg.status == 1 ? 'status-accepted' : 'status-rejected')}">
-                    <span th:if="${neg.status == 0}">Pending</span>
-                    <span th:if="${neg.status == 1}">Accepted</span>
-                    <span th:if="${neg.status == 2}">Rejected</span>
-                    <span th:if="${neg.status == 3}">Cancelled</span>
+                    <span th:if="${neg.status == 0}">待处理</span>
+                    <span th:if="${neg.status == 1}">已接受</span>
+                    <span th:if="${neg.status == 2}">已拒绝</span>
+                    <span th:if="${neg.status == 3}">已取消</span>
                 </div>
                 <div th:if="${neg.message != null and !neg.message.isEmpty()}" class="negotiation-message">
-                    Buyer's message: <span th:text="${neg.message}">Message</span>
+                    买家留言：<span th:text="${neg.message}">留言</span>
                 </div>
                 <div th:if="${neg.replyMessage != null and !neg.replyMessage.isEmpty()}" class="negotiation-reply">
-                    My reply: <span th:text="${neg.replyMessage}">Reply</span>
+                    我的回复：<span th:text="${neg.replyMessage}">回复</span>
                 </div>
                 <div th:if="${neg.status == 0}" style="margin-top: 15px; text-align: right;">
-                    <button class="order-btn order-btn-secondary" th:onclick="'handleNegotiation(' + ${neg.nid} + ', 2, \"Declined\")'">Decline</button>
-                    <button class="order-btn order-btn-primary" th:onclick="'handleNegotiation(' + ${neg.nid} + ', 1, \"Accepted\")'">Accept</button>
+                    <button class="order-btn order-btn-secondary" th:onclick="'handleNegotiation(' + ${neg.nid} + ', 2, \"拒绝\")'">拒绝</button>
+                    <button class="order-btn order-btn-primary" th:onclick="'handleNegotiation(' + ${neg.nid} + ', 1, \"接受\")'">接受</button>
                 </div>
             </div>
         </div>
         <div th:if="${asSeller == null or #lists.size(asSeller) == 0}">
             <div class="empty-state">
                 <img src="/imgs/aaa.png">
-                <p>No negotiation offers received</p>
+                <p>暂无收到的议价</p>
                 <p style="font-size: 20px; color: #999; margin-top: 10px;">
-                    Publish more items to attract buyers
+                    发布更多商品吸引买家吧
                 </p>
             </div>
         </div>
@@ -131,19 +131,19 @@
     <div class="bottom-nav">
         <div class="nav-item" onclick="goHome()">
             <img src="/index/image_find/list.png">
-            <p>Home</p>
+            <p>首页</p>
         </div>
         <div class="nav-item" onclick="goMyItems()">
             <img src="/index/image_find/save.png">
-            <p>My Items</p>
+            <p>我的发布</p>
         </div>
         <div class="nav-item active" onclick="goMyNegotiations()">
             <img src="/index/images_shop/ele.png">
-            <p>Negotiation</p>
+            <p>议价</p>
         </div>
         <div class="nav-item" onclick="goMyOrders()">
             <img src="/index/images_shop/car.png">
-            <p>Orders</p>
+            <p>订单</p>
         </div>
     </div>
 </div>
@@ -180,7 +180,7 @@ function showTab(tab) {
 
 function handleNegotiation(negotiationId, action, reply) {
     if(action == 1) {
-        if(!confirm('Accept this offer? Buyer can purchase at this price.')) {
+        if(!confirm('接受这个出价？买家将可以以此价格购买。')) {
             return;
         }
     }

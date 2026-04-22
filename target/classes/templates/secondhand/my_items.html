@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head lang="en">
+<head lang="zh-CN">
     <meta charset="UTF-8">
     <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
     <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
     <link rel=stylesheet href="/secondhand/css/secondhand.css">
     <script src="/jquery/jquery-2.1.4.min.js"></script>
     <script src="/bootstrap/js/bootstrap.js"></script>
-    <title>My Items - Campus Secondhand Market</title>
+    <title>我的发布 - 校园二手市场</title>
 </head>
 <body>
 <div class="main">
@@ -16,7 +16,7 @@
             <img src="/index/image_find/back.png" onclick="goHome()">
         </div>
         <div class="top_center">
-            <p>My Items</p>
+            <p>我的发布</p>
         </div>
         <div class="top_right">
             <img src="/index/image_find/add.png" onclick="goPublish()">
@@ -25,16 +25,16 @@
 
     <div class="tabs">
         <div class="tab-item" th:classappend="${currentStatus == -1 or currentStatus == 1 ? 'active' : ''}" onclick="filterStatus(-1)">
-            All
+            全部
         </div>
         <div class="tab-item" th:classappend="${currentStatus == 1 ? 'active' : ''}" onclick="filterStatus(1)">
-            On Sale
+            出售中
         </div>
         <div class="tab-item" th:classappend="${currentStatus == 0 ? 'active' : ''}" onclick="filterStatus(0)">
-            Off Sale
+            已下架
         </div>
         <div class="tab-item" th:classappend="${currentStatus == 3 ? 'active' : ''}" onclick="filterStatus(3)">
-            Sold
+            已售出
         </div>
     </div>
 
@@ -46,19 +46,19 @@
                     <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
                 </div>
                 <div class="item-card-info">
-                    <div class="item-card-title" th:text="${item.title}">Item Title</div>
+                    <div class="item-card-title" th:text="${item.title}">商品标题</div>
                     <div class="item-card-price">
                         <span>¥</span><span th:text="${item.currentPrice}">0</span>
                     </div>
                     <div class="item-card-meta">
-                        <span th:if="${item.status == 1}" style="color: #28a745;">On Sale</span>
-                        <span th:if="${item.status == 0}" style="color: #6c757d;">Off Sale</span>
-                        <span th:if="${item.status == 2}" style="color: #ffc107;">Reserved</span>
-                        <span th:if="${item.status == 3}" style="color: #ff6b6b;">Sold</span>
+                        <span th:if="${item.status == 1}" style="color: #28a745;">出售中</span>
+                        <span th:if="${item.status == 0}" style="color: #6c757d;">已下架</span>
+                        <span th:if="${item.status == 2}" style="color: #ffc107;">已预订</span>
+                        <span th:if="${item.status == 3}" style="color: #ff6b6b;">已售出</span>
                     </div>
                     <div class="item-card-publisher">
-                        <span style="color: #999;" th:text="${item.addedDate}">Date</span>
-                        <span style="float: right; color: #999;" th:text="${item.viewCount + ' views'}">0 views</span>
+                        <span style="color: #999;" th:text="${item.addedDate}">日期</span>
+                        <span style="float: right; color: #999;" th:text="${item.viewCount + '次浏览'}">0次浏览</span>
                     </div>
                 </div>
             </div>
@@ -66,9 +66,9 @@
         <div th:if="${itemList == null or #lists.size(itemList) == 0}">
             <div class="empty-state">
                 <img src="/imgs/aaa.png">
-                <p>You haven't published any items</p>
+                <p>您还没有发布任何商品</p>
                 <p style="font-size: 20px; color: #ff6b6b; margin-top: 10px; cursor: pointer;" onclick="goPublish()">
-                    Click to publish your first item
+                    点击发布第一个商品
                 </p>
             </div>
         </div>
@@ -77,19 +77,19 @@
     <div class="bottom-nav">
         <div class="nav-item" onclick="goHome()">
             <img src="/index/image_find/list.png">
-            <p>Home</p>
+            <p>首页</p>
         </div>
         <div class="nav-item active" onclick="goMyItems()">
             <img src="/index/image_find/save.png">
-            <p>My Items</p>
+            <p>我的发布</p>
         </div>
         <div class="nav-item" onclick="goMyNegotiations()">
             <img src="/index/images_shop/ele.png">
-            <p>Negotiation</p>
+            <p>议价</p>
         </div>
         <div class="nav-item" onclick="goMyOrders()">
             <img src="/index/images_shop/car.png">
-            <p>Orders</p>
+            <p>订单</p>
         </div>
     </div>
 

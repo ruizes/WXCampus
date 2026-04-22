@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head lang="en">
+<head lang="zh-CN">
     <meta charset="UTF-8">
     <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
     <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
     <link rel=stylesheet href="/secondhand/css/secondhand.css">
     <script src="/jquery/jquery-2.1.4.min.js"></script>
     <script src="/bootstrap/js/bootstrap.js"></script>
-    <title>Order Details - Campus Secondhand Market</title>
+    <title>订单详情 - 校园二手市场</title>
 </head>
 <body>
 <div class="main">
@@ -16,58 +16,58 @@
             <img src="/index/image_find/back.png" onclick="goBack()">
         </div>
         <div class="top_center">
-            <p>Order Details</p>
+            <p>订单详情</p>
         </div>
         <div class="top_right">
         </div>
     </div>
 
     <div class="warning-box">
-        <p><span class="icon">⚠️</span>Important: Secondhand items have no warranty. Please inspect carefully before confirming receipt!</p>
+        <p><span class="icon">⚠️</span>重要提示：二手商品不提供售后服务，请仔细检查商品功能，验货无误后再确认收货！</p>
     </div>
 
     <div class="form-container padding-bottom" id="orderDetail" style="padding: 0;">
         <div class="form-group">
-            <div class="form-label">Order Status</div>
+            <div class="form-label">订单状态</div>
             <div style="text-align: center; padding: 20px;">
                 <div style="font-size: 32px; font-weight: bold; color: #ff6b6b;">
-                    <span th:if="${order.status == 0}">Pending Seller Confirmation</span>
-                    <span th:if="${order.status == 1}">Pending Inspection</span>
-                    <span th:if="${order.status == 2}">Inspecting</span>
-                    <span th:if="${order.status == 3}">Completed</span>
-                    <span th:if="${order.status == 4}">Cancelled</span>
+                    <span th:if="${order.status == 0}">待卖家确认</span>
+                    <span th:if="${order.status == 1}">待验货</span>
+                    <span th:if="${order.status == 2}">验货中</span>
+                    <span th:if="${order.status == 3}">已完成</span>
+                    <span th:if="${order.status == 4}">已取消</span>
                 </div>
                 <div style="font-size: 20px; color: #999; margin-top: 10px;">
-                    Order: <span th:text="${order.orderNo}">No</span>
+                    订单号：<span th:text="${order.orderNo}">No</span>
                 </div>
             </div>
         </div>
 
         <div class="form-group">
-            <div class="form-label">Item Info</div>
+            <div class="form-label">商品信息</div>
             <div class="negotiation-item">
                 <div class="negotiation-item-img">
                     <img th:if="${item != null and item.images != null and !item.images.isEmpty()}" th:src="${item.images}">
                     <img th:if="${item == null or item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
                 </div>
                 <div class="negotiation-item-info">
-                    <div class="negotiation-item-title" th:text="${order.itemName}">Item Name</div>
+                    <div class="negotiation-item-title" th:text="${order.itemName}">商品名称</div>
                     <div class="negotiation-price" style="margin-top: 15px;">
-                        Price: <span class="offer" style="font-size: 28px;">¥<span th:text="${order.price}">0</span></span>
+                        价格：<span class="offer" style="font-size: 28px;">¥<span th:text="${order.price}">0</span></span>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="form-group">
-            <div class="form-label" th:text="${isBuyer ? 'Seller Info' : 'Buyer Info'}">Partner Info</div>
+            <div class="form-label" th:text="${isBuyer ? '卖家信息' : '买家信息'}">对方信息</div>
             <div style="padding: 15px;">
                 <div style="overflow: hidden;">
                     <img src="/imgs/aaa.png" style="width: 60px; height: 60px; border-radius: 50%; float: left;">
                     <div style="float: left; margin-left: 15px;">
-                        <div style="font-size: 26px; font-weight: bold; color: #333;" th:text="${isBuyer ? 'Seller' : 'Buyer'}">Partner</div>
+                        <div style="font-size: 26px; font-weight: bold; color: #333;" th:text="${isBuyer ? '卖家' : '买家'}">对方</div>
                         <div th:if="${order.status >= 1 or !isBuyer}" style="font-size: 22px; color: #666; margin-top: 8px;">
-                            Contact: <span th:text="${order.contactWay}">Contact</span>
+                            联系方式：<span th:text="${order.contactWay}">联系方式</span>
                         </div>
                     </div>
                 </div>
@@ -75,57 +75,57 @@
         </div>
 
         <div th:if="${order.meetingPlace != null and !order.meetingPlace.isEmpty()}" class="form-group">
-            <div class="form-label">Meeting Place</div>
-            <div style="font-size: 24px; color: #333; padding: 0 15px;" th:text="${order.meetingPlace}">Place</div>
+            <div class="form-label">见面地点</div>
+            <div style="font-size: 24px; color: #333; padding: 0 15px;" th:text="${order.meetingPlace}">地点</div>
         </div>
 
         <div th:if="${order.buyerMessage != null and !order.buyerMessage.isEmpty()}" class="form-group">
-            <div class="form-label">Buyer Message</div>
-            <div style="font-size: 22px; color: #666; padding: 0 15px;" th:text="${order.buyerMessage}">Message</div>
+            <div class="form-label">买家留言</div>
+            <div style="font-size: 22px; color: #666; padding: 0 15px;" th:text="${order.buyerMessage}">留言</div>
         </div>
 
         <div th:if="${order.status == 4 and order.cancelReason != null and !order.cancelReason.isEmpty()}" class="form-group">
-            <div class="form-label">Cancel Reason</div>
-            <div style="font-size: 22px; color: #ff6b6b; padding: 0 15px;" th:text="${order.cancelReason}">Reason</div>
+            <div class="form-label">取消原因</div>
+            <div style="font-size: 22px; color: #ff6b6b; padding: 0 15px;" th:text="${order.cancelReason}">原因</div>
         </div>
 
         <div class="form-group">
-            <div class="form-label">Order Timeline</div>
+            <div class="form-label">订单时间线</div>
             <div style="padding: 15px;">
                 <div style="font-size: 20px; color: #666; margin-bottom: 15px;">
-                    Created: <span th:text="${order.addedDate}"></span> <span th:text="${order.addedTime}"></span>
+                    创建时间：<span th:text="${order.addedDate}"></span> <span th:text="${order.addedTime}"></span>
                 </div>
                 <div th:if="${order.confirmedDate != null}" style="font-size: 20px; color: #666; margin-bottom: 15px;">
-                    Seller Confirmed: <span th:text="${order.confirmedDate}"></span> <span th:text="${order.confirmedTime}"></span>
+                    卖家确认：<span th:text="${order.confirmedDate}"></span> <span th:text="${order.confirmedTime}"></span>
                 </div>
                 <div th:if="${order.inspectedDate != null}" style="font-size: 20px; color: #666; margin-bottom: 15px;">
-                    Inspection Started: <span th:text="${order.inspectedDate}"></span> <span th:text="${order.inspectedTime}"></span>
+                    开始验货：<span th:text="${order.inspectedDate}"></span> <span th:text="${order.inspectedTime}"></span>
                 </div>
                 <div th:if="${order.completedDate != null}" style="font-size: 20px; color: #666; margin-bottom: 15px;">
-                    Completed: <span th:text="${order.completedDate}"></span> <span th:text="${order.completedTime}"></span>
+                    完成时间：<span th:text="${order.completedDate}"></span> <span th:text="${order.completedTime}"></span>
                 </div>
                 <div th:if="${order.canceledDate != null}" style="font-size: 20px; color: #666; margin-bottom: 15px;">
-                    Cancelled: <span th:text="${order.canceledDate}"></span> <span th:text="${order.canceledTime}"></span>
+                    取消时间：<span th:text="${order.canceledDate}"></span> <span th:text="${order.canceledTime}"></span>
                 </div>
             </div>
         </div>
 
         <div th:if="${order.status != 3 and order.status != 4}" class="form-group">
-            <div class="form-label">Order Chat</div>
+            <div class="form-label">订单聊天</div>
             <div id="chatMessages" class="chat-container" style="height: 300px; margin: 0;">
                 <div th:if="${messages != null and #lists.size(messages) > 0}">
                     <div th:each="msg : ${messages}" class="chat-message" th:classappend="${msg.senderId == 1 ? 'chat-message-right' : 'chat-message-left'}">
                         <img src="/imgs/aaa.png" class="chat-message-avatar">
-                        <div class="chat-message-content" th:text="${msg.content}">Message</div>
+                        <div class="chat-message-content" th:text="${msg.content}">消息</div>
                     </div>
                 </div>
                 <div th:if="${messages == null or #lists.size(messages) == 0}" style="text-align: center; padding: 50px; color: #999;">
-                    No messages yet
+                    暂无消息
                 </div>
             </div>
             <div class="chat-input-bar" style="position: relative; width: 100%;">
-                <input type="text" id="msgInput" class="chat-input" placeholder="Type a message...">
-                <button class="chat-send-btn" onclick="sendMessage()">Send</button>
+                <input type="text" id="msgInput" class="chat-input" placeholder="输入消息...">
+                <button class="chat-send-btn" onclick="sendMessage()">发送</button>
             </div>
         </div>
     </div>
@@ -133,52 +133,54 @@
     <div th:if="${order.status != 3 and order.status != 4}" class="detail-bottom">
         <div class="detail-bottom-left">
             <div th:if="${isBuyer}">
-                <button th:if="${order.status == 0}" class="btn-negotiate" onclick="cancelOrder()">Cancel Order</button>
-                <button th:if="${order.status == 1 or order.status == 2}" class="btn-negotiate" onclick="startInspect()">Start Inspection</button>
-                <button th:if="${order.status == 1 or order.status == 2}" class="btn-buy" onclick="confirmReceive()">Confirm Receipt</button>
+                <button th:if="${order.status == 0}" class="btn-negotiate" onclick="cancelOrder()">取消订单</button>
+                <button th:if="${order.status == 1 or order.status == 2}" class="btn-negotiate" onclick="startInspect()">开始验货</button>
+                <button th:if="${order.status == 1 or order.status == 2}" class="btn-buy" onclick="confirmReceive()">确认收货</button>
             </div>
             <div th:if="${!isBuyer}">
-                <button th:if="${order.status == 0}" class="btn-negotiate" onclick="cancelOrder()">Cancel Order</button>
-                <button th:if="${order.status == 0}" class="btn-buy" onclick="confirmOrder()">Confirm Order</button>
+                <button th:if="${order.status == 0}" class="btn-negotiate" onclick="cancelOrder()">取消订单</button>
+                <button th:if="${order.status == 0}" class="btn-buy" onclick="confirmOrder()">确认订单</button>
             </div>
         </div>
     </div>
 </div>
 
-<script>
+<script th:inline="javascript">
+var orderId = [[${order.oid}]];
+
 function goBack() {
     window.history.back();
 }
 
 function confirmOrder() {
-    if(confirm('Confirm this order? Buyer will see your contact info.')) {
-        window.location.href = '/secondhand/updateOrderStatus?orderId=' + ${order.oid} + '&status=1';
+    if(confirm('确认这个订单？买家将看到您的联系方式。')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=1';
     }
 }
 
 function startInspect() {
-    if(confirm('Start inspection? This means you are checking the item in person.')) {
-        window.location.href = '/secondhand/updateOrderStatus?orderId=' + ${order.oid} + '&status=2';
+    if(confirm('开始验货？这表示您正在当面检查商品。')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=2';
     }
 }
 
 function confirmReceive() {
-    if(confirm('Confirm receipt?\n\nImportant: Please inspect the item carefully before confirming!\n\nNo warranty for secondhand items!')) {
-        window.location.href = '/secondhand/updateOrderStatus?orderId=' + ${order.oid} + '&status=3';
+    if(confirm('确认收货？\n\n重要提示：请仔细检查商品功能后再确认！\n\n二手商品不提供售后服务！')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=3';
     }
 }
 
 function cancelOrder() {
-    var reason = prompt('Please enter cancel reason:', '');
+    var reason = prompt('请输入取消原因：', '');
     if(reason != null && reason.trim() != '') {
-        window.location.href = '/secondhand/updateOrderStatus?orderId=' + ${order.oid} + '&status=4&reason=' + encodeURIComponent(reason);
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=4&reason=' + encodeURIComponent(reason);
     }
 }
 
 function sendMessage() {
     var content = $('#msgInput').val().trim();
     if(content == '') {
-        alert('Please enter message');
+        alert('请输入消息内容');
         return;
     }
 
@@ -186,7 +188,7 @@ function sendMessage() {
         url: '/secondhand/sendMessage',
         type: 'POST',
         data: {
-            orderId: ${order.oid},
+            orderId: orderId,
             content: content
         },
         success: function() {

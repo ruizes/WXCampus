@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head lang="en">
+<head lang="zh-CN">
     <meta charset="UTF-8">
     <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
     <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
     <link rel=stylesheet href="/secondhand/css/secondhand.css">
     <script src="/jquery/jquery-2.1.4.min.js"></script>
     <script src="/bootstrap/js/bootstrap.js"></script>
-    <title>Campus Secondhand Market</title>
+    <title>校园二手市场</title>
 </head>
 <body>
 <div class="main">
@@ -16,7 +16,7 @@
             <img src="/index/image_find/back.png" onclick="backToIndex()">
         </div>
         <div class="top_center">
-            <p>Campus Secondhand Market</p>
+            <p>校园二手市场</p>
         </div>
         <div class="top_right">
             <img src="/index/images_shop/find.png" onclick="goMyItems()">
@@ -26,11 +26,11 @@
     <div class="category-bar">
         <div class="category-item" th:classappend="${currentCategory == 0 ? 'active' : ''}" onclick="filterCategory(0)">
             <img src="/index/images_shop/food.png">
-            <p>All</p>
+            <p>全部</p>
         </div>
         <div th:each="category : ${categoryList}" class="category-item" th:classappend="${currentCategory == category.cid ? 'active' : ''}" th:onclick="'filterCategory(' + ${category.cid} + ')'">
             <img th:src="${category.icon != null ? category.icon : '/index/images_shop/food.png'}">
-            <p th:text="${category.name}">Category</p>
+            <p th:text="${category.name}">分类</p>
         </div>
     </div>
 
@@ -42,18 +42,18 @@
                     <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
                 </div>
                 <div class="item-card-info">
-                    <div class="item-card-title" th:text="${item.title}">Item Title</div>
+                    <div class="item-card-title" th:text="${item.title}">物品标题</div>
                     <div class="item-card-price">
                         <span>¥</span><span th:text="${item.currentPrice}">0</span>
                     </div>
                     <div class="item-card-meta">
-                        <span th:text="${item.condition != null ? item.condition : 'Good'}">Condition</span>
-                        <span style="margin-left: 15px;" th:text="${item.viewCount + ' people viewed'}">0 people viewed</span>
+                        <span th:text="${item.condition != null ? item.condition : '良好'}">状态</span>
+                        <span style="margin-left: 15px;" th:text="${item.viewCount + '人看过'}">0人看过</span>
                     </div>
                     <div class="item-card-publisher">
                         <img src="/imgs/aaa.png">
-                        <span>Seller</span>
-                        <span style="float: right; color: #ff6b6b;" th:text="${item.isNegotiable == 1 ? 'Negotiable' : 'Fixed Price'}">Negotiable</span>
+                        <span>卖家</span>
+                        <span style="float: right; color: #ff6b6b;" th:text="${item.isNegotiable == 1 ? '可议价' : '一口价'}">可议价</span>
                     </div>
                 </div>
             </div>
@@ -61,8 +61,8 @@
         <div th:if="${itemList == null or #lists.size(itemList) == 0}">
             <div class="empty-state">
                 <img src="/imgs/aaa.png">
-                <p>No items available</p>
-                <p style="font-size: 20px; color: #ff6b6b; margin-top: 10px;">Be the first to publish an item!</p>
+                <p>暂无商品</p>
+                <p style="font-size: 20px; color: #ff6b6b; margin-top: 10px;">快来发布第一个商品吧！</p>
             </div>
         </div>
     </div>
@@ -70,19 +70,19 @@
     <div class="bottom-nav">
         <div class="nav-item active" onclick="goHome()">
             <img src="/index/image_find/list.png">
-            <p>Home</p>
+            <p>首页</p>
         </div>
         <div class="nav-item" onclick="goMyItems()">
             <img src="/index/image_find/save.png">
-            <p>My Items</p>
+            <p>我的发布</p>
         </div>
         <div class="nav-item" onclick="goMyNegotiations()">
             <img src="/index/images_shop/ele.png">
-            <p>Negotiation</p>
+            <p>议价</p>
         </div>
         <div class="nav-item" onclick="goMyOrders()">
             <img src="/index/images_shop/car.png">
-            <p>Orders</p>
+            <p>订单</p>
         </div>
     </div>
 
