@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/errand/css/errand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <script src="/errand/js/errand.js"></script>
+    <title>接单大厅</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <p>
+            <span class="span_back"><img onclick="goBack()" src="/usr/image_personInfo/back.png"></span>
+            <span class="span_title">接单大厅</span>
+        </p>
+    </div>
+    
+    <div class="content" id="orders-container">
+        <#if orders?? && orders?size > 0>
+            <#list orders as order>
+            <div class="order-list">
+                <div class="order-item">
+                    <div class="order-header">
+                        <span class="order-type">${order.type}</span>
+                        <span class="order-state">待接单</span>
+                    </div>
+                    <div class="order-content">
+                        <p class="order-title">${order.title}</p>
+                        <p class="order-desc">${order.description}</p>
+                    </div>
+                    <div class="order-location">
+                        <div class="location-item"><span>取:</span>${order.pickupLocation}</div>
+                        <div class="location-item"><span>送:</span>${order.deliveryLocation}</div>
+                    </div>
+                    <div class="order-footer">
+                        <span class="order-reward">¥${order.reward}</span>
+                        <span class="order-btn" onclick="acceptOrder(${order.eid})">立即接单</span>
+                    </div>
+                </div>
+            </div>
+            </#list>
+        <#else>
+            <div class="empty-state">
+                <img src="/index/images_shop/stop.png">
+                <p>暂无可接订单</p>
+            </div>
+        </#if>
+    </div>
+    
+    <div style="width:100%;height:30px;float:left;text-align:center;line-height:30px;">
+        <p style="font-size:24px;color:#999;" id="load-more">下拉加载更多</p>
+    </div>
+</div>
+
+<script type="text/javascript">
+var currentPage = 1;
+var pageSize = 10;
+var isLoading = false;
+
+function loadMoreOrders(){
+    if(isLoading) return;
+    isLoading = true;
+    $('#load-more').text('加载中...');
+    
+    $.ajax({
+        url: '/errand/getPendingOrdersAjax',
+        type: 'GET',
+        data: {page: currentPage + 1, pageSize: pageSize},
+        success: function(data){
+            if(data.orders && data.orders.length > 0){
+                currentPage++;
+                appendOrders(data.orders);
+                $('#load-more').text('下拉加载更多');
+            }else{
+                $('#load-more').text('没有更多了');
+            }
+            isLoading = false;
+        },
+        error: function(){
+            $('#load-more').text('加载失败，点击重试');
+            isLoading = false;
+        }
+    });
+}
+
+function appendOrders(orders){
+    var html = '';
+    for(var i = 0; i < orders.length; i++){
+        var order = orders[i];
+        html += '<div class="order-list">';
+        html += '<div class="order-item">';
+        html += '<div class="order-header">';
+        html += '<span class="order-type">' + order.type + '</span>';
+        html += '<span class="order-state">待接单</span>';
+        html += '</div>';
+        html += '<div class="order-content">';
+        html += '<p class="order-title">' + order.title + '</p>';
+        html += '<p class="order-desc">' + order.description + '</p>';
+        html += '</div>';
+        html += '<div class="order-location">';
+        html += '<div class="location-item"><span>取:</span>' + order.pickupLocation + '</div>';
+        html += '<div class="location-item"><span>送:</span>' + order.deliveryLocation + '</div>';
+        html += '</div>';
+        html += '<div class="order-footer">';
+        html += '<span class="order-reward">¥' + order.reward + '</span>';
+        html += '<span class="order-btn" onclick="acceptOrder(' + order.eid + ')">立即接单</span>';
+        html += '</div>';
+        html += '</div>';
+        html += '</div>';
+    }
+    $('#orders-container').append(html);
+}
+
+$('#load-more').click(function(){
+    loadMoreOrders();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/errand/css/errand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <script src="/errand/js/errand.js"></script>
+    <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_BAIDU_MAP_AK"></script>
+    <title>订单详情</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <p>
+            <span class="span_back"><img onclick="goBack()" src="/usr/image_personInfo/back.png"></span>
+            <span class="span_title">订单详情</span>
+        </p>
+    </div>
+    
+    <#if order??>
+    <div class="content">
+        <#if order.state == 0 && order.reminderSent == 1>
+        <div class="reminder-banner">
+            <p>⚠️ 您的订单已发布超过2小时仍未接单，建议适当提高赏金金额以吸引更多跑腿人员。</p>
+            <a class="update-reward-btn" href="javascript:showUpdateRewardModal()">提高赏金</a>
+        </div>
+        </#if>
+        
+        <div class="order-list">
+            <div class="order-item">
+                <div class="order-header">
+                    <span class="order-type">${order.type}</span>
+                    <span class="order-state">
+                        <#if order.state == 0>待接单
+                        <#elseif order.state == 1>配送中
+                        <#elseif order.state == 2>已完成
+                        <#else>已取消
+                        </#if>
+                    </span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">${order.title}</p>
+                    <p class="order-desc">${order.description}</p>
+                </div>
+            </div>
+        </div>
+        
+        <#if order.state == 1>
+        <div class="map-container" id="mapContainer"></div>
+        </#if>
+        
+        <div class="order-detail-info">
+            <div class="detail-item">
+                <span class="detail-label">赏金金额</span>
+                <span class="detail-value" style="color:#ff6600;font-size:36px;">¥${order.reward}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">取货地点</span>
+                <span class="detail-value">${order.pickupLocation}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">送货地点</span>
+                <span class="detail-value">${order.deliveryLocation}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">联系人</span>
+                <span class="detail-value">${order.contactName}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">联系电话</span>
+                <span class="detail-value">${order.contactTel}</span>
+            </div>
+            <#if order.publisherName??>
+            <div class="detail-item">
+                <span class="detail-label">发布者</span>
+                <span class="detail-value">${order.publisherName}</span>
+            </div>
+            </#if>
+            <#if order.receiverName??>
+            <div class="detail-item">
+                <span class="detail-label">接单人</span>
+                <span class="detail-value">${order.receiverName}</span>
+            </div>
+            </#if>
+            <div class="detail-item">
+                <span class="detail-label">发布时间</span>
+                <span class="detail-value">${order.addedDate} ${order.addedTime}</span>
+            </div>
+            <#if order.acceptedTime??>
+            <div class="detail-item">
+                <span class="detail-label">接单时间</span>
+                <span class="detail-value">${order.acceptedTime}</span>
+            </div>
+            </#if>
+            <#if order.completedTime??>
+            <div class="detail-item">
+                <span class="detail-label">完成时间</span>
+                <span class="detail-value">${order.completedTime}</span>
+            </div>
+            </#if>
+        </div>
+        
+        <div class="status-timeline">
+            <h3 style="font-size:32px;margin-bottom:20px;">订单状态</h3>
+            
+            <#if order.state >= 0>
+            <div class="timeline-item">
+                <div class="timeline-dot completed"></div>
+                <div class="timeline-content">
+                    <p class="timeline-title">订单已发布</p>
+                    <p class="timeline-time">${order.addedDate} ${order.addedTime}</p>
+                </div>
+            </div>
+            </#if>
+            
+            <#if order.state >= 1>
+            <div class="timeline-item">
+                <div class="timeline-dot completed"></div>
+                <div class="timeline-content">
+                    <p class="timeline-title">订单已接单</p>
+                    <p class="timeline-time">${order.acceptedTime!''}</p>
+                </div>
+            </div>
+            </#if>
+            
+            <#if order.state == 1>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <p class="timeline-title">配送中</p>
+                    <p class="timeline-time">正在配送...</p>
+                </div>
+            </div>
+            </#if>
+            
+            <#if order.state >= 2>
+            <div class="timeline-item">
+                <div class="timeline-dot completed"></div>
+                <div class="timeline-content">
+                    <p class="timeline-title">订单已完成</p>
+                    <p class="timeline-time">${order.completedTime!''}</p>
+                </div>
+            </div>
+            </#if>
+            
+            <#if order.state == 3>
+            <div class="timeline-item">
+                <div class="timeline-dot" style="background-color:#f44336;border-color:#ffcdd2;"></div>
+                <div class="timeline-content">
+                    <p class="timeline-title">订单已取消</p>
+                </div>
+            </div>
+            </#if>
+        </div>
+        
+        <div style="width:100%;height:100px;float:left;">
+            <#if order.state == 0>
+                <span class="order-btn" style="width:40%;text-align:center;float:right;margin-right:20px;" onclick="cancelOrder(${order.eid})">取消订单</span>
+            <#elseif order.state == 1 && order.receiver == sessionUser.uid>
+                <span class="order-btn" style="width:90%;text-align:center;float:left;margin:20px 5%;" onclick="completeOrder(${order.eid})">完成订单</span>
+            </#if>
+        </div>
+    </div>
+    <#else>
+    <div class="empty-state">
+        <img src="/index/images_shop/stop.png">
+        <p>订单不存在</p>
+    </div>
+    </#if>
+</div>
+
+<div id="updateRewardModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background-color:rgba(0,0,0,0.5);z-index:9999;">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;background-color:#fff;border-radius:10px;padding:30px;">
+        <h3 style="font-size:32px;margin-bottom:20px;text-align:center;">提高赏金</h3>
+        <p style="font-size:28px;color:#666;margin-bottom:20px;">当前赏金：¥<span id="currentReward">${order.reward!0}</span></p>
+        <input type="number" id="newReward" class="form-input" placeholder="请输入新的赏金金额" min="5" step="0.5" style="margin-bottom:20px;">
+        <div style="width:100%;height:60px;">
+            <span class="order-btn cancel" style="width:40%;text-align:center;float:left;" onclick="hideUpdateRewardModal()">取消</span>
+            <span class="order-btn" style="width:40%;text-align:center;float:right;" onclick="updateReward(${order.eid!0})">确认</span>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function(){
+    <#if order.state == 1>
+    initMap();
+    </#if>
+});
+
+function initMap(){
+    <#if order??>
+    var map = new BMap.Map("mapContainer");
+    var centerPoint;
+    
+    <#if tracks?? && tracks?size > 0>
+        var points = [];
+        <#list tracks as track>
+            var point = new BMap.Point(${track.longitude}, ${track.latitude});
+            points.push(point);
+        </#list>
+        
+        if(points.length > 0){
+            map.centerAndZoom(points[points.length - 1], 16);
+            var polyline = new BMap.Polyline(points, {strokeColor:"#ff6600", strokeWeight:5, strokeOpacity:0.8});
+            map.addOverlay(polyline);
+            
+            var startMarker = new BMap.Marker(points[0]);
+            var endMarker = new BMap.Marker(points[points.length - 1]);
+            map.addOverlay(startMarker);
+            map.addOverlay(endMarker);
+            
+            map.setViewport(points);
+        }
+    <#elseif order.pickupLng?? && order.deliveryLng??>
+        var pickupPoint = new BMap.Point(${order.pickupLng}, ${order.pickupLat});
+        var deliveryPoint = new BMap.Point(${order.deliveryLng}, ${order.deliveryLat});
+        
+        map.centerAndZoom(pickupPoint, 15);
+        
+        var pickupMarker = new BMap.Marker(pickupPoint);
+        var deliveryMarker = new BMap.Marker(deliveryPoint);
+        map.addOverlay(pickupMarker);
+        map.addOverlay(deliveryMarker);
+        
+        var pickupLabel = new BMap.Label("取货点", {offset: new BMap.Size(20, -10)});
+        var deliveryLabel = new BMap.Label("送货点", {offset: new BMap.Size(20, -10)});
+        pickupMarker.setLabel(pickupLabel);
+        deliveryMarker.setLabel(deliveryLabel);
+        
+        var polyline = new BMap.Polyline([pickupPoint, deliveryPoint], {strokeColor:"#ff6600", strokeWeight:5, strokeOpacity:0.5, strokeStyle:"dashed"});
+        map.addOverlay(polyline);
+        
+        map.setViewport([pickupPoint, deliveryPoint]);
+    <#else>
+        map.centerAndZoom(new BMap.Point(116.404, 39.915), 12);
+    </#if>
+    
+    map.enableScrollWheelZoom(true);
+    map.addControl(new BMap.NavigationControl());
+    </#if>
+}
+
+function showUpdateRewardModal(){
+    $('#updateRewardModal').show();
+}
+
+function hideUpdateRewardModal(){
+    $('#updateRewardModal').hide();
+}
+</script>
+</body>
+</html>
