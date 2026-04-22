@@ -4,7 +4,9 @@
     
     <div class="login-content">
       <div class="logo-area">
-        <img src="/logo.jpg" alt="logo" class="logo" />
+        <div class="logo-placeholder">
+          <span class="logo-emoji">🍊</span>
+        </div>
         <h2>橘子皮校园便利店</h2>
         <p>校园生活，便捷购物</p>
       </div>
@@ -17,7 +19,7 @@
           class="wechat-btn"
           @click="wechatLogin"
         >
-          <img src="/wechat-icon.png" class="btn-icon" />
+          <span class="btn-icon">💬</span>
           微信登录
         </van-button>
         
@@ -125,11 +127,19 @@ const getQueryString = (name) => {
   margin-bottom: 60px;
 }
 
-.logo {
+.logo-placeholder {
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  margin-bottom: 20px;
+  background: linear-gradient(135deg, #1989fa 0%, #4a76a8 100%);
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-emoji {
+  font-size: 50px;
 }
 
 .logo-area h2 {
@@ -153,8 +163,7 @@ const getQueryString = (name) => {
 }
 
 .btn-icon {
-  width: 20px;
-  height: 20px;
+  font-size: 20px;
   vertical-align: middle;
   margin-right: 8px;
 }

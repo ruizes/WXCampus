@@ -2,15 +2,19 @@
   <div class="user-center-page">
     <div class="user-header">
       <div class="user-info" v-if="userStore.isLoggedIn">
-        <img :src="userInfo?.headicon || '/default-avatar.png'" class="avatar" />
+        <div class="avatar-placeholder">
+          <span class="avatar-emoji">👤</span>
+        </div>
         <div class="info-text">
           <div class="name">{{ userInfo?.name || userInfo?.tel || '未设置' }}</div>
           <div class="tel">{{ userInfo?.tel || '' }}</div>
         </div>
       </div>
       <div class="login-tip" v-else @click="goToLogin">
-        <img src="/login.png" class="avatar" />
-        <span>点击登录</span>
+        <div class="avatar-placeholder">
+          <span class="avatar-emoji">👤</span>
+        </div>
+        <span class="login-text">点击登录</span>
       </div>
     </div>
     
@@ -35,7 +39,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '../stores/user'
 import { authApi } from '../api'
@@ -90,7 +94,6 @@ const handleLogout = async () => {
     userStore.logout()
     showToast('已退出登录')
   } catch (error) {
-    // 用户取消
   }
 }
 
@@ -128,11 +131,19 @@ onMounted(() => {
   align-items: center;
 }
 
-.avatar {
+.avatar-placeholder {
   width: 70px;
   height: 70px;
   border-radius: 50%;
   border: 3px solid #fff;
+  background-color: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-emoji {
+  font-size: 36px;
 }
 
 .info-text {
@@ -156,6 +167,10 @@ onMounted(() => {
   align-items: center;
   color: #fff;
   font-size: 16px;
+}
+
+.login-text {
+  margin-left: 15px;
 }
 
 .logout-section {

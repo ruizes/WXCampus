@@ -2,24 +2,30 @@
   <div class="index-page">
     <div class="top-bar" v-if="areaInfo">
       <div class="top-left">
-        <img src="/logo.jpg" alt="logo" class="logo" />
+        <div class="logo-text">🍊</div>
       </div>
       <div class="top-center" @click="goToSelectLocation">
-        <div class="select-address">选择地址 ></div>
+        <div class="select-address">选择地址 ›</div>
         <div class="address-text">
           {{ areaInfo.college }}-{{ areaInfo.building }}
         </div>
       </div>
       <div class="top-right">
-        <img src="/user-center.png" @click="goToUserCenter" class="icon" />
-        <img src="/search.png" @click="goToSearch" class="icon" />
+        <div class="icon-btn" @click="goToUserCenter">
+          <span class="icon-char">👤</span>
+        </div>
+        <div class="icon-btn" @click="goToSearch">
+          <span class="icon-char">🔍</span>
+        </div>
       </div>
     </div>
 
     <div class="banner" v-if="advertisements.length > 0">
       <van-swipe :autoplay="3000" indicator-color="#fff">
         <van-swipe-item v-for="(ad, index) in advertisements" :key="index">
-          <img :src="ad.img" class="banner-img" />
+          <div class="banner-placeholder">
+            <span class="banner-text">广告位 {{ index + 1 }}</span>
+          </div>
         </van-swipe-item>
       </van-swipe>
     </div>
@@ -37,7 +43,7 @@
       </div>
       <div class="info-item">
         <div class="status" :class="areaInfo.state ? 'open' : 'closed'">
-          <img :src="areaInfo.state ? '/open.png' : '/closed.png'" />
+          <span class="status-icon">{{ areaInfo.state ? '🟢' : '🟡' }}</span>
           <span>{{ areaInfo.state ? '营业中' : '休息中' }}</span>
         </div>
       </div>
@@ -51,36 +57,42 @@
         @click="toggleCategory(category)"
       >
         <span class="category-icon">
-          <img :src="getCategoryIcon(category)" />
+          <span class="category-emoji">{{ getCategoryEmoji(category) }}</span>
         </span>
         <span class="category-name">{{ category }}</span>
         <span class="arrow">
-          <img :src="expandedCategories.includes(category) ? '/arrow-down.png' : '/arrow-right.png'" />
+          <span class="arrow-char">{{ expandedCategories.includes(category) ? '▼' : '▶' }}</span>
         </span>
       </div>
       
       <div v-if="expandedCategories.includes(category)" class="item-list" v-for="category in categories" :key="'items-' + category">
         <div v-for="item in getItemsByCategory(category)" :key="item.iid" class="item-card">
-          <img :src="item.icon" class="item-img" />
+          <div class="item-img-placeholder">
+            <span class="item-emoji">📦</span>
+          </div>
           <div class="item-info">
             <div class="item-name">{{ item.iname }}</div>
             <div class="item-sales">销量：{{ item.sales }}</div>
             <div class="item-price">¥{{ item.price }}</div>
           </div>
           <div class="item-actions">
-            <img src="/star.png" class="action-icon" @click="addStar(item.iid)" />
+            <div class="action-btn" @click="addStar(item.iid)">
+              <span class="action-char">⭐</span>
+            </div>
             <div class="quantity-controls">
-              <img 
-                :src="getCartQuantity(item.iid) > 0 ? '/minus-active.png' : '/minus.png'" 
-                class="action-icon"
+              <div 
+                :class="['action-btn', getCartQuantity(item.iid) > 0 ? 'active' : 'disabled']"
                 @click="decreaseQuantity(item)"
-              />
+              >
+                <span class="action-char">−</span>
+              </div>
               <span class="quantity" v-if="getCartQuantity(item.iid) > 0">{{ getCartQuantity(item.iid) }}</span>
-              <img 
-                :src="item.restNum > 0 ? '/plus-active.png' : '/plus-disabled.png'" 
-                class="action-icon"
+              <div 
+                :class="['action-btn', item.restNum > 0 ? 'active' : 'disabled']"
                 @click="increaseQuantity(item)"
-              />
+              >
+                <span class="action-char">+</span>
+              </div>
             </div>
           </div>
         </div>
@@ -88,7 +100,9 @@
     </div>
 
     <div class="cart-float" v-if="cartStore.totalNum > 0" @click="goToShop">
-      <img src="/cart.png" class="cart-icon" />
+      <div class="cart-icon-container">
+        <span class="cart-icon">🛒</span>
+      </div>
       <span class="cart-badge">{{ cartStore.totalNum }}</span>
     </div>
 
@@ -101,16 +115,15 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { useUserStore, useCartStore, useAreaStore } from '../stores/user'
-import { indexApi, publicApi, shopApi, userApi } from '../api'
-import { showToast, showConfirmDialog } from 'vant'
+import { useUserStore, useCartStore } from '../stores/user'
+import { indexApi, shopApi, userApi } from '../api'
+import { showToast } from 'vant'
 
 const router = useRouter()
 const userStore = useUserStore()
 const cartStore = useCartStore()
-const areaStore = useAreaStore()
 
 const activeTab = ref('home')
 const areaInfo = ref(null)
@@ -121,6 +134,22 @@ const items = ref([])
 const expandedCategories = ref([])
 const cartItems = ref(new Map())
 
+watch(activeTab, (tab) => {
+  if (tab === 'order') {
+    if (!userStore.isLoggedIn) {
+      router.push('/login')
+    } else {
+      router.push('/orders')
+    }
+  } else if (tab === 'user') {
+    if (!userStore.isLoggedIn) {
+      router.push('/login')
+    } else {
+      router.push('/user')
+    }
+  }
+})
+
 const getItemsByCategory = (category) => {
   return items.value.filter(item => item.category === category)
 }
@@ -129,14 +158,14 @@ const getCartQuantity = (iid) => {
   return cartItems.value.get(iid) || 0
 }
 
-const getCategoryIcon = (category) => {
-  const icons = {
-    '解渴': '/drink.png',
-    '解馋': '/snack.png',
-    '充饥': '/food.png',
-    '热门': '/hot.png'
+const getCategoryEmoji = (category) => {
+  const emojis = {
+    '解渴': '🥤',
+    '解馋': '🍪',
+    '充饥': '🍜',
+    '热门': '🔥'
   }
-  return icons[category] || '/food.png'
+  return emojis[category] || '📦'
 }
 
 const formatTime = (time) => {
@@ -288,8 +317,9 @@ onMounted(() => {
   z-index: 100;
 }
 
-.top-left .logo {
-  height: 50px;
+.top-left .logo-text {
+  font-size: 36px;
+  line-height: 50px;
 }
 
 .top-center {
@@ -316,15 +346,33 @@ onMounted(() => {
   gap: 15px;
 }
 
-.icon {
-  width: 28px;
-  height: 28px;
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  border-radius: 50%;
 }
 
-.banner-img {
+.icon-char {
+  font-size: 18px;
+}
+
+.banner-placeholder {
   width: 100%;
   height: 200px;
-  object-fit: cover;
+  background: linear-gradient(135deg, #1989fa 0%, #4a76a8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-text {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
 }
 
 .shop-info {
@@ -362,16 +410,15 @@ onMounted(() => {
   font-size: 14px;
 }
 
-.status img {
-  width: 20px;
-  height: 20px;
+.status-icon {
+  font-size: 16px;
 }
 
-.status.open span {
+.status.open span:last-child {
   color: #07c160;
 }
 
-.status.closed span {
+.status.closed span:last-child {
   color: #999;
 }
 
@@ -386,9 +433,8 @@ onMounted(() => {
   border-bottom: 1px solid #f0f0f0;
 }
 
-.category-icon img {
-  width: 30px;
-  height: 30px;
+.category-emoji {
+  font-size: 24px;
   margin-right: 10px;
 }
 
@@ -398,9 +444,9 @@ onMounted(() => {
   font-weight: 500;
 }
 
-.arrow img {
-  width: 20px;
-  height: 20px;
+.arrow-char {
+  font-size: 12px;
+  color: #999;
 }
 
 .item-list {
@@ -416,11 +462,18 @@ onMounted(() => {
   margin-bottom: 10px;
 }
 
-.item-img {
+.item-img-placeholder {
   width: 100px;
   height: 100px;
   border-radius: 8px;
-  object-fit: cover;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-emoji {
+  font-size: 40px;
 }
 
 .item-info {
@@ -452,9 +505,34 @@ onMounted(() => {
   justify-content: space-between;
 }
 
-.action-icon {
-  width: 28px;
-  height: 28px;
+.action-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.action-btn.active {
+  background-color: #1989fa;
+}
+
+.action-btn.disabled {
+  background-color: #e0e0e0;
+}
+
+.action-btn.active .action-char {
+  color: #fff;
+}
+
+.action-btn.disabled .action-char {
+  color: #999;
+}
+
+.action-char {
+  font-size: 18px;
+  font-weight: bold;
 }
 
 .quantity-controls {
@@ -477,12 +555,19 @@ onMounted(() => {
   z-index: 1000;
 }
 
-.cart-icon {
+.cart-icon-container {
   width: 60px;
   height: 60px;
   border-radius: 50%;
   background-color: #fff;
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-icon {
+  font-size: 28px;
 }
 
 .cart-badge {
