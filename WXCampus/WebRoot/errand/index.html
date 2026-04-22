@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/errand/css/errand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <script src="/errand/js/errand.js"></script>
+    <title>校园跑腿服务</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <p>
+            <span class="span_back"><img onclick="goBack()" src="/usr/image_personInfo/back.png"></span>
+            <span class="span_title">校园跑腿</span>
+        </p>
+    </div>
+    
+    <div class="content">
+        <div class="service-type">
+            <div class="service-item" onclick="goToPublish('取快递')">
+                <img src="/index/images_shop/ele.png">
+                <p>取快递</p>
+            </div>
+            <div class="service-item" onclick="goToPublish('买饭')">
+                <img src="/index/images_shop/food.png">
+                <p>买饭</p>
+            </div>
+            <div class="service-item" onclick="goToPublish('其他')">
+                <img src="/index/images_shop/hot.png">
+                <p>其他跑腿</p>
+            </div>
+            <div class="service-item" onclick="goToPendingOrders()">
+                <img src="/index/images_shop/find.png">
+                <p>接单大厅</p>
+            </div>
+        </div>
+        
+        <div class="order-list">
+            <div class="order-item" style="border-bottom:none;padding:20px 20px 0 20px;">
+                <div class="order-header">
+                    <span class="order-type">我的订单</span>
+                    <span class="order-state" style="color:#666;font-size:26px;" onclick="goToOrders()">查看全部 ></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="order-list" style="margin-top:10px;">
+            <div class="order-item" onclick="goToPublish('取快递')">
+                <div class="order-header">
+                    <span class="order-type">快速发布</span>
+                </div>
+                <div class="order-content">
+                    <p class="order-title">点击发布您的跑腿需求</p>
+                    <p class="order-desc">学生兼职接单，安全可靠，实时追踪订单状态</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
