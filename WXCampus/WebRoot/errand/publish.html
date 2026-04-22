@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/errand/css/errand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <script src="/errand/js/errand.js"></script>
+    <title>发布跑腿订单</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <p>
+            <span class="span_back"><img onclick="goBack()" src="/usr/image_personInfo/back.png"></span>
+            <span class="span_title">发布跑腿订单</span>
+        </p>
+    </div>
+    
+    <form id="publishForm">
+        <div class="content">
+            <div class="form-group">
+                <div class="form-label">服务类型</div>
+                <select class="form-select" name="type" id="type">
+                    <option value="取快递">取快递</option>
+                    <option value="买饭">买饭</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">订单标题</div>
+                <input type="text" class="form-input" name="title" id="title" placeholder="请输入订单标题，如：取快递">
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">详细描述</div>
+                <textarea class="form-textarea" name="description" id="description" placeholder="请详细描述您的需求，如：快递在菜鸟驿站，取件码123456"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">取货地点</div>
+                <input type="text" class="form-input" name="pickupLocation" id="pickupLocation" placeholder="请输入取货地点">
+                <input type="hidden" name="pickupLat" id="pickupLat">
+                <input type="hidden" name="pickupLng" id="pickupLng">
+                <div style="width:100%;float:left;margin-top:10px;">
+                    <span class="order-btn" style="float:left;background-color:#4CAF50;font-size:24px;" onclick="getLocation('pickup')">获取当前位置</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">送货地点</div>
+                <input type="text" class="form-input" name="deliveryLocation" id="deliveryLocation" placeholder="请输入送货地点">
+                <input type="hidden" name="deliveryLat" id="deliveryLat">
+                <input type="hidden" name="deliveryLng" id="deliveryLng">
+                <div style="width:100%;float:left;margin-top:10px;">
+                    <span class="order-btn" style="float:left;background-color:#4CAF50;font-size:24px;" onclick="getLocation('delivery')">获取当前位置</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">赏金金额（元）</div>
+                <input type="number" class="form-input" name="reward" id="reward" placeholder="最低5元" min="5" step="0.5">
+                <div style="width:100%;float:left;margin-top:10px;">
+                    <p style="font-size:24px;color:#999;">提示：金额越高，接单速度越快</p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">联系人</div>
+                <input type="text" class="form-input" name="contactName" id="contactName" placeholder="请输入联系人姓名">
+            </div>
+            
+            <div class="form-group">
+                <div class="form-label">联系电话</div>
+                <input type="tel" class="form-input" name="contactTel" id="contactTel" placeholder="请输入联系电话">
+            </div>
+            
+            <button type="button" class="submit-btn" onclick="submitOrder()">发布订单</button>
+        </div>
+    </form>
+</div>
+
+<script type="text/javascript">
+$(function(){
+    var type = getUrlParam('type');
+    if(type){
+        $('#type').val(type);
+        if(type == '取快递'){
+            $('#title').val('取快递');
+        }else if(type == '买饭'){
+            $('#title').val('买饭');
+        }
+    }
+});
+</script>
+</body>
+</html>

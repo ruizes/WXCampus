@@ -309,3 +309,61 @@ INSERT INTO `wxcampus`.`managers` (`mid`, `ring`, `tel`, `name`, `password`, `lo
 INSERT INTO `wxcampus`.`areas` (`aid`, `city`, `college`, `building`, `state`, `startTime`, `endTime`, `addedDate`, `addedTime`) VALUES ('1', '济南', '山东大学', '2号楼', '0', '21:00:00', '23:00:00', '2015-11-11', '00:00:00');
 
 INSERT INTO `wxcampus`.`user` (`uid`, `tel`, `password`, `openid`, `name`, `room`, `location`, `itemsStar`, `registerDate`, `registerTime`) VALUES ('1', '123', '123456', '1111', '测试', '528', '1', '“”', '2015-11-11', '00:00:00');
+
+DROP TABLE IF EXISTS `errand_orders`;
+CREATE TABLE `errand_orders` (
+  `eid` int(10) NOT NULL AUTO_INCREMENT,
+  `orderNo` varchar(255) NOT NULL,
+  `publisher` int(10) NOT NULL,
+  `receiver` int(10) DEFAULT NULL,
+  `type` varchar(20) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `description` text NOT NULL,
+  `reward` decimal(10,2) NOT NULL,
+  `pickupLocation` varchar(255) NOT NULL,
+  `pickupLat` decimal(10,7) DEFAULT NULL,
+  `pickupLng` decimal(10,7) DEFAULT NULL,
+  `deliveryLocation` varchar(255) NOT NULL,
+  `deliveryLat` decimal(10,7) DEFAULT NULL,
+  `deliveryLng` decimal(10,7) DEFAULT NULL,
+  `contactName` varchar(255) NOT NULL,
+  `contactTel` varchar(255) NOT NULL,
+  `state` int(1) NOT NULL DEFAULT 0,
+  `remark` varchar(255) DEFAULT NULL,
+  `addedDate` date NOT NULL,
+  `addedTime` time NOT NULL,
+  `acceptedTime` datetime DEFAULT NULL,
+  `completedTime` datetime DEFAULT NULL,
+  `reminderSent` tinyint(1) DEFAULT 0,
+  PRIMARY KEY (`eid`),
+  KEY `publisher` (`publisher`),
+  KEY `receiver` (`receiver`),
+  KEY `state` (`state`),
+  CONSTRAINT `errand_order_user_fk1` FOREIGN KEY (`publisher`) REFERENCES `user` (`uid`) on delete cascade on update cascade,
+  CONSTRAINT `errand_order_user_fk2` FOREIGN KEY (`receiver`) REFERENCES `user` (`uid`) on delete cascade on update cascade
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+
+DROP TABLE IF EXISTS `errand_tracks`;
+CREATE TABLE `errand_tracks` (
+  `tid` int(10) NOT NULL AUTO_INCREMENT,
+  `orderId` int(10) NOT NULL,
+  `latitude` decimal(10,7) NOT NULL,
+  `longitude` decimal(10,7) NOT NULL,
+  `addedDT` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`tid`),
+  KEY `orderId` (`orderId`),
+  CONSTRAINT `errand_track_order_fk1` FOREIGN KEY (`orderId`) REFERENCES `errand_orders` (`eid`) on delete cascade on update cascade
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+
+DROP TABLE IF EXISTS `errand_reminders`;
+CREATE TABLE `errand_reminders` (
+  `rid` int(10) NOT NULL AUTO_INCREMENT,
+  `orderId` int(10) NOT NULL,
+  `type` varchar(20) NOT NULL,
+  `content` text NOT NULL,
+  `addedDT` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `isRead` tinyint(1) DEFAULT 0,
+  PRIMARY KEY (`rid`),
+  KEY `orderId` (`orderId`),
+  CONSTRAINT `errand_reminder_order_fk1` FOREIGN KEY (`orderId`) REFERENCES `errand_orders` (`eid`) on delete cascade on update cascade
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
