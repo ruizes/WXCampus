@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>Create Order - Campus Secondhand Market</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goBack()">
+        </div>
+        <div class="top_center">
+            <p>Confirm Order</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <p><span class="icon">⚠️</span>Important: Secondhand items have no warranty. Please inspect carefully before confirming receipt!</p>
+    </div>
+
+    <form action="/secondhand/doCreateOrder" method="post" id="orderForm">
+    <div class="form-container padding-bottom">
+        <div class="form-group">
+            <div class="form-label">Item Info</div>
+            <div class="negotiation-item">
+                <div class="negotiation-item-img">
+                    <img th:if="${item.images != null and !item.images.isEmpty()}" th:src="${#strings.split(item.images, ',')[0]}">
+                    <img th:if="${item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
+                </div>
+                <div class="negotiation-item-info">
+                    <div class="negotiation-item-title" th:text="${item.title}">Item Title</div>
+                    <div class="negotiation-price" style="margin-top: 15px;">
+                        Price: <span class="offer" style="font-size: 30px;">¥<span th:text="${finalPrice}">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <input type="hidden" name="itemId" th:value="${item.iid}">
+        <input type="hidden" name="negotiationId" th:value="${negotiationId}">
+        <input type="hidden" name="price" th:value="${finalPrice}">
+
+        <div class="form-group">
+            <div class="form-label">Contact Info *</div>
+            <input type="text" name="contactWay" class="form-input" placeholder="Your phone/WeChat" required>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">Meeting Place (Optional)</div>
+            <input type="text" name="meetingPlace" class="form-input" placeholder="e.g., Library entrance, Dormitory">
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">Message to Seller (Optional)</div>
+            <textarea name="buyerMessage" class="form-textarea" placeholder="Your schedule or special requests..."></textarea>
+        </div>
+
+        <div class="warning-box">
+            <p><span class="icon">📋</span>Transaction Process:</p>
+            <p style="font-size: 20px; color: #666; margin-top: 8px;">
+                1. Seller confirms order → 2. Meet and inspect item → 3. Confirm receipt after inspection
+            </p>
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Order</button>
+        <button type="button" class="btn-secondary" onclick="goBack()">Cancel</button>
+    </div>
+    </form>
+</div>
+
+<script>
+function goBack() {
+    window.history.back();
+}
+
+$(function() {
+    $('#orderForm').submit(function() {
+        var contactWay = $('input[name="contactWay"]').val().trim();
+
+        if(contactWay == '') {
+            alert('Please enter contact info');
+            return false;
+        }
+
+        if(!confirm('Submit order?\n\nImportant: No warranty for secondhand items. Please inspect carefully!')) {
+            return false;
+        }
+
+        return true;
+    });
+});
+</script>
+</body>
+</html>

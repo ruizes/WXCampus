@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>Order Details - Campus Secondhand Market</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goBack()">
+        </div>
+        <div class="top_center">
+            <p>Order Details</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <p><span class="icon">⚠️</span>Important: Secondhand items have no warranty. Please inspect carefully before confirming receipt!</p>
+    </div>
+
+    <div class="form-container padding-bottom" id="orderDetail" style="padding: 0;">
+        <div class="form-group">
+            <div class="form-label">Order Status</div>
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 32px; font-weight: bold; color: #ff6b6b;">
+                    <span th:if="${order.status == 0}">Pending Seller Confirmation</span>
+                    <span th:if="${order.status == 1}">Pending Inspection</span>
+                    <span th:if="${order.status == 2}">Inspecting</span>
+                    <span th:if="${order.status == 3}">Completed</span>
+                    <span th:if="${order.status == 4}">Cancelled</span>
+                </div>
+                <div style="font-size: 20px; color: #999; margin-top: 10px;">
+                    Order: <span th:text="${order.orderNo}">No</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">Item Info</div>
+            <div class="negotiation-item">
+                <div class="negotiation-item-img">
+                    <img th:if="${item != null and item.images != null and !item.images.isEmpty()}" th:src="${#strings.split(item.images, ',')[0]}">
+                    <img th:if="${item == null or item.images == null or item.images.isEmpty()}" src="/imgs/aaa.png">
+                </div>
+                <div class="negotiation-item-info">
+                    <div class="negotiation-item-title" th:text="${order.itemName}">Item Name</div>
+                    <div class="negotiation-price" style="margin-top: 15px;">
+                        Price: <span class="offer" style="font-size: 28px;">¥<span th:text="${order.price}">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label" th:text="${isBuyer} ? 'Seller Info' : 'Buyer Info'">Partner Info</div>
+            <div style="padding: 15px;">
+                <div style="overflow: hidden;">
+                    <img src="/imgs/aaa.png" style="width: 60px; height: 60px; border-radius: 50%; float: left;">
+                    <div style="float: left; margin-left: 15px;">
+                        <div style="font-size: 26px; font-weight: bold; color: #333;" th:text="${isBuyer} ? 'Seller' : 'Buyer'">Partner</div>
+                        <div th:if="${order.status >= 1 or !isBuyer}" style="font-size: 22px; color: #666; margin-top: 8px;">
+                            Contact: <span th:text="${order.contactWay}">Contact</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${order.meetingPlace != null and !order.meetingPlace.isEmpty()}" class="form-group">
+            <div class="form-label">Meeting Place</div>
+            <div style="font-size: 24px; color: #333; padding: 0 15px;" th:text="${order.meetingPlace}">Place</div>
+        </div>
+
+        <div th:if="${order.buyerMessage != null and !order.buyerMessage.isEmpty()}" class="form-group">
+            <div class="form-label">Buyer Message</div>
+            <div style="font-size: 22px; color: #666; padding: 0 15px;" th:text="${order.buyerMessage}">Message</div>
+        </div>
+
+        <div th:if="${order.status == 4 and order.cancelReason != null and !order.cancelReason.isEmpty()}" class="form-group">
+            <div class="form-label">Cancel Reason</div>
+            <div style="font-size: 22px; color: #ff6b6b; padding: 0 15px;" th:text="${order.cancelReason}">Reason</div>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">Order Timeline</div>
+            <div style="padding: 15px;">
+                <div style="font-size: 20px; color: #666; margin-bottom: 15px;">
+                    Created: <span th:text="${order.addedDate}"></span> <span th:text="${order.addedTime}"></span>
+                </div>
+                <div th:if="${order.confirmedDate != null}" style="font-size: 20px; color: #666; margin-bottom: 15px;">
+                    Seller Confirmed: <span th:text="${order.confirmedDate}"></span> <span th:text="${order.confirmedTime}"></span>
+                </div>
+                <div th:if="${order.inspectedDate != null}" style="font-size: 20px; color: #666; margin-bottom: 15px;">
+                    Inspection Started: <span th:text="${order.inspectedDate}"></span> <span th:text="${order.inspectedTime}"></span>
+                </div>
+                <div th:if="${order.completedDate != null}" style="font-size: 20px; color: #666; margin-bottom: 15px;">
+                    Completed: <span th:text="${order.completedDate}"></span> <span th:text="${order.completedTime}"></span>
+                </div>
+                <div th:if="${order.canceledDate != null}" style="font-size: 20px; color: #666; margin-bottom: 15px;">
+                    Cancelled: <span th:text="${order.canceledDate}"></span> <span th:text="${order.canceledTime}"></span>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${order.status != 3 and order.status != 4}" class="form-group">
+            <div class="form-label">Order Chat</div>
+            <div id="chatMessages" class="chat-container" style="height: 300px; margin: 0;">
+                <div th:if="${messages != null and #lists.size(messages) > 0}">
+                    <div th:each="msg : ${messages}" class="chat-message" th:classappend="${msg.senderId == 1} ? 'chat-message-right' : 'chat-message-left'">
+                        <img src="/imgs/aaa.png" class="chat-message-avatar">
+                        <div class="chat-message-content" th:text="${msg.content}">Message</div>
+                    </div>
+                </div>
+                <div th:if="${messages == null or #lists.size(messages) == 0}" style="text-align: center; padding: 50px; color: #999;">
+                    No messages yet
+                </div>
+            </div>
+            <div class="chat-input-bar" style="position: relative; width: 100%;">
+                <input type="text" id="msgInput" class="chat-input" placeholder="Type a message...">
+                <button class="chat-send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${order.status != 3 and order.status != 4}" class="detail-bottom">
+        <div class="detail-bottom-left">
+            <div th:if="${isBuyer}">
+                <button th:if="${order.status == 0}" class="btn-negotiate" onclick="cancelOrder()">Cancel Order</button>
+                <button th:if="${order.status == 1 or order.status == 2}" class="btn-negotiate" onclick="startInspect()">Start Inspection</button>
+                <button th:if="${order.status == 1 or order.status == 2}" class="btn-buy" onclick="confirmReceive()">Confirm Receipt</button>
+            </div>
+            <div th:if="${!isBuyer}">
+                <button th:if="${order.status == 0}" class="btn-negotiate" onclick="cancelOrder()">Cancel Order</button>
+                <button th:if="${order.status == 0}" class="btn-buy" onclick="confirmOrder()">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function goBack() {
+    window.history.back();
+}
+
+function confirmOrder() {
+    if(confirm('Confirm this order? Buyer will see your contact info.')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + ${order.oid} + '&status=1';
+    }
+}
+
+function startInspect() {
+    if(confirm('Start inspection? This means you are checking the item in person.')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + ${order.oid} + '&status=2';
+    }
+}
+
+function confirmReceive() {
+    if(confirm('Confirm receipt?\n\nImportant: Please inspect the item carefully before confirming!\n\nNo warranty for secondhand items!')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + ${order.oid} + '&status=3';
+    }
+}
+
+function cancelOrder() {
+    var reason = prompt('Please enter cancel reason:', '');
+    if(reason != null && reason.trim() != '') {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + ${order.oid} + '&status=4&reason=' + encodeURIComponent(reason);
+    }
+}
+
+function sendMessage() {
+    var content = $('#msgInput').val().trim();
+    if(content == '') {
+        alert('Please enter message');
+        return;
+    }
+
+    $.ajax({
+        url: '/secondhand/sendMessage',
+        type: 'POST',
+        data: {
+            orderId: ${order.oid},
+            content: content
+        },
+        success: function() {
+            $('#msgInput').val('');
+            window.location.reload();
+        }
+    });
+}
+
+$(function() {
+    var chatContainer = $('#chatMessages');
+    if(chatContainer.length > 0) {
+        chatContainer.scrollTop(chatContainer[0].scrollHeight);
+    }
+
+    $('#msgInput').keypress(function(e) {
+        if(e.which == 13) {
+            sendMessage();
+        }
+    });
+});
+</script>
+</body>
+</html>

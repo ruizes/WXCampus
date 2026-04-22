@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>My Orders - Campus Secondhand Market</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goHome()">
+        </div>
+        <div class="top_center">
+            <p>My Orders</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-item active" onclick="showTab('asBuyer')">
+            As Buyer
+        </div>
+        <div class="tab-item" onclick="showTab('asSeller')">
+            As Seller
+        </div>
+    </div>
+
+    <div id="asBuyer" class="form-container padding-bottom" style="padding: 15px;">
+        <div th:if="${asBuyer != null and #lists.size(asBuyer) > 0}">
+            <div th:each="order : ${asBuyer}" class="order-card" th:onclick="'goOrderDetail(' + ${order.oid} + ')'">
+                <div class="order-header">
+                    <div class="order-no">Order: <span th:text="${order.orderNo}">No</span></div>
+                    <div class="order-status">
+                        <span th:if="${order.status == 0}">Pending Confirmation</span>
+                        <span th:if="${order.status == 1}">Pending Inspection</span>
+                        <span th:if="${order.status == 2}">Inspecting</span>
+                        <span th:if="${order.status == 3}">Completed</span>
+                        <span th:if="${order.status == 4}">Cancelled</span>
+                    </div>
+                </div>
+                <div class="order-content">
+                    <div class="order-item-img">
+                        <img th:if="${order.itemImage != null and !order.itemImage.isEmpty()}" th:src="${#strings.split(order.itemImage, ',')[0]}">
+                        <img th:if="${order.itemImage == null or order.itemImage.isEmpty()}" src="/imgs/aaa.png">
+                    </div>
+                    <div class="order-item-info">
+                        <div class="order-item-title" th:text="${order.itemName}">Item Name</div>
+                        <div class="order-item-price">¥<span th:text="${order.price}">0</span></div>
+                        <div class="order-item-partner">
+                            Seller: Seller
+                        </div>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <button th:if="${order.status == 0}" class="order-btn order-btn-secondary" onclick="event.stopPropagation(); cancelOrder(${order.oid})">Cancel</button>
+                    <button th:if="${order.status == 1 or order.status == 2}" class="order-btn order-btn-primary" onclick="event.stopPropagation(); confirmReceive(${order.oid})">Confirm Receipt</button>
+                    <span th:if="${order.status == 4 and order.cancelReason != null}" style="color: #999; font-size: 20px;" th:text="${order.cancelReason}">Reason</span>
+                </div>
+            </div>
+        </div>
+        <div th:if="${asBuyer == null or #lists.size(asBuyer) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>No purchase orders</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    Browse and find items you like
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="asSeller" class="form-container padding-bottom" style="padding: 15px; display: none;">
+        <div th:if="${asSeller != null and #lists.size(asSeller) > 0}">
+            <div th:each="order : ${asSeller}" class="order-card" th:onclick="'goOrderDetail(' + ${order.oid} + ')'">
+                <div class="order-header">
+                    <div class="order-no">Order: <span th:text="${order.orderNo}">No</span></div>
+                    <div class="order-status">
+                        <span th:if="${order.status == 0}">Pending Confirmation</span>
+                        <span th:if="${order.status == 1}">Pending Inspection</span>
+                        <span th:if="${order.status == 2}">Inspecting</span>
+                        <span th:if="${order.status == 3}">Completed</span>
+                        <span th:if="${order.status == 4}">Cancelled</span>
+                    </div>
+                </div>
+                <div class="order-content">
+                    <div class="order-item-img">
+                        <img th:if="${order.itemImage != null and !order.itemImage.isEmpty()}" th:src="${#strings.split(order.itemImage, ',')[0]}">
+                        <img th:if="${order.itemImage == null or order.itemImage.isEmpty()}" src="/imgs/aaa.png">
+                    </div>
+                    <div class="order-item-info">
+                        <div class="order-item-title" th:text="${order.itemName}">Item Name</div>
+                        <div class="order-item-price">¥<span th:text="${order.price}">0</span></div>
+                        <div class="order-item-partner">
+                            Buyer: Buyer
+                        </div>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <button th:if="${order.status == 0}" class="order-btn order-btn-secondary" onclick="event.stopPropagation(); cancelOrder(${order.oid})">Cancel</button>
+                    <button th:if="${order.status == 0}" class="order-btn order-btn-primary" onclick="event.stopPropagation(); confirmOrder(${order.oid})">Confirm</button>
+                </div>
+            </div>
+        </div>
+        <div th:if="${asSeller == null or #lists.size(asSeller) == 0}">
+            <div class="empty-state">
+                <img src="/imgs/aaa.png">
+                <p>No sales orders</p>
+                <p style="font-size: 20px; color: #999; margin-top: 10px;">
+                    Publish items to attract buyers
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="goHome()">
+            <img src="/index/image_find/list.png">
+            <p>Home</p>
+        </div>
+        <div class="nav-item" onclick="goMyItems()">
+            <img src="/index/image_find/save.png">
+            <p>My Items</p>
+        </div>
+        <div class="nav-item" onclick="goMyNegotiations()">
+            <img src="/index/images_shop/ele.png">
+            <p>Negotiation</p>
+        </div>
+        <div class="nav-item active" onclick="goMyOrders()">
+            <img src="/index/images_shop/car.png">
+            <p>Orders</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function goHome() {
+    window.location.href = '/secondhand';
+}
+
+function goMyItems() {
+    window.location.href = '/secondhand/myItems';
+}
+
+function goMyNegotiations() {
+    window.location.href = '/secondhand/myNegotiations';
+}
+
+function goMyOrders() {
+    window.location.href = '/secondhand/myOrders';
+}
+
+function goOrderDetail(orderId) {
+    window.location.href = '/secondhand/order?id=' + orderId;
+}
+
+function showTab(tab) {
+    $('.tab-item').removeClass('active');
+    if(tab == 'asBuyer') {
+        $('.tab-item:eq(0)').addClass('active');
+        $('#asBuyer').show();
+        $('#asSeller').hide();
+    } else {
+        $('.tab-item:eq(1)').addClass('active');
+        $('#asBuyer').hide();
+        $('#asSeller').show();
+    }
+}
+
+function confirmOrder(orderId) {
+    if(confirm('Confirm this order? Buyer will see your contact info.')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=1';
+    }
+}
+
+function confirmReceive(orderId) {
+    if(confirm('Confirm receipt?\n\nImportant: Please inspect the item carefully before confirming!\n\nNo warranty for secondhand items!')) {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=3';
+    }
+}
+
+function cancelOrder(orderId) {
+    var reason = prompt('Please enter cancel reason:', '');
+    if(reason != null && reason.trim() != '') {
+        window.location.href = '/secondhand/updateOrderStatus?orderId=' + orderId + '&status=4&reason=' + encodeURIComponent(reason);
+    }
+}
+</script>
+</body>
+</html>

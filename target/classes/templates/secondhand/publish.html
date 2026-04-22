@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=device-width; initial-scale=0.5; minimum-scale=0.5; maximum-scale=0.5;" />
+    <link rel=stylesheet href="/bootstrap/css/bootstrap.css">
+    <link rel=stylesheet href="/secondhand/css/secondhand.css">
+    <script src="/jquery/jquery-2.1.4.min.js"></script>
+    <script src="/bootstrap/js/bootstrap.js"></script>
+    <title>Publish Item - Campus Secondhand Market</title>
+</head>
+<body>
+<div class="main">
+    <div class="top">
+        <div class="top_left">
+            <img src="/index/image_find/back.png" onclick="goBack()">
+        </div>
+        <div class="top_center">
+            <p>Publish Item</p>
+        </div>
+        <div class="top_right">
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <p><span class="icon">⚠️</span>Please provide accurate item information. Secondhand items have no warranty!</p>
+    </div>
+
+    <form action="/secondhand/doPublish" method="post" id="publishForm">
+    <div class="form-container padding-bottom">
+        <div class="form-group">
+            <div class="form-label">Item Title *</div>
+            <input type="text" name="title" class="form-input" placeholder="e.g., Like New iPad Air 2 64GB" required>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">Description</div>
+            <textarea name="description" class="form-textarea" placeholder="Describe the item's condition, functionality, purchase date, etc..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">Price (¥) *</div>
+            <input type="number" name="price" class="form-input" placeholder="Enter price" min="0" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">Category *</div>
+            <select name="category" class="form-select" required>
+                <option value="">Select Category</option>
+                <option th:each="cat : ${categoryList}" th:value="${cat.cid}" th:text="${cat.name}">Category</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">Condition</div>
+            <select name="condition" class="form-select">
+                <option value="New">New</option>
+                <option value="Like New" selected>Like New</option>
+                <option value="Slightly Used">Slightly Used</option>
+                <option value="Used">Used</option>
+                <option value="Has Flaws">Has Flaws</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">Accept Negotiation</div>
+            <div style="margin-top: 10px;">
+                <input type="checkbox" name="isNegotiable" id="isNegotiable" class="form-checkbox" checked>
+                <label for="isNegotiable" class="form-checkbox-label">Accept Negotiation</label>
+            </div>
+            <p style="font-size: 18px; color: #999; margin-top: 10px;">
+                Allow buyers to negotiate price
+            </p>
+        </div>
+
+        <button type="submit" class="btn-primary">Publish Now</button>
+        <button type="button" class="btn-secondary" onclick="goBack()">Cancel</button>
+    </div>
+    </form>
+</div>
+
+<script>
+function goBack() {
+    window.location.href = '/secondhand/myItems';
+}
+
+$(function() {
+    $('#publishForm').submit(function() {
+        var title = $('input[name="title"]').val().trim();
+        var price = $('input[name="price"]').val();
+        var category = $('select[name="category"]').val();
+
+        if(title == '') {
+            alert('Please enter item title');
+            return false;
+        }
+        if(price == '' || parseFloat(price) < 0) {
+            alert('Please enter valid price');
+            return false;
+        }
+        if(category == '') {
+            alert('Please select category');
+            return false;
+        }
+
+        return true;
+    });
+});
+</script>
+</body>
+</html>
